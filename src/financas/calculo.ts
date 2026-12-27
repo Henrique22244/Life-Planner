@@ -106,6 +106,14 @@ export function patrimonio(d: DadosFinancas, mes: string, mesAtual = hoje().slic
   return posicoes === null ? null : m.conta + posicoes
 }
 
+/** Junta os valores finais de cada ativo ao mês. Sem nenhum preenchido, mantém o total que já existia. */
+export function comValores(valores: Record<string, number | null>, atual: Pick<Mes, 'posicoes' | 'valores'> | undefined): Pick<Mes, 'posicoes' | 'valores'> {
+  const cheios = Object.entries(valores).filter((x): x is [string, number] => x[1] !== null)
+  if (cheios.length) return { valores: Object.fromEntries(cheios), posicoes: Math.round(soma(cheios, ([, v]) => v) * 100) / 100 }
+  if (!Object.keys(valores).length) return { posicoes: atual?.posicoes ?? 0 }
+  return { posicoes: atual?.valores ? null : atual?.posicoes ?? null }
+}
+
 export function ultimoPatrimonio(d: DadosFinancas): { mes: string; valor: number } | null {
   for (const mes of d.meses.map((m) => m.mes).sort().reverse()) {
     const valor = patrimonio(d, mes)

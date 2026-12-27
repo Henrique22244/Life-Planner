@@ -10,6 +10,11 @@ export const abertas = (ts: Tarefa[]) => ts.filter((t) => t.estado !== 'Feita')
 export const porPrazo = (a: Tarefa, b: Tarefa) =>
   (a.prazo || '9999').localeCompare(b.prazo || '9999') || PRIORIDADES.indexOf(a.prioridade) - PRIORIDADES.indexOf(b.prioridade)
 
+/** Filtros por data limite, em dias a contar de hoje. */
+export const PRAZOS: [dias: number, nome: string][] = [[1, '1 dia'], [3, '3 dias'], [5, '5 dias'], [7, '1 semana'], [30, '1 mês']]
+/** A data limite é daqui a, no máximo, `dias`? As atrasadas contam: continuam por fazer. */
+export const dentroDoPrazo = (t: Tarefa, dia: string, dias: number) => !!t.prazo && diasEntre(dia, t.prazo) <= dias
+
 function urgencia(prazo: string, dia: string): number {
   if (!prazo) return 0
   const n = diasEntre(dia, prazo)

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { alterar, apagar, db, NOMES_TABELAS, vivos } from '../base/db'
-import { anos, patrimonio, projetar, resumoAtivos, totais, type DadosFinancas } from './calculo'
+import { anos, comValores, patrimonio, projetar, resumoAtivos, totais, type DadosFinancas } from './calculo'
 import { importarCotacoes, importarFinancasAntigas } from './importar'
 
 const antigo = JSON.stringify({
@@ -41,6 +41,17 @@ describe('totais', () => {
     expect(patrimonio(d, '2026-09', '2026-09')).toBe(600 + 41 * 10)
     expect(patrimonio(d, '2026-09', '2026-10')).toBeNull()
     expect(patrimonio(d, '2027-01')).toBeNull()
+  })
+  it('património do mês: soma do valor final de cada ativo com a conta', async () => {
+    const d = await ler()
+    const m = { ...d.meses[0]!, mes: '2027-01', conta: 500.1, patrimonioManual: null, ...comValores({ a: 800.25, b: 50, c: null }, undefined) }
+    expect(m).toMatchObject({ posicoes: 850.25, valores: { a: 800.25, b: 50 } })
+    expect(patrimonio({ ...d, meses: [m] }, '2027-01', '2027-06')).toBeCloseTo(1350.35)
+  })
+  it('sem valores por ativo mantém o total antigo, e sem ativos conta só a conta', () => {
+    expect(comValores({ a: null }, { posicoes: 850 })).toEqual({ posicoes: 850 })
+    expect(comValores({ a: null }, { posicoes: 850, valores: { a: 850 } })).toEqual({ posicoes: null })
+    expect(comValores({}, undefined)).toEqual({ posicoes: 0 })
   })
   it('o ano de 2027 existe mesmo sem movimentos', async () => {
     expect(anos(await ler())).toContain(2027)

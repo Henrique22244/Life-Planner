@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Objetivo, Tarefa } from '../base/tipos'
-import { progresso, resumoDoDia, valorAtual } from './regras'
+import { dentroDoPrazo, progresso, resumoDoDia, valorAtual } from './regras'
 
 const t = (titulo: string, prazo: string, prioridade: Tarefa['prioridade'], estado: Tarefa['estado'] = 'Por fazer'): Tarefa =>
   ({ id: titulo, updatedAt: '', deletedAt: null, titulo, prazo, prioridade, estado, categoria: '', notas: '' })
@@ -17,6 +17,19 @@ describe('resumo do dia', () => {
   })
   it('sugere 3, com o que é urgente à frente do que está atrasado há meses', () => {
     expect(r.sugestoes.map((x) => x.titulo)).toEqual(['exame', 'ontem', 'velha'])
+  })
+})
+
+describe('filtro por data limite', () => {
+  const ts = [t('atrasada', '2027-01-01', 'Média'), t('hoje', DIA, 'Média'), t('1', '2027-01-05', 'Média'), t('3', '2027-01-07', 'Média'),
+    t('5', '2027-01-09', 'Média'), t('7', '2027-01-11', 'Média'), t('30', '2027-02-03', 'Média'), t('31', '2027-02-04', 'Média'), t('sem prazo', '', 'Média')]
+  const nomes = (dias: number) => ts.filter((x) => dentroDoPrazo(x, DIA, dias)).map((x) => x.titulo)
+  it('inclui o último dia e as atrasadas, e deixa de fora as que não têm prazo', () => {
+    expect(nomes(1)).toEqual(['atrasada', 'hoje', '1'])
+    expect(nomes(3)).toEqual(['atrasada', 'hoje', '1', '3'])
+    expect(nomes(5)).toEqual(['atrasada', 'hoje', '1', '3', '5'])
+    expect(nomes(7)).toEqual(['atrasada', 'hoje', '1', '3', '5', '7'])
+    expect(nomes(30)).toEqual(['atrasada', 'hoje', '1', '3', '5', '7', '30'])
   })
 })
 

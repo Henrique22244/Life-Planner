@@ -28,6 +28,7 @@ function VistaMes() {
   const [novo, setNovo] = useState<'' | 'rapida' | 'receita' | 'despesa' | 'fechar'>('')
   const t = totais(f, mes)
   const p = patrimonio(f, mes)
+  const fecho = f.meses.find((m) => m.mes === mes)
   const doMes = f.movimentos.filter((m) => m.data.startsWith(mes))
   const porNatureza = porNaturezaDe(doMes.filter((m) => m.tipo === 'despesa'))
   useEffect(() => { lancarFixas() }, [])
@@ -50,7 +51,13 @@ function VistaMes() {
           <ListaMovimentos movs={doMes} vazio="Ainda sem movimentos neste mês." />
         </Cartao>
         <div className="lado">
-          <Cartao titulo="Património" lado={<button className="bt mini" onClick={() => setNovo('fechar')}>Fechar mês</button>}><p className="valor">{eur(p)}</p></Cartao>
+          <Cartao titulo="Património no fim do mês" lado={<button className="bt mini" onClick={() => setNovo('fechar')}>{fecho ? 'Editar valores' : 'Pôr valores'}</button>}>
+            <p className="valor">{eur(p)}</p>
+            {fecho && fecho.patrimonioManual === null && <table className="tabela" style={{ marginTop: 10 }}><tbody>
+              {fecho.valores ? Object.entries(fecho.valores).map(([id, v]) => <tr key={id}><td>{f.ativos.find((a) => a.id === id)?.nome ?? 'Ativo apagado'}</td><td className="d">{eur(v)}</td></tr>) : <tr><td>Ativos</td><td className="d">{eur(fecho.posicoes)}</td></tr>}
+              <tr><td>Conta</td><td className="d">{eur(fecho.conta)}</td></tr>
+            </tbody></table>}
+          </Cartao>
           <Orcamento despesas={doMes.filter((m) => m.tipo === 'despesa')} />
           <Fixas />
           {porNatureza.map(([nome, ms]) => <Cartao key={nome} titulo={nome} lado={<strong className="numero">{eur(soma(ms, (m) => m.valor))}</strong>}>{ms.length ? <BarrasH itens={porCategoria(ms)} formato={(v) => eur(v)} /> : <Vazio texto="Sem despesas neste mês." />}</Cartao>)}

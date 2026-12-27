@@ -6,6 +6,7 @@ import { Financas } from './financas/Financas'
 import { lancarFixas } from './financas/recorrentes'
 import { Inicio } from './inicio/Inicio'
 import { Planeador } from './planeador/Planeador'
+import { juntarHabitosNovos } from './saude/habitosNovos'
 import { PaginaHabitos } from './saude/PaginaHabitos'
 import { Saude } from './saude/Saude'
 import { Trinco } from './Trinco'
@@ -46,7 +47,7 @@ export function App() {
     return () => document.removeEventListener('visibilitychange', mudou)
   }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [area, secao])
-  useEffect(() => { if (aberta) lancarFixas() }, [aberta])
+  useEffect(() => { if (aberta) { lancarFixas(); juntarHabitosNovos() } }, [aberta])
   if (!aberta) return <Trinco abrir={() => setAberta(true)} />
   return (
     <div className="app" data-area={area || 'planeador'}>

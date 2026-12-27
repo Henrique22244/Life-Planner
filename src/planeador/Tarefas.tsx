@@ -4,7 +4,7 @@ import { alterar, apagar, criar } from '../base/db'
 import type { Tarefa } from '../base/tipos'
 import { Icone } from '../ui/icones'
 import { Cabeca, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
-import { abertas, porPrazo, PRIORIDADES } from './regras'
+import { abertas, dentroDoPrazo, porPrazo, PRAZOS, PRIORIDADES } from './regras'
 
 const NOVA: Partial<Tarefa> = { titulo: '', prazo: '', prioridade: 'Média', categoria: '', estado: 'Por fazer', notas: '' }
 
@@ -51,13 +51,15 @@ export function Tarefas() {
   const [nova, setNova] = useState(false)
   const [categoria, setCategoria] = useState('')
   const [feitas, setFeitas] = useState(false)
+  const [prazo, setPrazo] = useState(0)
   const categorias = [...new Set(todas.map((t) => t.categoria).filter(Boolean))].sort()
-  const vistas = (feitas ? todas.filter((t) => t.estado === 'Feita') : abertas(todas)).filter((t) => !categoria || t.categoria === categoria).sort(porPrazo)
   const d = hoje()
+  const vistas = (feitas ? todas.filter((t) => t.estado === 'Feita') : abertas(todas).filter((t) => !prazo || dentroDoPrazo(t, d, prazo)))
+    .filter((t) => !categoria || t.categoria === categoria).sort(porPrazo)
   const grupos: [string, Tarefa[]][] = feitas ? [['Feitas', [...vistas].reverse()]] : [
     ['Atrasadas', vistas.filter((t) => t.prazo && t.prazo < d)],
     ['Com prazo', vistas.filter((t) => t.prazo >= d)],
-    ['Sem prazo', vistas.filter((t) => !t.prazo)],
+    ...(prazo ? [] : [['Sem prazo', vistas.filter((t) => !t.prazo)] as [string, Tarefa[]]]),
   ]
   return (
     <>
@@ -67,6 +69,10 @@ export function Tarefas() {
         {categorias.map((c) => <button key={c} aria-pressed={categoria === c} onClick={() => setCategoria(c)}>{c}</button>)}
         <button aria-pressed={feitas} onClick={() => setFeitas(!feitas)}>Ver feitas</button>
       </div>
+      {!feitas && <div className="fichas" role="group" aria-label="Data limite" style={{ marginBottom: 14 }}>
+        <button aria-pressed={!prazo} onClick={() => setPrazo(0)}>Qualquer prazo</button>
+        {PRAZOS.map(([dias, nome]) => <button key={dias} aria-pressed={prazo === dias} onClick={() => setPrazo(dias)}>{nome}</button>)}
+      </div>}
       <div className="grelha g3">{grupos.map(([nome, ts]) => (
         <Cartao key={nome} titulo={nome} lado={<span className="nota">{ts.length}</span>}><ListaTarefas tarefas={ts} vazio="Nada aqui." /></Cartao>
       ))}</div>

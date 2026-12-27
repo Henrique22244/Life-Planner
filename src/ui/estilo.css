@@ -234,6 +234,7 @@ dialog.folha .dentro { padding: 18px 16px calc(var(--baixo) + 18px); }
 dialog.folha header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 dialog.folha header h2 { font-size: 1.2rem; }
 @media (min-width: 640px) { dialog.folha { width: 500px; margin: auto; border-radius: 22px; } dialog.folha.larga { width: 760px; } dialog.folha .dentro { padding: 22px; } }
+.soma { position: sticky; top: 0; z-index: 1; background: var(--sup); padding: 4px 0 12px; margin-bottom: 14px; border-bottom: 1px solid var(--linha); }
 .form { display: grid; gap: 14px; }
 .form .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .campo { display: grid; gap: 6px; min-width: 0; }

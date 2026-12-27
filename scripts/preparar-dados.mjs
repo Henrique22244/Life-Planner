@@ -57,6 +57,8 @@ const cidades = JSON.parse(readFileSync(process.argv[2], 'utf8')).features.map((
 cidades.sort((a, b) => b.pop - a.pop)
 writeFileSync('src/viagens/cidades.json', JSON.stringify(cidades.map((c) => c.linha)))
 
-const icone = readFileSync('public/icone.svg')
-await Promise.all([[192, 'icone-192'], [512, 'icone-512'], [180, 'apple-touch-icon']].map(([t, n]) => sharp(icone, { density: 300 }).resize(t, t).png().toFile(`public/${n}.png`)))
+// O iPhone e o Android recortam o ícone à sua maneira: recebem-no sem cantos redondos.
+const icone = readFileSync('public/icone.svg', 'utf8')
+const cheio = icone.replace(' rx="116"', '')
+await Promise.all([[192, 'folha-192', icone], [512, 'folha-512', icone], [512, 'folha-recorte-512', cheio], [180, 'apple-touch-icon', cheio]].map(([t, n, svg]) => sharp(Buffer.from(svg), { density: 300 }).resize(t, t).png().toFile(`public/${n}.png`)))
 console.log(mundo.length, 'países;', cidades.length, 'cidades')

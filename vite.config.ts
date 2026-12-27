@@ -22,9 +22,9 @@ export default defineConfig({
         background_color: '#f5efdf',
         theme_color: '#f5efdf',
         icons: [
-          { src: 'icone-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icone-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icone-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'folha-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'folha-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'folha-recorte-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
