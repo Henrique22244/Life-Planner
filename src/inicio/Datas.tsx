@@ -15,7 +15,7 @@ export function DatasAChegar() {
     <Cartao titulo="A chegar" icone="alvo" area="planeador" lado={<button className="bt mini" onClick={() => setEditar({})}><Icone nome="mais" tamanho={16} />Data</button>}>
       {lista.length ? <ul className="lista">{lista.map((x) => (
         <li key={x.id}><button className="toque" onClick={() => abrir(x)}><strong>{x.titulo}</strong><span>{dataCompleta(x.dia)}{x.origem !== 'data' && ` · ${x.origem}`}</span></button><span className="etiqueta">{faltam(x.dia)}</span></li>
-      ))}</ul> : <Vazio texto="Sem datas marcadas." />}
+      ))}</ul> : <Vazio desenho="rebento" texto="Junta aniversários e outras datas para não te escaparem." />}
       {editar && <Folha titulo={editar.id ? 'Editar data' : 'Nova data'} fechar={() => setEditar(null)}>
         <Formulario inicial={{ titulo: '', data: '', anual: false, ...editar }} campos={[{ n: 'titulo', r: 'O quê', obrig: true }, { n: 'data', r: 'Dia', t: 'data', obrig: true }, { n: 'anual', r: 'Repete todos os anos', t: 'sim' }]}
           gravar={(v) => (editar.id ? alterar('datas', editar.id, v as Partial<Data>) : criar('datas', v as unknown as Data))}

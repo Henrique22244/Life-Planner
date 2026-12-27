@@ -55,7 +55,7 @@
 .ceu-sono .lua:focus { outline: none; } .ceu-sono .lua:focus-visible .disco { stroke: #fff; stroke-width: 3; }
 .ceu-sono .disco { fill: #fdf3d3; } .ceu-sono .sombra { fill: #3a3170; }
 .capsulas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
-.capsulas span { display: grid; justify-items: center; gap: 4px; font-size: 0.78rem; color: #dcd6f5; }
-.capsulas b { width: 14px; height: 46px; border-radius: 8px; background: rgb(255 255 255 / 0.16); overflow: hidden; }
-.capsulas i { display: block; height: 100%; background: #b9a8ff; transform-origin: bottom; border-radius: 8px; transition: transform 0.55s var(--sai); }
+.capsulas span { display: grid; justify-items: center; gap: 4px; font-size: var(--t1); color: #dcd6f5; }
+.capsulas b { width: 14px; height: 46px; border-radius: var(--r1); background: rgb(255 255 255 / 0.16); overflow: hidden; }
+.capsulas i { display: block; height: 100%; background: #b9a8ff; transform-origin: bottom; border-radius: var(--r1); transition: transform 0.55s var(--sai); }
 .capsulas .hoje { color: #fff; font-weight: 700; }

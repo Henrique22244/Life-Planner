@@ -38,7 +38,7 @@ export function MapaAnual() {
   }, [ano])
   return (
     <>
-      <div className="acoes" style={{ marginBottom: 10 }}>
+      <div className="acoes" style={{ marginBottom: 12 }}>
         <select className="simples" aria-label="O que mostrar no mapa" value={ver} onChange={(e) => setVer(e.target.value)}>
           <option value="tudo">Tudo</option><option value="treino">Treino</option>{habitos.map((h) => <option key={h.id} value={h.id}>{h.nome}</option>)}
         </select>

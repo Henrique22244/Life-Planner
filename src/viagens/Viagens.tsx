@@ -40,11 +40,11 @@ export function Viagens({ id }: { id?: string }) {
       <Mapa visitados={paises} abrir={(v) => ir(`viagens/${v}`)} marcadores={viagens.flatMap((v) => v.cidades.map((c) => ({ ...c, visitada: foiVisitada(v, d), viagemId: v.id })))} />
       <div className="legenda" ><span><i style={{ background: 'var(--viagens)' }} />País visitado</span><span><i style={{ background: 'var(--ouro)', borderRadius: '50%' }} />Cidade visitada</span><span><i style={{ border: '2px solid var(--ouro)', borderRadius: '50%' }} />Por visitar</span></div>
       </div>
-      <div className="pilha"><h2 style={{ fontSize: '1.2rem' }}>Próximas</h2>
-      {futuras.length ? futuras.map((v) => <CartaoViagem key={v.id} v={v} />) : <Cartao><Vazio texto="Sem viagens marcadas." /></Cartao>}</div>
+      <div className="pilha"><h2 style={{ fontSize: 'var(--t4)' }}>Próximas</h2>
+      {futuras.length ? futuras.map((v) => <CartaoViagem key={v.id} v={v} />) : <Cartao><Vazio desenho="mala" texto="Para onde a seguir? Junta a próxima viagem." /></Cartao>}</div>
       </div>
-      <h2 style={{ margin: '0 0 12px', fontSize: '1.2rem' }}>Já visitei</h2>
-      {feitas.length ? <div className="grelha g3">{feitas.map((v) => <CartaoViagem key={v.id} v={v} />)}</div> : <Cartao><Vazio texto="Sem viagens." /></Cartao>}
+      <h2 style={{ margin: '0 0 12px', fontSize: 'var(--t4)' }}>Já visitei</h2>
+      {feitas.length ? <div className="grelha g3">{feitas.map((v) => <CartaoViagem key={v.id} v={v} />)}</div> : <Cartao><Vazio desenho="mala" texto="Junta as viagens que já fizeste para pintar o mapa." /></Cartao>}
       {nova && <EditarViagem viagem={nova} fechar={() => setNova(null)} />}
     </>
   )

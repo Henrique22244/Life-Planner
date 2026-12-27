@@ -4,6 +4,7 @@ import { definir } from '../base/db'
 import { eur, num, pct, soma } from '../base/numeros'
 import type { Movimento } from '../base/tipos'
 import { BarrasH, Grafico } from '../ui/graficos'
+import { arvores, Faixa } from '../ui/Faixa'
 import { Icone } from '../ui/icones'
 import { Barra, Cabeca, Cartao, Folha, Formulario, Segmentos, Vazio } from '../ui/ui'
 import { anos, patrimonio, porCategoria, projetar, ritmoInvestimento, totais, ultimoPatrimonio } from './calculo'
@@ -28,18 +29,19 @@ function VistaMes() {
   const [novo, setNovo] = useState<'' | 'rapida' | 'receita' | 'despesa' | 'fechar'>('')
   const t = totais(f, mes)
   const p = patrimonio(f, mes)
+  const ultimo = ultimoPatrimonio(f)
   const fecho = f.meses.find((m) => m.mes === mes)
   const doMes = f.movimentos.filter((m) => m.data.startsWith(mes))
   const porNatureza = porNaturezaDe(doMes.filter((m) => m.tipo === 'despesa'))
   useEffect(() => { lancarFixas() }, [])
   return (
     <>
-      <Cabeca titulo={nomeMes(mes)}>
+      <Faixa cena="jardim" n={arvores(ultimo?.valor ?? 0)} titulo={nomeMes(mes)} sub={ultimo ? `Património de ${eur(ultimo.valor, 0)}` : undefined}>
         <button className="bt icone" aria-label="Mês anterior" onClick={() => setMes(somarDias(`${mes}-01`, -1).slice(0, 7))}><Icone nome="esquerda" /></button>
         <select className="simples" aria-label="Ano" value={mes.slice(0, 4)} onChange={(e) => setMes(`${e.target.value}-${mes.slice(5)}`)}>{[...new Set([...anos(f), Number(mes.slice(0, 4))])].sort().map((a) => <option key={a}>{a}</option>)}</select>
         <button className="bt icone" aria-label="Mês seguinte" onClick={() => setMes(somarDias(`${mes}-28`, 5).slice(0, 7))}><Icone nome="direita" /></button>
         <button className="bt ouro" onClick={() => setNovo('rapida')}><Icone nome="mais" />Despesa</button>
-      </Cabeca>
+      </Faixa>
       <div className="grelha g4 numeros">
         <Cartao titulo="Receitas"><p className="valor">{eur(t.receitas)}</p><p className="nota">{t.dividendos > 0 ? `inclui ${eur(t.dividendos)} de dividendos` : ' '}</p></Cartao>
         <Cartao titulo="Despesas"><p className="valor">{eur(t.despesas)}</p><p className="nota">{eur(t.fixas)} fixas · {eur(t.variaveis)} variáveis</p></Cartao>
@@ -53,14 +55,14 @@ function VistaMes() {
         <div className="lado">
           <Cartao titulo="Património no fim do mês" lado={<button className="bt mini" onClick={() => setNovo('fechar')}>{fecho ? 'Editar valores' : 'Pôr valores'}</button>}>
             <p className="valor">{eur(p)}</p>
-            {fecho && fecho.patrimonioManual === null && <table className="tabela" style={{ marginTop: 10 }}><tbody>
+            {fecho && fecho.patrimonioManual === null && <table className="tabela" style={{ marginTop: 12 }}><tbody>
               {fecho.valores ? Object.entries(fecho.valores).map(([id, v]) => <tr key={id}><td>{f.ativos.find((a) => a.id === id)?.nome ?? 'Ativo apagado'}</td><td className="d">{eur(v)}</td></tr>) : <tr><td>Ativos</td><td className="d">{eur(fecho.posicoes)}</td></tr>}
               <tr><td>Conta</td><td className="d">{eur(fecho.conta)}</td></tr>
             </tbody></table>}
           </Cartao>
           <Orcamento despesas={doMes.filter((m) => m.tipo === 'despesa')} />
           <Fixas />
-          {porNatureza.map(([nome, ms]) => <Cartao key={nome} titulo={nome} lado={<strong className="numero">{eur(soma(ms, (m) => m.valor))}</strong>}>{ms.length ? <BarrasH itens={porCategoria(ms)} formato={(v) => eur(v)} /> : <Vazio texto="Sem despesas neste mês." />}</Cartao>)}
+          {porNatureza.map(([nome, ms]) => <Cartao key={nome} titulo={nome} lado={<strong className="numero">{eur(soma(ms, (m) => m.valor))}</strong>}>{ms.length ? <BarrasH itens={porCategoria(ms)} formato={(v) => eur(v)} /> : <Vazio desenho="moedas" texto="Ainda sem despesas neste mês." />}</Cartao>)}
         </div>
       </div>
       {novo === 'rapida' && <DespesaRapida fechar={() => setNovo('')} />}
@@ -100,7 +102,7 @@ function VistaAno() {
           <thead><tr><th>Mês</th><th className="d">Receitas</th><th className="d">Fixas</th><th className="d">Variáveis</th><th className="d">Investido</th><th className="d">Poupança</th><th className="d">Património</th></tr></thead>
           <tbody>{ts.map((t, i) => <tr key={meses[i]}><td>{MESES[i]}</td><td className="d">{eur(t.receitas)}</td><td className="d">{eur(t.fixas)}</td><td className="d">{eur(t.variaveis)}</td><td className="d">{eur(t.investido)}</td><td className="d">{pct(t.taxa)}</td><td className="d">{eur(ps[i])}</td></tr>)}</tbody>
         </table></div></Cartao>
-        <div className="lado">{listas.map(([nome, itens]) => <Cartao key={nome} titulo={nome}>{itens.length ? <BarrasH itens={itens.slice(0, 12)} formato={(v) => eur(v)} /> : <Vazio texto={`Ainda sem movimentos em ${ano}.`} />}</Cartao>)}</div>
+        <div className="lado">{listas.map(([nome, itens]) => <Cartao key={nome} titulo={nome}>{itens.length ? <BarrasH itens={itens.slice(0, 12)} formato={(v) => eur(v)} /> : <Vazio desenho="moedas" texto={`Ainda sem movimentos em ${ano}.`} />}</Cartao>)}</div>
       </div>
     </>
   )
@@ -130,7 +132,7 @@ function VistaObjetivos() {
       </div>
       {nAnos > 0 && <div className="grelha" style={{ marginTop: 16 }}><Cartao titulo="Projeção">
         <Grafico tipo="linha" altura={260} rotulos={pontos.map((i) => String(ano + i))} formato={(v) => eur(v, 0)} alvo={o.objetivoFinal ? { nome: 'Objetivo', valor: o.objetivoFinal } : undefined} series={[{ nome: 'Património projetado', cor: 'var(--financas)', valores: pontos.map((i) => serie[i * 12]!) }]} />
-        <p className="nota" style={{ marginTop: 10 }}>Parte de {eur(p?.valor ?? 0)}{p && ` (${nomeMes(p.mes)})`}, com {eur(ritmo, 0)} por mês e {num(o.rentabilidade)} % ao ano.{chega >= 0 && ` Chega ao objetivo daqui a ${num(chega / 12)} anos.`}</p>
+        <p className="nota" style={{ marginTop: 12 }}>Parte de {eur(p?.valor ?? 0)}{p && ` (${nomeMes(p.mes)})`}, com {eur(ritmo, 0)} por mês e {num(o.rentabilidade)} % ao ano.{chega >= 0 && ` Chega ao objetivo daqui a ${num(chega / 12)} anos.`}</p>
       </Cartao></div>}
       {editar && <Folha titulo="Metas de poupança" fechar={() => setEditar(false)}><Formulario inicial={{ ...o }} campos={[
         { n: 'taxaPoupanca', r: 'Taxa de poupança (%)', t: 'numero', obrig: true, meio: true }, { n: 'objetivoAnual', r: 'Investir por ano (€)', t: 'numero', obrig: true, meio: true },

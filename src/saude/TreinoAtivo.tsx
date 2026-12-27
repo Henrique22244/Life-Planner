@@ -84,7 +84,7 @@ export function TreinoAtivo() {
   const mudarDescanso = (t: number) => { setAte(t); localStorage.setItem(DESCANSO, String(t)) }
   const fim = treinos.find((t) => t.id === acabado)
   if (fim) return <Fim treino={fim} treinos={treinos} />
-  if (!treino) return <><Cabeca titulo="Treino" /><Cartao><Vazio texto="Não há nenhum treino a decorrer."><a className="bt ouro" href="#/saude/treinos">Escolher um plano</a></Vazio></Cartao></>
+  if (!treino) return <><Cabeca titulo="Treino" /><Cartao><Vazio desenho="montanha" texto="Não há nenhum treino a decorrer."><a className="bt ouro" href="#/saude/treinos">Escolher um plano</a></Vazio></Cartao></>
 
   const id = treino.id
   const mudarItens = (f: (itens: ItemTreino[]) => ItemTreino[]) => alterar('treinos', id, (t) => ({ itens: f(t.itens) }))
@@ -136,13 +136,13 @@ export function TreinoAtivo() {
             <div className="linha entre" style={{ marginTop: 12 }}>
               <div className="acoes"><button className="bt mini" onClick={() => mudarItem(k, (i) => ({ ...i, series: [...i.series, { tipo: 'Normal', kg: i.series.at(-1)?.kg ?? 0, reps: i.series.at(-1)?.reps ?? 10, feita: false }] }))}>+ série</button>
                 {item.series.length > 1 && <button className="bt mini" onClick={() => mudarItem(k, (i) => ({ ...i, series: i.series.slice(0, -1) }))}>− série</button>}</div>
-              <label className="linha nota" style={{ gap: 6 }}><Icone nome="relogio" tamanho={16} /><select className="simples mini" aria-label="Descanso" value={item.descanso} onChange={(e) => { const descanso = Number(e.target.value); mudarItem(k, (i) => ({ ...i, descanso })) }}>
+              <label className="linha nota" style={{ gap: 8 }}><Icone nome="relogio" tamanho={16} /><select className="simples mini" aria-label="Descanso" value={item.descanso} onChange={(e) => { const descanso = Number(e.target.value); mudarItem(k, (i) => ({ ...i, descanso })) }}>
                 {[...new Set([0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, item.descanso])].sort((a, b) => a - b).map((n) => <option key={n} value={n}>{n ? duracao(n) : 'Sem descanso'}</option>)}</select></label>
             </div>
           </Cartao>
         )
       })}</div>
-      <button className="bt largo" style={{ marginTop: 14 }} onClick={() => setEscolher(true)}><Icone nome="mais" />Juntar exercício</button>
+      <button className="bt largo" style={{ marginTop: 16 }} onClick={() => setEscolher(true)}><Icone nome="mais" />Juntar exercício</button>
       {ate > 0 && <Descanso key={ate} ate={ate} mudar={mudarDescanso} />}
       {escolher && <Folha titulo="Juntar exercício" fechar={() => setEscolher(false)}><Escolher escolher={(e) => {
         const antes = ultimaVez(treinos, e.id)[0]

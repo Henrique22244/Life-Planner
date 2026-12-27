@@ -44,7 +44,7 @@ export function QuadradosMes({ mes }: { mes: string }) {
     { nome: `Sono de ${metas.sono} h`, feito: (d) => (valor.get(`${d}|sono`) ?? 0) >= metas.sono, semana: 7 },
     { nome: 'Água', feito: (d) => (valor.get(`${d}|agua`) ?? 0) >= metas.copos, semana: 7 },
     // A água, o sono e o treino já têm linha própria.
-    ...habitos.filter((h) => !h.ligacao || h.ligacao === 'diario').map((h) => {
+    ...habitos.filter((h) => !h.ligacao || h.ligacao === 'diario' || h.ligacao === 'leitura').map((h) => {
       const dias = new Set(marcas.get(chaveDe(h)))
       return {
         nome: h.nome, semana: h.evitar ? 7 : h.metaSemana, chave: h.ligacao ? undefined : chaveDe(h), evitar: h.evitar, alvo: h.alvo,

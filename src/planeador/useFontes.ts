@@ -12,6 +12,7 @@ export function useFontes(): Fontes {
   const treinos = useVivos('treinos')
   const cardio = useVivos('cardio')
   const medidas = useVivos('medidas')
+  const livros = useVivos('livros')
   return useMemo(() => {
     const noPeriodo = (data: string, ano: number, trimestre: number) =>
       data.startsWith(String(ano)) && (!trimestre || trimestreDe(data) === trimestre)
@@ -22,8 +23,9 @@ export function useFontes(): Fontes {
         case 'investido': return resumoAtivos(financas, financas.ativos).valor
         case 'treinos': return terminados(treinos).filter((t) => noPeriodo(diaTreino(t), ano, trimestre)).length
         case 'cardio': return cardio.filter((c) => noPeriodo(c.data, ano, trimestre)).length
+        case 'livros': return livros.filter((l) => l.estado === 'Lido' && noPeriodo(l.fim, ano, trimestre)).length
         default: return recentes.find((m) => m[fonte] !== null)?.[fonte] ?? null
       }
     }
-  }, [financas, treinos, cardio, medidas])
+  }, [financas, treinos, cardio, medidas, livros])
 }

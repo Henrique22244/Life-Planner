@@ -23,7 +23,7 @@ function Teclado({ titulo, erro, completo }: { titulo: string; erro: string; com
   })
   return (
     <>
-      <div><h2 style={{ fontSize: '1.3rem' }}>{titulo}</h2><p className="erro" role="alert" style={{ minHeight: 22, marginTop: 6 }}>{erro}</p></div>
+      <div><h2 style={{ fontSize: 'var(--t4)' }}>{titulo}</h2><p className="erro" role="alert" style={{ minHeight: 22, marginTop: 8 }}>{erro}</p></div>
       <div className="pontos" role="img" aria-label={`${pin.length} de ${DIGITOS} algarismos`}>{Array.from({ length: DIGITOS }, (_, i) => <i key={i} className={i < pin.length ? 'cheio' : ''} />)}</div>
       <div className="teclado">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => <button type="button" key={d} onClick={() => juntar(d)}>{d}</button>)}

@@ -22,7 +22,7 @@ export function DespesaRapida({ fechar, viagemId = '' }: { fechar: () => void; v
   return (
     <Folha titulo="Nova despesa" fechar={fechar}>
       <div className="form">
-        <label className="campo"><span>Valor (€)</span><input autoFocus inputMode="decimal" autoComplete="off" value={valor} placeholder="0,00" onChange={(e) => { setValor(e.target.value); setErro('') }} style={{ fontSize: '2rem', fontWeight: 600 }} /></label>
+        <label className="campo"><span>Valor (€)</span><input autoFocus inputMode="decimal" autoComplete="off" value={valor} placeholder="0,00" onChange={(e) => { setValor(e.target.value); setErro('') }} style={{ fontSize: 'var(--t6)', fontWeight: 600 }} /></label>
         {erro && <p className="erro" role="alert">{erro}</p>}
         <div className="fichas" role="group" aria-label="Fixa ou variável">{([['variavel', 'Variável'], ['fixa', 'Fixa']] as const).map(([v, n]) => <button key={v} aria-pressed={natureza === v} onClick={() => setNatureza(v)}>{n}</button>)}</div>
         <span className="nota">Categoria</span>
@@ -58,7 +58,7 @@ export function EditarMovimento({ mov, fechar }: { mov: Partial<Movimento> & Pic
 
 export function ListaMovimentos({ movs, vazio }: { movs: Movimento[]; vazio: string }) {
   const [editar, setEditar] = useState<Movimento | null>(null)
-  if (!movs.length) return <Vazio texto={vazio} />
+  if (!movs.length) return <Vazio desenho="moedas" texto={vazio} />
   return (
     <>
       <ul className="lista">{[...movs].sort((a, b) => b.data.localeCompare(a.data)).map((m) => (

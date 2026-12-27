@@ -36,7 +36,7 @@ export function Cardio() {
       <div className="grelha g2">
         <Cartao titulo="Sessões">{lista.length ? <ul className="lista">{lista.map((c) => (
           <li key={c.id}><button className="toque" onClick={() => setEditar(c)}><strong>{c.tipo}</strong><span>{dataCurta(c.data)} · {[`${num(c.minutos)} min`, c.km > 0 && `${num(c.km, 2)} km`, ritmo(c), c.pulsacao > 0 && `${num(c.pulsacao, 0)} bpm`].filter(Boolean).join(' · ')}</span></button></li>
-        ))}</ul> : <Vazio texto="Ainda sem sessões registadas." />}</Cartao>
+        ))}</ul> : <Vazio desenho="montanha" texto="Regista a primeira corrida ou caminhada." />}</Cartao>
         {comKm.length > 1 && <Cartao titulo="Distância por sessão"><Grafico tipo="colunas" rotulos={comKm.map((c, i) => `${dataCurta(c.data)}${comKm.findIndex((x) => x.data === c.data) !== i ? ' ' : ''}`)} formato={(v) => `${num(v, 2)} km`} series={[{ nome: 'Distância', cor: 'var(--saude)', valores: comKm.map((c) => c.km) }]} /></Cartao>}
       </div>
       {editar && <EditarCardio cardio={editar} fechar={() => setEditar(null)} />}

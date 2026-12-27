@@ -1,13 +1,13 @@
 .cara { flex: none; } .cara circle { fill: color-mix(in srgb, var(--flor) 62%, #fff); } .cara path { fill: none; stroke: #2a2330; stroke-width: 2.4; stroke-linecap: round; }
 .humores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-.humores button { display: grid; justify-items: center; gap: 5px; padding: 8px 2px; border-radius: 14px; font-size: 0.78rem; min-height: 44px; }
+.humores button { display: grid; justify-items: center; gap: 4px; padding: 8px 2px; border-radius: var(--r2); font-size: var(--t1); min-height: 44px; }
 .humores button:hover { background: var(--sup2); }
 .humores button[aria-pressed='true'] { background: var(--sup2); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ouro); }
-.energia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.energia button { height: 44px; border-radius: 12px; background: var(--trilho); }
+.energia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.energia button { height: 44px; border-radius: var(--r2); background: var(--trilho); }
 .energia button[aria-pressed='true'] { background: var(--ouro); }
-.fila-humor { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
-.fila-humor button { display: grid; justify-items: center; gap: 4px; padding: 6px 0; border-radius: 12px; font-size: 0.82rem; }
+.fila-humor { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+.fila-humor button { display: grid; justify-items: center; gap: 4px; padding: 6px 0; border-radius: var(--r2); font-size: var(--t2); }
 .fila-humor button[aria-pressed='true'] { background: var(--sup2); }
 .fila-humor i { width: 34px; height: 34px; border-radius: 50%; border: 2px dashed var(--linha); }
 .respirar { position: relative; width: 170px; height: 170px; margin: 8px auto 18px; }
@@ -21,7 +21,7 @@
 .legenda i.tracejado { height: 0; width: 18px; border-radius: 0; border-top: 2px dashed var(--texto); vertical-align: middle; }
 .avaliar { display: grid; gap: 8px; } .avaliar input { appearance: none; -webkit-appearance: none; width: 100%; height: 30px; margin: 0; background: linear-gradient(90deg, var(--flor) var(--v), var(--trilho) var(--v)) center / 100% 8px no-repeat; }
 .avaliar input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--flor); border: 3px solid var(--sup); box-shadow: 0 0 0 1px var(--flor); } .avaliar .por-avaliar { opacity: 0.45; }
-.faixa-ano p { margin-bottom: 6px; } .faixa-ano strong { font-family: var(--titulos); font-weight: 400; font-size: 1.6rem; margin-right: 6px; }
+.faixa-ano p { margin-bottom: 8px; } .faixa-ano strong { font-family: var(--titulos); font-weight: 400; font-size: var(--t5); margin-right: 6px; }
 .faixa-ano svg { width: 100%; height: 74px; } .faixa-ano path { fill: none; stroke-width: 2; }
 .faixa-ano .vazios { stroke: color-mix(in srgb, var(--texto3) 55%, var(--sup)); } .faixa-ano .cheios { stroke: color-mix(in srgb, var(--ouro) 62%, var(--sup)); } .faixa-ano .agora { stroke: var(--terra); stroke-width: 3.5; }
-.faixa-meses { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 0.74rem; color: var(--texto2); }
+.faixa-meses { display: grid; grid-template-columns: repeat(12, 1fr); font-size: var(--t1); color: var(--texto2); }

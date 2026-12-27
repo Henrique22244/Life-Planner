@@ -60,7 +60,7 @@ function VerAtivo({ f, ativo, fechar }: { f: DadosFinancas; ativo: Ativo; fechar
   return (
     <Folha titulo={ativo.nome} fechar={fechar} larga>
       <p className="valor">{eur(r.valor)}</p>
-      <p style={{ marginBottom: 14 }}><Ganho v={r.ganho} r={r.rent} /></p>
+      <p style={{ marginBottom: 16 }}><Ganho v={r.ganho} r={r.rent} /></p>
       <table className="tabela"><tbody>
         <tr><td>Investido</td><td className="d">{eur(r.investido)}</td></tr>
         <tr><td>Unidades</td><td className="d">{num(r.unidades, 6)}</td></tr>
@@ -98,7 +98,7 @@ export function Carteiras() {
       </Cabeca>
       <div className="grelha g2" style={{ marginBottom: 16 }}>
         <Cartao titulo="Valor investido"><p className="valor grande">{eur(total.valor)}</p><p><Ganho v={total.ganho} r={total.rent} /></p><p className="nota" style={{ marginTop: 8 }}>{eur(total.investido)} em reforços · {eur(total.dividendos)} em dividendos</p></Cartao>
-        <Cartao titulo="Distribuição">{cs.length ? <GraficoCircular itens={cs.filter((x) => x.r.valor > 0).map((x) => ({ nome: x.c.nome, valor: x.r.valor }))} formato={eur} /> : <Vazio texto="Sem carteiras." />}</Cartao>
+        <Cartao titulo="Distribuição">{cs.length ? <GraficoCircular itens={cs.filter((x) => x.r.valor > 0).map((x) => ({ nome: x.c.nome, valor: x.r.valor }))} formato={eur} /> : <Vazio desenho="moedas" texto="Cria uma carteira para veres como se reparte o que investes." />}</Cartao>
       </div>
       <div className="grelha g3">{cs.map(({ c, ativos, r }) => (
         <Cartao key={c.id} titulo={c.nome} lado={<button className="bt mini" onClick={() => setCarteira(c)}>Editar</button>}>

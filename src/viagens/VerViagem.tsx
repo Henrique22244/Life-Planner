@@ -46,11 +46,11 @@ export function VerViagem({ viagem: v }: { viagem: Viagem }) {
   const datas = v.inicio ? `${dataCompleta(v.inicio)}${v.fim && v.fim !== v.inicio ? ` a ${dataCompleta(v.fim)}` : ''}${v.inicio >= hoje() ? `, ${faltam(v.inicio)}` : ''}` : 'Sem data'
   return (
     <>
-      <a className="nota linha" href="#/viagens" style={{ gap: 4, marginBottom: 10 }}><Icone nome="esquerda" tamanho={16} />Viagens</a>
+      <a className="nota linha" href="#/viagens" style={{ gap: 4, marginBottom: 12 }}><Icone nome="esquerda" tamanho={16} />Viagens</a>
       <Cabeca titulo={v.nome} sub={`${v.cidades.map((c) => c.nome).join(', ')} · ${datas}`}><button className="bt" onClick={() => setEditar(true)}>Editar</button><button className="bt ouro" onClick={() => setJuntar(dias.includes(hoje()) ? hoje() : (dias[0] ?? ''))}><Icone nome="mais" />Plano</button></Cabeca>
       <div className="grelha g21">
         <Cartao titulo="Plano dia a dia">
-          <div className="pilha" style={{ gap: 20 }}>{grupos.map((g) => (
+          <div className="pilha" style={{ gap: 24 }}>{grupos.map((g) => (
             <section key={g.d}>
               <div className="linha entre" style={{ marginBottom: 4 }}><div><strong>{g.nome}</strong> <span className="nota">{g.sub}</span></div><button className="bt mini icone" aria-label={`Acrescentar em ${g.nome}`} onClick={() => setJuntar(g.d)}><Icone nome="mais" tamanho={16} /></button></div>
               {g.is.length ? <ul className="lista">{g.is.map((i) => <li key={i.id}><Visto feito={i.feito} rotulo={i.texto} mudar={() => alterar('itensViagem', i.id, { feito: !i.feito })} />
@@ -62,13 +62,13 @@ export function VerViagem({ viagem: v }: { viagem: Viagem }) {
           {(v.alojamento || v.transporte || v.notas) && <Cartao titulo="Detalhes"><div className="pilha">{v.alojamento && <p><span className="nota">Alojamento</span><br />{v.alojamento}</p>}{v.transporte && <p><span className="nota">Transporte</span><br />{v.transporte}</p>}{v.notas && <p style={{ whiteSpace: 'pre-wrap' }}>{v.notas}</p>}</div></Cartao>}
           <Cartao titulo="Custos" icone="financas" lado={<button className="bt mini" onClick={() => setDespesa(true)}>+ Despesa</button>}>
             <p className="valor">{eur(total)}{v.orcamento > 0 && <small> de {eur(v.orcamento, 0)}</small>}</p>
-            {v.orcamento > 0 && <div style={{ margin: '12px 0' }}><Barra valor={total / v.orcamento} cor={total > v.orcamento ? 'var(--mau)' : undefined} />{total > v.orcamento && <p className="mau nota" style={{ marginTop: 6 }}>{eur(total - v.orcamento)} acima do orçamento</p>}</div>}
+            {v.orcamento > 0 && <div style={{ margin: '12px 0' }}><Barra valor={total / v.orcamento} cor={total > v.orcamento ? 'var(--mau)' : undefined} />{total > v.orcamento && <p className="mau nota" style={{ marginTop: 8 }}>{eur(total - v.orcamento)} acima do orçamento</p>}</div>}
             {categorias.length > 1 && <div style={{ margin: '14px 0' }}><BarrasH itens={categorias} formato={(x) => eur(x)} /></div>}
             <ListaMovimentos movs={gastos} vazio="Sem despesas." />
           </Cartao>
           <Cartao titulo="O que levar" lado={mala.length > 0 && <span className="nota">{mala.filter((m) => m.feito).length} de {mala.length}</span>}>
             <ul className="lista">{mala.map((i) => <li key={i.id}><Visto feito={i.feito} rotulo={i.texto} mudar={() => alterar('itensViagem', i.id, { feito: !i.feito })} /><span className={`cresce ${i.feito ? 'feito' : ''}`}>{i.texto}</span><button className="bt mini icone" aria-label={`Apagar ${i.texto}`} onClick={() => apagar('itensViagem', i.id)}><Icone nome="fechar" tamanho={15} /></button></li>)}</ul>
-            <form className="linha" style={{ marginTop: 10 }} onSubmit={async (e) => { e.preventDefault(); if (!levar.trim()) return; setLevar(''); await criar('itensViagem', { viagemId: v.id, tipo: 'levar', data: '', hora: '', texto: levar.trim(), detalhe: '', feito: false, ordem: Date.now() }) }}>
+            <form className="linha" style={{ marginTop: 12 }} onSubmit={async (e) => { e.preventDefault(); if (!levar.trim()) return; setLevar(''); await criar('itensViagem', { viagemId: v.id, tipo: 'levar', data: '', hora: '', texto: levar.trim(), detalhe: '', feito: false, ordem: Date.now() }) }}>
               <input className="entrada" value={levar} placeholder="Juntar à lista" aria-label="Juntar à lista" onChange={(e) => setLevar(e.target.value)} /><button className="bt icone" aria-label="Juntar"><Icone nome="mais" /></button></form>
           </Cartao>
         </div>

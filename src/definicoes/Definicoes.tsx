@@ -24,7 +24,7 @@ function Copia() {
   return (
     <Cartao titulo="Passar para o outro aparelho">
       <p className="nota">{dias === null ? 'Ainda não exportaste neste aparelho.' : dias === 0 ? 'Exportado hoje.' : `Última exportação há ${n(dias, 'dia', 'dias')}.`}</p>
-      <div className="acoes" style={{ marginTop: 14 }}><button className="bt ouro" disabled={espera} onClick={() => sair(true)}>{espera ? 'A preparar…' : 'Exportar tudo'}</button><button className="bt" disabled={espera} onClick={() => sair(false)}>Exportar sem fotos</button></div>
+      <div className="acoes" style={{ marginTop: 16 }}><button className="bt ouro" disabled={espera} onClick={() => sair(true)}>{espera ? 'A preparar…' : 'Exportar tudo'}</button><button className="bt" disabled={espera} onClick={() => sair(false)}>Exportar sem fotos</button></div>
     </Cartao>
   )
 }

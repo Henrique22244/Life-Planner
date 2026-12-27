@@ -18,7 +18,7 @@ export function Fixas() {
       {fixas.length ? <ul className="lista">{fixas.map((f) => (
         <li key={f.id}><button className="toque" onClick={() => setEditar(f)}><strong>{f.descricao || f.categoria}</strong><span>dia {Number(f.desde.slice(8))} · desde {dataCurta(f.desde)}</span></button>
           <strong className={`numero ${f.tipo === 'receita' ? 'bom' : ''}`}>{f.tipo === 'receita' ? '+' : '−'}{eur(f.valor)}</strong></li>
-      ))}</ul> : <Vazio texto="Nada a repetir." />}
+      ))}</ul> : <Vazio desenho="moedas" texto="Rendas e subscrições que se repetem todos os meses ficam aqui." />}
       {editar && <Folha titulo={`${editar.id ? 'Editar' : 'Nova'} ${editar.tipo} mensal`} fechar={() => setEditar(null)}>
         <Formulario inicial={{ desde: mesQueVem, categoria: lista[0], descricao: '', ...editar }} campos={[
           { n: 'valor', r: 'Valor (€)', t: 'numero', obrig: true, meio: true }, { n: 'desde', r: 'Primeiro lançamento', t: 'data', obrig: true, meio: true },

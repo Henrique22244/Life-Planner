@@ -18,7 +18,7 @@ function useLargura() {
 }
 
 /** Marcas redondas do eixo, entre o mínimo e o máximo. */
-export function marcas(min: number, max: number, n = 4): number[] {
+export function marcas(min: number, max: number, n = 3): number[] {
   if (min === max) { min -= 1; max += 1 }
   const bruto = (max - min) / n
   const p = 10 ** Math.floor(Math.log10(bruto))
@@ -58,13 +58,15 @@ export function Grafico({ tipo, series, rotulos, formato, alvo, altura = 200, de
     const k = Math.floor((e.clientX - e.currentTarget.getBoundingClientRect().left - esq) / banda)
     setI(k >= 0 && k < rotulos.length ? k : null)
   }
+  // Sem apontar, o destaque é da coluna mais recente.
+  const ultima = rotulos.findLastIndex((_, k) => series.some((s) => s.valores[k]))
   const largura = Math.min(24, (banda * 0.7) / series.length - 2)
   return (
     <figure>
       <div className="grafico" ref={ref} style={{ minHeight: altura }}>
         {w > 0 && <svg width={w} height={altura} onPointerMove={apontar} onPointerDown={apontar} onPointerLeave={() => setI(null)}
           role="img" aria-label={`Gráfico de ${series.map((s) => s.nome).join(', ')}. Os valores estão na tabela abaixo.`}>
-          {eixo.map((v) => <g key={v}><line x1={esq} x2={w - dir} y1={y(v)} y2={y(v)} stroke="var(--linha)" /><text x={esq - 7} y={y(v) + 4} textAnchor="end">{curto(v)}</text></g>)}
+          {eixo.map((v) => <g key={v}><line className={v === (min < 0 && max >= 0 ? 0 : min) ? 'base' : 'guia'} x1={esq} x2={w - dir} y1={y(v)} y2={y(v)} /><text x={esq - 7} y={y(v) + 4} textAnchor="end">{curto(v)}</text></g>)}
           {rotulos.map((r, k) => k % saltar === 0 && <text key={r} x={x(k)} y={altura - 6} textAnchor="middle">{r}</text>)}
           {i !== null && <line x1={x(i)} x2={x(i)} y1={topo} y2={altura - baixo} stroke="var(--texto3)" />}
           {tipo === 'colunas' && series.map((s, si) => s.valores.map((v, k) => {
@@ -75,7 +77,7 @@ export function Grafico({ tipo, series, rotulos, formato, alvo, altura = 200, de
             const d = v > 0
               ? `M${x0},${cima + h}V${cima + r}Q${x0},${cima} ${x0 + r},${cima}H${x0 + largura - r}Q${x0 + largura},${cima} ${x0 + largura},${cima + r}V${cima + h}Z`
               : `M${x0},${cima}V${cima + h - r}Q${x0},${cima + h} ${x0 + r},${cima + h}H${x0 + largura - r}Q${x0 + largura},${cima + h} ${x0 + largura},${cima + h - r}V${cima}Z`
-            return <path key={`${s.nome}${k}`} d={d} fill={s.cor} opacity={i === null || i === k ? 1 : 0.5} />
+            return <path key={`${s.nome}${k}`} d={d} fill={s.cor} opacity={k === (i ?? ultima) ? 1 : 0.5} />
           }))}
           {alvo && <g><line x1={esq} x2={w - dir} y1={y(alvo.valor)} y2={y(alvo.valor)} stroke="var(--texto2)" strokeWidth="1.5" strokeDasharray="6 4" />
             <text x={esq + 4} y={y(alvo.valor) - 5} style={{ fill: 'var(--texto2)' }}>{alvo.nome} {formato(alvo.valor)}</text></g>}
@@ -86,9 +88,9 @@ export function Grafico({ tipo, series, rotulos, formato, alvo, altura = 200, de
             const d = pts.map(([a, b], k) => `${k ? 'L' : 'M'}${a},${b}`).join('')
             return (
               <g key={s.nome}>
-                {series.length === 1 && <path d={`${d}L${fim[0]},${y(min)}L${pts[0]![0]},${y(min)}Z`} fill={s.cor} opacity="0.1" />}
-                <path d={d} fill="none" stroke={s.cor} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-                <circle cx={fim[0]} cy={fim[1]} r="4.5" fill={s.cor} stroke="var(--sup)" strokeWidth="2" />
+                {series.length === 1 && <path d={`${d}L${fim[0]},${y(min)}L${pts[0]![0]},${y(min)}Z`} fill={s.cor} opacity="0.14" />}
+                <path d={d} fill="none" stroke={s.cor} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <circle cx={fim[0]} cy={fim[1]} r="5.5" fill={s.cor} stroke="var(--sup)" strokeWidth="2" />
                 {series.length === 1 && i === null && <text className="fim" x={Math.min(fim[0], w - dir)} y={fim[1] - 10} textAnchor="end">{formato(fim[2])}</text>}
                 {i !== null && s.valores[i] !== null && <circle cx={x(i)} cy={y(s.valores[i]!)} r="4.5" fill={s.cor} stroke="var(--sup)" strokeWidth="2" />}
               </g>
@@ -136,7 +138,7 @@ export function GraficoCircular({ itens, formato }: { itens: { nome: string; val
             const arco = (x.valor / total) * volta
             const inicio = antes
             antes += arco
-            return <circle key={x.nome} cx="88" cy="88" r={raio} fill="none" stroke={cor(k)} strokeWidth="28" transform="rotate(-90 88 88)"
+            return <circle key={x.nome} cx="88" cy="88" r={raio} fill="none" stroke={cor(k)} strokeWidth="18" transform="rotate(-90 88 88)"
               strokeDasharray={`${itens.length > 1 ? Math.max(1.5, arco - 2) : arco} ${volta}`} strokeDashoffset={-inicio} opacity={sobre && dica.k !== k ? 0.4 : 1} {...eventos(k)} />
           })}
           <text x="88" y="82" textAnchor="middle" className="rotulo">Total</text>

@@ -4,15 +4,15 @@
 .mapa g path.visitado { fill: var(--viagens); }
 .mapa .cidade { fill: var(--sup); stroke: var(--ouro); cursor: pointer; }
 .mapa .cidade.visitada { fill: var(--ouro); stroke: var(--sup); }
-.mapa-botoes { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 6px; }
+.mapa-botoes { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 8px; }
 .mapa-espera { position: absolute; inset: 0; display: grid; place-items: center; }
 .cartao-viagem { padding: 0; overflow: hidden; display: block; }
 .cartao-viagem .capa { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; }
-.cartao-viagem .texto { padding: 14px 16px 16px; display: grid; gap: 6px; }
+.cartao-viagem .texto { padding: 14px 16px 16px; display: grid; gap: 8px; }
 .fotos { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
-.fotos button { aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
+.fotos button { aspect-ratio: 1; border-radius: var(--r2); overflow: hidden; }
 .fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.foto-grande { width: 100%; max-height: 66dvh; object-fit: contain; border-radius: 12px; margin-bottom: 14px; }
+.foto-grande { width: 100%; max-height: 66dvh; object-fit: contain; border-radius: var(--r2); margin-bottom: 16px; }
 .cidades-escolhidas { display: flex; flex-wrap: wrap; gap: 8px; }
-.cidades-escolhidas span { display: inline-flex; align-items: center; gap: 6px; background: var(--sup2); border-radius: 99px; padding: 6px 6px 6px 13px; }
+.cidades-escolhidas span { display: inline-flex; align-items: center; gap: 8px; background: var(--sup2); border-radius: var(--r4); padding: 6px 6px 6px 13px; }
 .cidades-escolhidas button { width: 28px; height: 28px; display: grid; place-items: center; }

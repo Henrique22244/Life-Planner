@@ -1,7 +1,7 @@
 import { db, NOMES_TABELAS, type NomeTabela } from './db'
 import type { Foto, Registo } from './tipos'
 
-export const VERSAO_FICHEIRO = 2
+export const VERSAO_FICHEIRO = 3
 
 export interface Ficheiro {
   app: 'vida'

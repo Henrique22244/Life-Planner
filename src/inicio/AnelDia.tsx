@@ -31,7 +31,7 @@ export function AnelDia({ partes, pontos, conselho }: { partes: Parte[]; pontos:
   const [ativa, setAtiva] = useState('')
   const vista = partes.find((p) => p.nome === ativa)
   return (
-    <Cartao titulo="O teu dia" icone="alvo" area="planeador">
+    <Cartao className="protagonista" titulo="O teu dia" area="planeador">
       <div className="dia-anel" data-completo={pontos >= 100 || undefined}>
         <div className="fatias" role="img" aria-label={`${pontos} pontos em 100`}>
           <Fatias partes={partes} ativa={vista ? ativa : ''} />

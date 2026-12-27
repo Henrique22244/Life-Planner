@@ -52,7 +52,7 @@ function Hoje({ tarefas, dia }: { tarefas: Tarefa[]; dia: string }) {
   const sugestoes = [...new Set([...porFazer, ...r.sugestoes.map((t) => t.titulo)])].slice(0, 3)
   return (
     <Cartao titulo="Top 3 de hoje" icone="lista" area="planeador" lado={<a className="nota" href="#/planeador/dia">Abrir dia</a>}>
-      <p style={{ marginBottom: 14 }}>{frases.length ? `${frases.join(' e ')}.` : 'Sem atrasos nem prazos esta semana.'}{porFazer.length > 0 && ` De ontem ficou por fazer: ${porFazer.join(', ')}.`}</p>
+      <p style={{ marginBottom: 16 }}>{frases.length ? `${frases.join(' e ')}.` : 'Sem atrasos nem prazos esta semana.'}{porFazer.length > 0 && ` De ontem ficou por fazer: ${porFazer.join(', ')}.`}</p>
       <Prioridades data={dia} sugestoes={sugestoes} />
       {r.proximas.length > 0 && <><h2 style={{ margin: '18px 0 8px' }}>Prazos próximos</h2><ListaTarefas tarefas={r.proximas.slice(0, 5)} vazio="" /></>}
     </Cartao>
@@ -112,6 +112,7 @@ export function Inicio() {
       {temDados && copiaAtrasada() && <div className="aviso"><span>{diasSemCopia() === null ? 'Ainda não exportaste os dados deste aparelho.' : 'Há 7 dias ou mais que não exportas neste aparelho.'}</span><a className="bt mini" href="#/definicoes">Exportar</a></div>}
       {temDados && nDia >= 5 && nDia <= 9 && <div className="aviso"><span>É altura da revisão do mês.</span><a className="bt mini" href="#/planeador/revisao">Fazer revisão</a></div>}
       <div className="inicio-topo"><Frase /><div className="acoes"><button className="bt" onClick={() => setNovo('tarefa')}><Icone nome="mais" />Tarefa</button><button className="bt" onClick={() => setNovo('despesa')}><Icone nome="mais" />Despesa</button></div></div>
+      <AnelDia partes={partes} pontos={pontos} conselho={conselho} />
       <div className="grelha inicio-grelha">
         <div className="lado">
           <Ladrilhos itens={itens} data={dia} />
@@ -120,7 +121,6 @@ export function Inicio() {
           <Cartao titulo="Como te sentes?" lado={<a className="nota" href="#/diario">Diário</a>}><EscolherHumor data={dia} /></Cartao>
         </div>
         <div className="lado">
-          <AnelDia partes={partes} pontos={pontos} conselho={conselho} />
           <Hoje tarefas={tarefas} dia={dia} />
           <ASeguir itens={itens} data={dia} />
           <Desafio />
@@ -146,7 +146,7 @@ export function Inicio() {
         </div>
         <div className="lado">
           <Cartao titulo="Objetivos 2027" icone="alvo" area="planeador" lado={<a className="nota" href="#/planeador/objetivos">Ver todos</a>}>
-            {objetivos.length ? <div className="aneis">{areasDe(objetivos, fontes).map((a) => <a key={a.area} href="#/planeador/objetivos"><Anel valor={a.media} rotulo={`${a.area}: ${Math.round(a.media * 100)} %`} /><span>{a.area}</span></a>)}</div> : <Vazio texto="Ainda sem objetivos." />}
+            {objetivos.length ? <div className="aneis">{areasDe(objetivos, fontes).map((a) => <a key={a.area} href="#/planeador/objetivos"><Anel valor={a.media} rotulo={`${a.area}: ${Math.round(a.media * 100)} %`} /><span>{a.area}</span></a>)}</div> : <Vazio desenho="montanha" texto="Escolhe o primeiro objetivo do ano." />}
           </Cartao>
           <Cartao titulo="Próxima viagem" icone="viagens" area="viagens" para={proxima ? `viagens/${proxima.id}` : 'viagens'}>
             {proxima ? <><p className="valor">{proxima.nome}</p><p className="nota">{dataCurta(proxima.inicio)}, {proxima.inicio > dia ? faltam(proxima.inicio) : 'a decorrer'}</p></> : <p className="nota">Sem viagens marcadas.</p>}

@@ -59,8 +59,8 @@ export function Ladrilhos({ itens, data }: { itens: ItemHabito[]; data: string }
   return (
     <Cartao titulo="Hábitos" icone="flor" lado={<div className="linha"><strong className="numero"><span key={feitos.length} className="sobe">{feitos.length}</span> de {meus.length}</strong><button className="bt mini icone" aria-label="Novo hábito" onClick={() => setEditar({})}><Icone nome="mais" /></button></div>}>
       {feitos.length > 0 && <div className="grinalda" data-completa={feitos.length === meus.length || undefined} aria-hidden="true">{feitos.map((x, i) => <span key={x.h.id} style={{ '--i': i } as React.CSSProperties}><Flor cor={x.cor} /></span>)}</div>}
-      {meus.length ? <div className="ladrilhos">{meus.map((x, i) => <Ladrilho key={x.h.id} x={x} i={i} data={data} editar={() => setEditar(x.h)} />)}</div> : <Vazio texto="Ainda sem hábitos." />}
-      {meus.length < itens.length && <div style={{ marginTop: 14 }}><ListaHabitos data={data} soEvitar /></div>}
+      {meus.length ? <div className="ladrilhos">{meus.map((x, i) => <Ladrilho key={x.h.id} x={x} i={i} data={data} editar={() => setEditar(x.h)} />)}</div> : <Vazio texto="Planta o primeiro hábito. Cada um é uma flor no teu jardim." />}
+      {meus.length < itens.length && <div style={{ marginTop: 16 }}><ListaHabitos data={data} soEvitar /></div>}
       {editar && <EditarHabito habito={editar} fechar={() => setEditar(null)} />}
     </Cartao>
   )

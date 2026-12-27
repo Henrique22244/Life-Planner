@@ -49,7 +49,7 @@ function FormMes({ f, mes }: { f: DadosFinancas; mes: string }) {
         <p className="valor">{eur(patrimonio({ ...f, meses: [agora as Mes] }, mes))}</p>
         <p className="nota">Ativos {eur(agora.posicoes)} + conta {eur(agora.conta)}</p>
       </div>
-      {soTotal && ativos.length > 0 && <p className="nota" style={{ marginBottom: 14 }}>Este mês só tem o total dos ativos. Se preencheres os valores de cada um, a soma deles substitui-o.</p>}
+      {soTotal && ativos.length > 0 && <p className="nota" style={{ marginBottom: 16 }}>Este mês só tem o total dos ativos. Se preencheres os valores de cada um, a soma deles substitui-o.</p>}
       <Formulario inicial={inicial} campos={campos} gravar={(x) => criar('meses', paraMes(x), mes)} />
     </div>
   )

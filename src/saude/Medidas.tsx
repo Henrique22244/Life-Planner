@@ -30,7 +30,7 @@ export function Medidas() {
   return (
     <>
       <Cabeca titulo="Peso e medidas"><button className="bt ouro" onClick={() => setEditar({ data: hoje() })}>Registar medidas</button></Cabeca>
-      {!medidas.length ? <Cartao><Vazio texto="Sem medidas." /></Cartao> : (
+      {!medidas.length ? <Cartao><Vazio desenho="rebento" texto="Regista o peso ou uma medida para começares a ver a evolução." /></Cartao> : (
         <div className="grelha g3">
           {TIPOS.map(([k, nome, un]) => {
             const ms = medidas.filter((m) => m[k] !== null)

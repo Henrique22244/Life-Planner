@@ -92,12 +92,12 @@ export function Treinos() {
           {planos.length ? <ul className="lista">{planos.map((p) => (
             <li key={p.id}><button className="toque" onClick={() => setPlano(p)}><strong>{p.nome}</strong><span>{p.itens.map((i) => bib.get(i.exercicioId)?.nome).filter(Boolean).join(', ')}</span></button>
               <button className="bt ouro mini" disabled={!!aDecorrer} onClick={() => iniciarTreino(p, treinos)}>Iniciar</button></li>
-          ))}</ul> : <Vazio texto="Sem planos." />}
+          ))}</ul> : <Vazio desenho="montanha" texto="Cria um plano para começares o treino com os exercícios já escolhidos." />}
         </Cartao>
         <Cartao titulo="Histórico" lado={<span className="nota">{feitos.length}</span>}>
           {feitos.length ? <ul className="lista">{feitos.slice(0, 40).map((t) => (
             <li key={t.id}><button className="toque" onClick={() => setVer(t)}><strong>{t.nome}</strong><span>{dataLonga(diaTreino(t))} · {duracao(segundos(t, 0))} · {totalSeries(t)} {totalSeries(t) === 1 ? 'série' : 'séries'}</span></button></li>
-          ))}</ul> : <Vazio texto="Sem treinos." />}
+          ))}</ul> : <Vazio desenho="montanha" texto="O teu primeiro treino terminado fica guardado aqui." />}
         </Cartao>
       </div>
       {plano !== undefined && <EditarPlano plano={plano} fechar={() => setPlano(undefined)} />}

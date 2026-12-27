@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { hoje, dataCurta, faltam } from '../base/datas'
+import { hoje, dataCurta, faltam, somarDias } from '../base/datas'
 import { alterar, apagar, criar } from '../base/db'
 import type { Repete, Tarefa } from '../base/tipos'
+import { Faixa } from '../ui/Faixa'
 import { Icone } from '../ui/icones'
-import { avisar, Cabeca, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
+import { avisar, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
 import { abertas, dentroDoPrazo, porPrazo, PRAZOS, PRIORIDADES } from './regras'
 import { alterarTarefa, lerPassos, REPETICOES } from './repetir'
 
 const NOVA: Partial<Tarefa> = { titulo: '', prazo: '', prioridade: 'Média', categoria: '', estado: 'Por fazer', notas: '', repete: '' }
+const VAZIOS: Record<string, string> = { Atrasadas: 'Nada atrasado.', 'Com prazo': 'Nenhum prazo por agora.', 'Sem prazo': 'Aqui ficam as ideias ainda sem data.', Feitas: 'As tarefas concluídas aparecem aqui.' }
 const NOME_REPETE = new Map(REPETICOES)
 
 async function mudarTarefa(id: string, mudancas: Partial<Tarefa>) {
@@ -42,7 +44,7 @@ export function EditarTarefa({ tarefa, fechar }: { tarefa: Partial<Tarefa>; fech
 export function ListaTarefas({ tarefas, vazio }: { tarefas: Tarefa[]; vazio: string }) {
   const [editar, setEditar] = useState<Tarefa | null>(null)
   const [aberta, setAberta] = useState('')
-  if (!tarefas.length) return <Vazio texto={vazio} />
+  if (!tarefas.length) return <Vazio desenho="barco" texto={vazio} />
   return (
     <>
       <ul className="lista">{tarefas.map((t) => (
@@ -72,6 +74,7 @@ export function Tarefas() {
   const [prazo, setPrazo] = useState(0)
   const categorias = [...new Set(todas.map((t) => t.categoria).filter(Boolean))].sort()
   const d = hoje()
+  const concluidas = todas.filter((t) => t.estado === 'Feita' && t.updatedAt.slice(0, 10) > somarDias(d, -7)).length
   const vistas = (feitas ? todas.filter((t) => t.estado === 'Feita') : abertas(todas).filter((t) => !prazo || dentroDoPrazo(t, d, prazo)))
     .filter((t) => !categoria || t.categoria === categoria).sort(porPrazo)
   const grupos: [string, Tarefa[]][] = feitas ? [['Feitas', [...vistas].reverse()]] : [
@@ -81,18 +84,18 @@ export function Tarefas() {
   ]
   return (
     <>
-      <Cabeca titulo="Tarefas" sub={`${abertas(todas).length} por fazer`}><button className="bt ouro" onClick={() => setNova(true)}><Icone nome="mais" />Nova tarefa</button></Cabeca>
-      <div className="fichas" style={{ marginBottom: 14 }}>
+      <Faixa cena="barcos" n={concluidas} titulo="Tarefas" sub={`${abertas(todas).length} por fazer, ${concluidas} ${concluidas === 1 ? 'concluída' : 'concluídas'} em 7 dias`}><button className="bt ouro" onClick={() => setNova(true)}><Icone nome="mais" />Nova tarefa</button></Faixa>
+      <div className="fichas" style={{ marginBottom: 16 }}>
         <button aria-pressed={!categoria} onClick={() => setCategoria('')}>Todas</button>
         {categorias.map((c) => <button key={c} aria-pressed={categoria === c} onClick={() => setCategoria(c)}>{c}</button>)}
         <button aria-pressed={feitas} onClick={() => setFeitas(!feitas)}>Ver feitas</button>
       </div>
-      {!feitas && <div className="fichas" role="group" aria-label="Data limite" style={{ marginBottom: 14 }}>
+      {!feitas && <div className="fichas" role="group" aria-label="Data limite" style={{ marginBottom: 16 }}>
         <button aria-pressed={!prazo} onClick={() => setPrazo(0)}>Qualquer prazo</button>
         {PRAZOS.map(([dias, nome]) => <button key={dias} aria-pressed={prazo === dias} onClick={() => setPrazo(dias)}>{nome}</button>)}
       </div>}
       <div className="grelha g3">{grupos.map(([nome, ts]) => (
-        <Cartao key={nome} titulo={nome} lado={<span className="nota">{ts.length}</span>}><ListaTarefas tarefas={ts} vazio="Nada aqui." /></Cartao>
+        <Cartao key={nome} titulo={nome} lado={<span className="nota">{ts.length}</span>}><ListaTarefas tarefas={ts} vazio={VAZIOS[nome]!} /></Cartao>
       ))}</div>
       {nova && <EditarTarefa tarefa={{ categoria }} fechar={() => setNova(false)} />}
     </>

@@ -15,13 +15,18 @@ export function diasFeitos(habitos: Habito[], diario: Iterable<Diario>, metas: {
   const m = new Map<string, string[]>(habitos.map((h) => [chaveDe(h), []]))
   const manuais = new Map(habitos.filter((h) => !h.ligacao).map((h) => [chaveDe(h), h]))
   const ligados = { agua: new Set<string>(), sono: new Set<string>(), diario: new Set<string>(), treino: comTreino }
+  const leituras: Diario[] = []
   for (const d of diario) {
     const h = manuais.get(d.chave)
     if (h) { if (h.evitar ? d.numero === 1 : feito(h, d.numero)) m.get(d.chave)!.push(d.data) }
     else if (d.chave === 'agua') { if (d.numero >= metas.copos) ligados.agua.add(d.data) }
     else if (d.chave === 'sono') { if (d.numero >= metas.sono) ligados.sono.add(d.data) }
+    else if (d.chave === 'leitura') leituras.push(d)
     else if (escreveu(d)) ligados.diario.add(d.data)
   }
-  for (const h of habitos) if (h.ligacao) m.set(chaveDe(h), [...ligados[h.ligacao]])
+  for (const h of habitos) {
+    if (h.ligacao === 'leitura') m.set(chaveDe(h), leituras.filter((d) => feito(h, d.numero)).map((d) => d.data))
+    else if (h.ligacao) m.set(chaveDe(h), [...ligados[h.ligacao]])
+  }
   return m
 }

@@ -99,7 +99,20 @@ export function Visto({ feito, mudar, rotulo }: { feito: boolean; mudar: () => v
   )
 }
 
-export const Vazio = ({ texto, children }: { texto: string; children?: ReactNode }) => <div className="vazio"><p>{texto}</p>{children}</div>
+const Chao = () => <ellipse className="chao" cx="42" cy="54" rx="40" ry="9" />
+const DESENHOS_VAZIO = {
+  rebento: <><path className="traco" d="M42 53V30" /><path className="forte" d="M42 40c-6-11-16-11-20-8 3 9 12 13 20 8zM42 33c5-12 15-13 20-10-2 10-11 15-20 10z" /></>,
+  barco: <><path className="forte" d="M18 40h48L55 53H29z" /><path className="tom" d="M42 12l17 25H25z" /></>,
+  moedas: <><path className="tom" d="M20 44h26v10H20zM24 33h26v10H24z" /><circle className="luz" cx="58" cy="41" r="13" /><path className="traco" d="M58 34v14" /></>,
+  montanha: <><path className="tom" d="M8 54l22-32 12 16 9-11 24 27z" /><path className="traco" d="M30 22V8" /><path className="luz" d="M30 8l13 5-13 5z" /></>,
+  mala: <><path className="traco" d="M34 24v-9h16v9" /><rect className="forte" x="18" y="24" width="48" height="30" rx="5" /><path className="tom" d="M28 24h5v30h-5zM51 24h5v30h-5z" /></>,
+  livros: <><path className="tom" d="M20 18h11v36H20z" /><path className="forte" d="M32 12h13v42H32z" /><path className="luz" d="M48 21l10-4 13 34-10 4z" /></>,
+  moldura: <><rect className="tom" x="14" y="10" width="56" height="42" rx="4" /><circle className="luz" cx="54" cy="23" r="5" /><path className="forte" d="M19 47l15-19 10 12 7-7 14 14z" /></>,
+}
+/** Ecrã sem nada: um desenho e o próximo passo. */
+export const Vazio = ({ texto, desenho = 'rebento', children }: { texto: string; desenho?: keyof typeof DESENHOS_VAZIO; children?: ReactNode }) => (
+  <div className="vazio"><svg viewBox="0 0 84 64" aria-hidden="true"><Chao />{DESENHOS_VAZIO[desenho]}</svg><div><p>{texto}</p>{children}</div></div>
+)
 
 export function Segmentos({ itens, atual }: { itens: [caminho: string, nome: string][]; atual: string }) {
   const ref = useRef<HTMLElement>(null)
@@ -111,9 +124,26 @@ export function Segmentos({ itens, atual }: { itens: [caminho: string, nome: str
   return <nav className="segmentos" ref={ref}>{itens.map(([c, n]) => <a key={c} href={`#/${c}`} aria-current={c === atual ? 'page' : undefined}>{n}</a>)}</nav>
 }
 
+/* Onde se tocou por último: é dali que a folha cresce. Com o teclado não há toque, e a folha entra de baixo. */
+let toque: { caixa: DOMRect; quando: number } | null = null
+if (typeof window !== 'undefined') window.addEventListener('click', (e) => {
+  const alvo = e.detail > 0 && (e.target as Element).closest?.('button, a, label')
+  toque = alvo ? { caixa: alvo.getBoundingClientRect(), quando: e.timeStamp } : null
+}, true)
+
 export function Folha({ titulo, fechar, larga, children }: { titulo: string; fechar: () => void; larga?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => { ref.current!.showModal() }, [])
+  useEffect(() => {
+    const d = ref.current!
+    d.showModal()
+    if (!toque || performance.now() - toque.quando > 600) return
+    const [a, b] = [toque.caixa, { x: d.offsetLeft, y: d.offsetTop, width: d.offsetWidth, height: d.offsetHeight }]
+    d.style.setProperty('--dx', `${a.x + a.width / 2 - b.x - b.width / 2}px`)
+    d.style.setProperty('--dy', `${a.y + a.height / 2 - b.y - b.height / 2}px`)
+    d.style.setProperty('--ex', String(Math.max(0.1, Math.min(1, a.width / b.width))))
+    d.style.setProperty('--ey', String(Math.max(0.1, Math.min(1, a.height / b.height))))
+    d.dataset.de = ''
+  }, [])
   // O React propaga o `close` de uma folha aberta por cima desta: só conta o desta.
   return (
     <dialog ref={ref} className={`folha ${larga ? 'larga' : ''}`} onClose={(e) => { if (e.target === ref.current) fechar() }}

@@ -1,5 +1,5 @@
-.quadrados { display: grid; gap: 14px; }
-.quadrados .fila { display: grid; gap: 2px; margin-top: 6px; }
+.quadrados { display: grid; gap: 16px; }
+.quadrados .fila { display: grid; gap: 2px; margin-top: 8px; }
 .quadrados .q { display: block; aspect-ratio: 1; border-radius: 2px; background: var(--trilho); min-width: 0; transition: background-color 0.25s; }
 .quadrados button.q:active { transform: scale(0.8); }
 .quadrados .q.futuro { background: color-mix(in srgb, var(--trilho) 45%, var(--sup)); }

@@ -49,9 +49,9 @@ export function useHabitos(data: string): ItemHabito[] {
   const semana = diasDaSemana(data)
   return [...habitos].sort((a, b) => a.ordem - b.ordem).map((h, i) => {
     const dias = marcas.get(chaveDe(h)) ?? []
-    const chave = h.ligacao === 'agua' || h.ligacao === 'sono' ? h.ligacao : chaveDe(h)
+    const chave = h.ligacao === 'agua' || h.ligacao === 'sono' || h.ligacao === 'leitura' ? h.ligacao : chaveDe(h)
     const alvo = h.ligacao === 'agua' ? metas.copos : h.ligacao === 'sono' ? metas.sono : h.alvo
-    const unidade = h.ligacao === 'agua' ? 'copos' : h.ligacao === 'sono' ? 'h' : h.unidade ?? ''
+    const unidade = h.ligacao === 'agua' ? 'copos' : h.ligacao === 'sono' ? 'h' : h.unidade || (h.ligacao === 'leitura' ? 'páginas' : '')
     const n = h.ligacao === 'treino' ? Number(treinos.has(data)) : h.ligacao === 'diario' ? Number([...diario.values()].some(escreveu)) : diario.get(chave)?.numero ?? 0
     const comAlvo = { ...h, alvo }
     const ok = h.evitar ? n !== 1 : feito(comAlvo, n)
@@ -62,7 +62,7 @@ export function useHabitos(data: string): ItemHabito[] {
       forca: forca(dias, h.metaSemana, data, h.evitar ? h.desde ?? data : undefined),
       tocar: () => {
         if (h.ligacao === 'agua') guardarDiario(data, 'agua', { numero: n + 1 })
-        else if (h.ligacao) ir({ sono: 'saude', treino: 'saude/treinos', diario: 'diario' }[h.ligacao])
+        else if (h.ligacao) ir({ sono: 'saude', treino: 'saude/treinos', diario: 'diario', leitura: 'estante' }[h.ligacao])
         else guardarDiario(data, chave, { numero: h.evitar ? (ok ? 1 : 0) : aoTocar(h, n) })
       },
     }

@@ -15,7 +15,7 @@ export function EditarHabito({ habito, fechar }: { habito: Partial<Habito>; fech
         { n: 'icone', r: 'Ícone', t: 'escolha', op: ICONES, meio: true }, { n: 'cor', r: 'Cor', t: 'escolha', op: CORES, meio: true },
         { n: 'alvo', r: 'Quantidade por dia', t: 'numero', meio: true }, { n: 'unidade', r: 'Unidade', sugestoes: ['min', 'páginas', 'passos', 'copos'], meio: true },
         { n: 'passo', r: 'Cada toque soma', t: 'numero', meio: true }, { n: 'metaSemana', r: 'Vezes por semana', t: 'numero', obrig: true, meio: true },
-        { n: 'ligacao', r: 'Marca-se sozinho com', t: 'escolha', op: [['', 'Nada, marco eu'], ['agua', 'A água'], ['sono', 'O sono'], ['treino', 'Os treinos'], ['diario', 'O diário']] },
+        { n: 'ligacao', r: 'Marca-se sozinho com', t: 'escolha', op: [['', 'Nada, marco eu'], ['agua', 'A água'], ['sono', 'O sono'], ['treino', 'Os treinos'], ['diario', 'O diário'], ['leitura', 'As páginas lidas na estante']] },
         { n: 'evitar', r: 'É um hábito a evitar', t: 'sim' },
       ]} gravar={(v) => {
         const evitar = v.evitar as boolean

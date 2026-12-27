@@ -2,6 +2,7 @@ import { Component, useEffect, useState, type ReactNode } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { adiantarHistorico } from './base/historico'
 import { Definicoes } from './definicoes/Definicoes'
+import { Estante } from './estante/Estante'
 import { Financas } from './financas/Financas'
 import { lancarFixas } from './financas/recorrentes'
 import { Inicio } from './inicio/Inicio'
@@ -62,6 +63,7 @@ export function App() {
           {area === 'viagens' && <Viagens id={secao} />}
           {area === 'habitos' && <PaginaHabitos />}
           {area === 'diario' && <Diario />}
+          {area === 'estante' && <Estante />}
           {area === 'ano' && <Ano />}
           {area === 'vida' && <Vida />}
           {area === 'definicoes' && <Definicoes />}

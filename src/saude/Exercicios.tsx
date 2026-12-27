@@ -58,8 +58,8 @@ export function Exercicios() {
       {aberto && <Folha titulo={aberto.nome} fechar={() => { setAberto(null); setConfirma(false) }}>
         <Execucao exercicio={aberto} />
         <h2 style={{ margin: '18px 0 8px' }}>Carga máxima</h2>
-        {historia.length ? <Grafico tipo="linha" rotulos={historia.map((h) => dataCurta(h.dia))} formato={(v) => `${num(v)} kg`} series={[{ nome: 'Carga máxima', cor: 'var(--saude)', valores: historia.map((h) => h.kg) }]} /> : <Vazio texto="Ainda não fizeste este exercício com carga." />}
-        {proprios.has(aberto.id) && <button className="bt perigo" style={{ marginTop: 14 }} onClick={() => { if (!confirma) return setConfirma(true); apagar('exercicios', aberto.id); setConfirma(false); setAberto(null) }}>{confirma ? 'Confirmar' : 'Apagar exercício'}</button>}
+        {historia.length ? <Grafico tipo="linha" rotulos={historia.map((h) => dataCurta(h.dia))} formato={(v) => `${num(v)} kg`} series={[{ nome: 'Carga máxima', cor: 'var(--saude)', valores: historia.map((h) => h.kg) }]} /> : <Vazio desenho="montanha" texto="A evolução aparece depois do primeiro treino com carga." />}
+        {proprios.has(aberto.id) && <button className="bt perigo" style={{ marginTop: 16 }} onClick={() => { if (!confirma) return setConfirma(true); apagar('exercicios', aberto.id); setConfirma(false); setAberto(null) }}>{confirma ? 'Confirmar' : 'Apagar exercício'}</button>}
       </Folha>}
     </>
   )

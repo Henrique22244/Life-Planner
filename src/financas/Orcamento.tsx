@@ -21,7 +21,7 @@ export function Orcamento({ despesas }: { despesas: Movimento[] }) {
         const g = gasto.get(c) ?? 0
         return <div key={c}><div className="topo"><span className="corta">{c}</span><span className={`numero ${g > limite ? 'mau' : ''}`}>{eur(g)} de {eur(limite, 0)}</span></div><Barra valor={g / limite} cor={g > limite ? 'var(--mau)' : undefined} />
           {g > limite && <p className="nota mau">Passaste {eur(g - limite)}.</p>}</div>
-      })}</div> : <Vazio texto="Sem limites definidos." />}
+      })}</div> : <Vazio desenho="moedas" texto="Define um limite por categoria para veres quanto ainda podes gastar." />}
       {editar && <Folha titulo="Limite por mês (€)" fechar={() => setEditar(false)}>
         <Formulario inicial={Object.fromEntries(limites)} campos={todas.map((c) => ({ n: c, r: c, t: 'numero' as const, meio: true }))}
           gravar={async (v) => {

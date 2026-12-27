@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { dataLonga, hoje, somarDias } from '../base/datas'
 import { guardarDiario } from '../base/db'
 import { useDiario, useDiarioEntre } from '../base/useDiario'
+import { EstantePequena } from '../estante/Estante'
+import { Faixa } from '../ui/Faixa'
 import { Icone } from '../ui/icones'
-import { Cabeca, Cartao } from '../ui/ui'
+import { Cartao } from '../ui/ui'
 import { Cara, EscolherHumor } from './Humor'
 import { Respirar } from './Respirar'
 import './vida.css'
@@ -19,14 +21,16 @@ export function Diario() {
   const [data, setData] = useState(hoje)
   const d = useDiario(data)
   const semana = Array.from({ length: 14 }, (_, i) => somarDias(hoje(), i - 13))
-  const humor = new Map(useDiarioEntre(semana[0]!, hoje()).filter((x) => x.chave === 'humor').map((x) => [x.data, x.numero]))
+  const recentes = useDiarioEntre(semana[0]!, hoje())
+  const escritos = new Set(recentes.filter((x) => x.texto.trim() || (x.chave === 'humor' && x.numero)).map((x) => x.data)).size
+  const humor = new Map(recentes.filter((x) => x.chave === 'humor').map((x) => [x.data, x.numero]))
   const energia = d.get('energia')?.numero ?? 0
   return (
     <>
-      <Cabeca titulo="Diário" sub={dataLonga(data)}>
+      <Faixa cena="lanternas" n={escritos} titulo="Diário" sub={`${dataLonga(data)}. ${escritos} de 14 dias com registo`}>
         <button className="bt icone" aria-label="Dia anterior" onClick={() => setData(somarDias(data, -1))}><Icone nome="esquerda" /></button>
         <button className="bt icone" aria-label="Dia seguinte" disabled={data >= hoje()} onClick={() => setData(somarDias(data, 1))}><Icone nome="direita" /></button>
-      </Cabeca>
+      </Faixa>
       <div className="grelha g2">
         <div className="lado">
           <Cartao titulo="Como estás, a sério?"><EscolherHumor data={data} />
@@ -40,7 +44,7 @@ export function Diario() {
           <Respirar />
         </div>
       </div>
-      <div className="grelha" style={{ marginTop: 16 }}><Cartao titulo="Últimas duas semanas"><div className="fila-humor">{semana.map((s) => <button key={s} aria-label={`Abrir ${dataLonga(s)}`} aria-pressed={s === data} onClick={() => setData(s)}>{humor.get(s) ? <Cara n={humor.get(s)!} tamanho={34} /> : <i />}<span>{Number(s.slice(8))}</span></button>)}</div></Cartao></div>
+      <div className="grelha" style={{ marginTop: 16 }}><EstantePequena /><Cartao titulo="Últimas duas semanas"><div className="fila-humor">{semana.map((s) => <button key={s} aria-label={`Abrir ${dataLonga(s)}`} aria-pressed={s === data} onClick={() => setData(s)}>{humor.get(s) ? <Cara n={humor.get(s)!} tamanho={34} /> : <i />}<span>{Number(s.slice(8))}</span></button>)}</div></Cartao></div>
     </>
   )
 }

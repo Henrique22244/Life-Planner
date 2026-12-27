@@ -10,7 +10,7 @@ export function Carta() {
   return (
     <>
       <Cabeca titulo="Carta pessoal"><button className="bt ouro" onClick={() => setEditar({})}><Icone nome="mais" />Secção</button></Cabeca>
-      {!textos.length && <Cartao><Vazio texto="Sem texto." /></Cartao>}
+      {!textos.length && <Cartao><Vazio desenho="livros" texto="Escreve a primeira secção da tua carta: quem queres ser no fim do ano?" /></Cartao>}
       <div className="grelha g2">{textos.map((t) => (
         <Cartao key={t.id} titulo={t.titulo} lado={<button className="bt mini" onClick={() => setEditar(t)}>Editar</button>}><p style={{ whiteSpace: 'pre-wrap' }}>{t.conteudo}</p></Cartao>
       ))}</div>

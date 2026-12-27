@@ -4,8 +4,9 @@ import { useMetas } from '../base/metas'
 import { num } from '../base/numeros'
 import { useDiarioEntre } from '../base/useDiario'
 import { useTreinosPorDia } from '../planeador/RegistoSemanal'
+import { Faixa } from '../ui/Faixa'
 import { BarrasH, Grafico } from '../ui/graficos'
-import { Barra, Cabeca, Cartao, Segmentos, useVivos } from '../ui/ui'
+import { Barra, Cartao, Segmentos, useVivos } from '../ui/ui'
 import { diasAteRecuperar, fadiga, seriesPorMusculo } from './calculo'
 import { Cardio, EditarCardio } from './Cardio'
 import { Corpo } from './Corpo'
@@ -38,10 +39,10 @@ function Painel() {
   const sono = new Map(useDiarioEntre(noites[0]!, d).filter((x) => x.chave === 'sono').map((x) => [x.data, x.numero]))
   return (
     <>
-      <Cabeca titulo="Saúde e treino">
+      <Faixa cena="montanha" n={n} titulo="Saúde e treino" sub={`${n} de ${metas.treinosAlvo} treinos esta semana`}>
         <button className="bt" onClick={() => setCardio(true)}>Registar cardio</button>
         <button className="bt ouro" onClick={() => iniciarTreino(null, treinos)}>{treinos.some((t) => !t.fim) ? 'Continuar treino' : 'Iniciar treino'}</button>
-      </Cabeca>
+      </Faixa>
       <div className="grelha g3">
         <div className="lado">
           <Cartao titulo="Treinos desta semana" icone="haltere">

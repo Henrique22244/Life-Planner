@@ -34,6 +34,11 @@ describe('dias feitos', () => {
     const m = diasFeitos(habitos, diario, METAS, new Set(['2027-01-02']))
     expect(Object.fromEntries(m)).toEqual({ 'habito:a': ['2027-01-01'], 'habito:ler': ['2027-01-02'], 'habito:agua': ['2027-01-01'], 'habito:sono': ['2027-01-02'], 'habito:treino': ['2027-01-02'], 'habito:diario': ['2027-01-02'] })
   })
+  it('a leitura cumpre-se com as páginas do dia, pelo alvo de cada hábito', () => {
+    const diario = [d('2027-01-01', 'leitura', 10), d('2027-01-02', 'leitura', 25), d('2027-01-03', 'leitura', 0)]
+    const m = diasFeitos([h('vinte', { ligacao: 'leitura', alvo: 20 }), h('algo', { ligacao: 'leitura' })], diario, METAS, new Set())
+    expect([m.get('habito:vinte'), m.get('habito:algo')]).toEqual([['2027-01-02'], ['2027-01-01', '2027-01-02']])
+  })
   it('num hábito a evitar guarda os dias em que se falhou', () => {
     expect(diasFeitos([h('e', { evitar: true })], [d('2027-01-01', 'habito:e', 1), d('2027-01-02', 'habito:e', 0)], METAS, new Set()).get('habito:e')).toEqual(['2027-01-01'])
   })

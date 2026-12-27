@@ -60,7 +60,7 @@ export interface Habito extends Registo {
   passo?: number
   unidade?: string
   /** Fica feito sozinho, a partir de outros registos. */
-  ligacao?: 'agua' | 'sono' | 'treino' | 'diario'
+  ligacao?: 'agua' | 'sono' | 'treino' | 'diario' | 'leitura'
 }
 
 /** Aniversário ou outra data a não esquecer. */
@@ -79,6 +79,23 @@ export interface Fixa extends Registo {
   desde: string
 }
 
+export interface Livro extends Registo {
+  titulo: string
+  autor: string
+  paginas: number | null
+  /** Página em que se vai. */
+  pagina: number
+  estado: 'Lido' | 'A ler' | 'Por ler'
+  inicio: string
+  /** Vazio enquanto não se acaba. */
+  fim: string
+  /** 1 a 5; 0 é sem nota. */
+  nota: number
+  resumo: string
+  frase: string
+  cor: string
+}
+
 export interface Sonho extends Registo {
   objetivoId: string
   legenda: string
@@ -87,7 +104,7 @@ export interface Sonho extends Registo {
 }
 
 export type FonteObjetivo =
-  | 'manual' | 'patrimonio' | 'investido' | 'treinos' | 'cardio'
+  | 'manual' | 'patrimonio' | 'investido' | 'treinos' | 'cardio' | 'livros'
   | 'peso' | 'cintura' | 'peito' | 'braco' | 'coxa'
 
 export interface Objetivo extends Registo {

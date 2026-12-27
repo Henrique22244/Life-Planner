@@ -24,7 +24,7 @@ export function Sonhos() {
     <div className="grelha" style={{ marginBottom: 16 }}>
       <Cartao titulo="Quadro de sonhos" icone="foto" lado={<label className="bt mini" style={{ cursor: 'pointer' }}>{espera ? 'A guardar…' : 'Juntar imagens'}<input type="file" accept="image/*" multiple hidden disabled={espera} onChange={(e) => { juntar([...(e.target.files ?? [])]); e.target.value = '' }} /></label>}>
         {sonhos.length ? <div className="sonhos">{sonhos.map((s) => <button key={s.id} aria-label={nome(s) || 'Abrir imagem'} onClick={() => setVer(s)}><img src={s.imagem} alt="" loading="lazy" /><span>{nome(s)}</span></button>)}</div>
-          : <Vazio texto="Sem imagens." />}
+          : <Vazio desenho="moldura" texto="Junta uma imagem do que queres viver este ano." />}
         {ver && <Folha titulo={nome(ver) || 'Imagem'} fechar={() => setVer(null)} larga>
           <img className="sonho-grande" src={ver.imagem} alt={nome(ver)} />
           <Formulario inicial={{ legenda: ver.legenda, objetivoId: ver.objetivoId }} campos={[{ n: 'objetivoId', r: 'Objetivo', t: 'escolha', op: [['', 'Nenhum'], ...objetivos.map((o) => [o.id, o.titulo] as const)] }, { n: 'legenda', r: 'Legenda' }]}

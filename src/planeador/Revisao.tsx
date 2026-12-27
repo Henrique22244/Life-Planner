@@ -42,7 +42,7 @@ export function Revisao() {
         <Cartao titulo="Património" icone="financas" area="financas" lado={<button className="bt mini" onClick={() => setFechar(true)}>Fechar mês</button>}>
           <p className="valor grande">{eur(p)}</p>
           {p !== null && antes !== null && <p className={p >= antes ? 'bom' : 'mau'}>{p >= antes ? '+' : ''}{eur(p - antes)} face ao mês anterior</p>}
-          <table className="tabela" style={{ marginTop: 14 }}><tbody>
+          <table className="tabela" style={{ marginTop: 16 }}><tbody>
             <tr><td>Receitas</td><td className="d">{eur(t.receitas)}</td></tr><tr><td>Despesas</td><td className="d">{eur(t.despesas)}</td></tr>
             <tr><td>Investido</td><td className="d">{eur(t.investido)}</td></tr><tr><td>Taxa de poupança</td><td className="d">{t.taxa === null ? '—' : `${num(t.taxa, 0)} %`}</td></tr>
           </tbody></table>

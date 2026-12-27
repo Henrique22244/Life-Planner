@@ -1,4 +1,4 @@
-.paisagem { position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; height: clamp(270px, 25vw, 330px); color: #fff; margin-bottom: 16px; background: var(--c1); }
+.paisagem { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r3); height: clamp(270px, 25vw, 330px); color: #fff; margin-bottom: 16px; background: var(--c1); }
 .paisagem[data-ceu='noite'] { --c1: #1a1942; --c2: #3b3678; --c3: #7468b0; --m1: #514b8d; --m2: #333764; --lago: #877dc4; --relva: #172a3d; --astro: #f7f3e6; --brilho: #cfc8ff; --pin: #232750; --nuvem: #4a4688; --folha: #5aa588; --caule: #4b9378; }
 .paisagem[data-ceu='amanhecer'] { --c1: #4c4b92; --c2: #c08bb0; --c3: #fbd6ac; --m1: #a38cb6; --m2: #647f8c; --lago: #f6cdb4; --relva: #2c5a4d; --astro: #ffe2a0; --brilho: #ffe9bd; --pin: #46606d; --nuvem: #f3c9c6; --folha: #7fc894; --caule: #69b182; }
 .paisagem[data-ceu='dia'] { --c1: #225f94; --c2: #5fa5d0; --c3: #cde8ec; --m1: #93c1ae; --m2: #5a9b80; --lago: #b0dbe8; --relva: #2a6549; --astro: #ffe08a; --brilho: #fff3c8; --pin: #37735b; --nuvem: #f4fafb; --folha: #8fd39a; --caule: #74bd84; }
@@ -19,10 +19,10 @@
 .canteiro span { flex: 0 1 62px; min-width: 0; height: calc(76% + var(--i) * 6%); transform: translateY(calc(var(--i) * -2px)); }
 .canteiro .planta { width: 100%; height: 100%; }
 .paisagem-texto { position: absolute; inset: 0; background: radial-gradient(110% 120% at 0 0, rgb(18 18 52 / 0.55), rgb(18 18 52 / 0.3) 38%, transparent 62%); padding: 22px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.paisagem-texto h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1; }
+.paisagem-texto h1 { font-size: clamp(var(--t6), 4.2vw, var(--t7)); line-height: 1; }
 .paisagem-texto p { margin-top: 8px; font-weight: 550; }
-.paisagem-fichas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.paisagem-fichas > * { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: rgb(16 18 40 / 0.55); font-weight: 600; font-size: 0.88rem; white-space: nowrap; }
+.paisagem-fichas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.paisagem-fichas > * { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r4); background: rgb(16 18 40 / 0.55); font-weight: 600; font-size: var(--t2); white-space: nowrap; }
 
 .planta { overflow: visible; }
 .planta .caule { fill: none; stroke: var(--caule, #5a9a72); stroke-width: 2; stroke-linecap: round; }

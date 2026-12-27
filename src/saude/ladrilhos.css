@@ -1,5 +1,5 @@
-.ladrilhos { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
-.ladrilho { position: relative; overflow: hidden; min-height: 138px; border-radius: 18px; background: color-mix(in srgb, var(--flor) 13%, var(--sup)); isolation: isolate; animation: chegar 0.36s var(--sai) calc(var(--i) * 32ms) backwards; transition: transform 0.22s var(--sai); }
+.ladrilhos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
+.ladrilho { position: relative; overflow: hidden; min-height: 138px; border-radius: var(--r3); background: color-mix(in srgb, var(--flor) 13%, var(--sup)); isolation: isolate; animation: chegar 0.36s var(--sai) calc(var(--i) * 32ms) backwards; transition: transform 0.22s var(--sai); }
 .ladrilho:has(.ladrilho-toque:active) { transform: scale(0.97); }
 @keyframes chegar { from { transform: translateY(10px); opacity: 0; } }
 .ladrilho .onda { position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--flor) 30%, var(--sup)); transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.5, 1); }
@@ -11,14 +11,14 @@
 .ladrilho .anel { transition: transform 0.15s; margin-bottom: auto; color: var(--texto); }
 .ladrilho .anel svg { display: block; }
 .ladrilho[data-feito] .anel > div { color: var(--texto); }
-.ladrilho strong { font-weight: 600; line-height: 1.2; margin-top: 10px; overflow-wrap: anywhere; }
-.ladrilho .numero { font-size: 0.86rem; color: var(--texto2); }
+.ladrilho strong { font-weight: 600; line-height: 1.2; margin-top: 12px; overflow-wrap: anywhere; }
+.ladrilho .numero { font-size: var(--t2); color: var(--texto2); }
 .ladrilho[data-feito] .numero { color: var(--texto); }
-.ladrilho-forca { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--texto2); }
-.ladrilho-forca > span { flex: 1; height: 5px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--flor) 24%, var(--sup)); }
+.ladrilho-forca { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; font-size: var(--t1); font-variant-numeric: tabular-nums; color: var(--texto2); }
+.ladrilho-forca > span { flex: 1; height: 5px; border-radius: var(--r4); overflow: hidden; background: color-mix(in srgb, var(--flor) 24%, var(--sup)); }
 .ladrilho[data-feito] .ladrilho-forca { color: var(--texto); } .ladrilho[data-feito] .ladrilho-forca > span { background: color-mix(in srgb, var(--sup) 60%, transparent); }
-.ladrilho-forca i { display: block; height: 100%; border-radius: 99px; background: color-mix(in srgb, var(--flor) 85%, var(--texto)); transform-origin: left; transition: transform 0.7s var(--sai); }
-.ladrilho-chama { position: absolute; top: 12px; right: 10px; display: flex; align-items: center; gap: 2px; font-size: 0.82rem; font-weight: 650; pointer-events: none; }
+.ladrilho-forca i { display: block; height: 100%; border-radius: var(--r4); background: color-mix(in srgb, var(--flor) 85%, var(--texto)); transform-origin: left; transition: transform 0.7s var(--sai); }
+.ladrilho-chama { position: absolute; top: 12px; right: 10px; display: flex; align-items: center; gap: 2px; font-size: var(--t2); font-weight: 650; pointer-events: none; }
 .ladrilho-acoes { position: absolute; right: 2px; top: 34px; display: flex; flex-direction: row-reverse; }
 .ladrilho-acoes button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--texto2); }
 .ladrilho-acoes button:hover { background: color-mix(in srgb, var(--flor) 25%, transparent); color: var(--texto); }

@@ -11,7 +11,7 @@ import { useFontes } from './useFontes'
 
 export const FONTES = [
   ['manual', 'Escrevo eu'], ['patrimonio', 'Património (finanças)'], ['investido', 'Valor investido (finanças)'], ['treinos', 'Treinos de ginásio feitos'],
-  ['cardio', 'Sessões de cardio feitas'], ['peso', 'Peso'], ['cintura', 'Cintura'], ['peito', 'Peito'], ['braco', 'Braço'], ['coxa', 'Coxa'],
+  ['cardio', 'Sessões de cardio feitas'], ['livros', 'Livros lidos (estante)'], ['peso', 'Peso'], ['cintura', 'Cintura'], ['peito', 'Peito'], ['braco', 'Braço'], ['coxa', 'Coxa'],
 ] as const
 const TRIMESTRES = [['0', 'Ano inteiro'], ['1', 'T1 · jan a mar'], ['2', 'T2 · abr a jun'], ['3', 'T3 · jul a set'], ['4', 'T4 · out a dez']] as const
 const NOVO = { titulo: '', area: '', ano: 2027, trimestre: 0, prazo: '', estado: 'Aceite', comoSei: '', fonte: 'manual', partida: 0, alvo: 1, unidade: '', valorManual: 0 }
@@ -80,19 +80,19 @@ export function Objetivos() {
         <button className="bt ouro" onClick={() => setEditar({})}><Icone nome="mais" />Objetivo</button>
       </Cabeca>
       <Sonhos />
-      {doAno.length === 0 && <Cartao><Vazio texto="Sem objetivos." /></Cartao>}
+      {doAno.length === 0 && <Cartao><Vazio desenho="montanha" texto="Escolhe um objetivo para o ano. A app acompanha o progresso por ti." /></Cartao>}
       <div className="grelha g3">{areasDe(doAno, fontes).map(({ area, meus, media }) => (
         <Cartao key={area}>
           <div className="linha" style={{ marginBottom: 12 }}><Anel valor={media} tamanho={58} /><div><h2>{area}</h2><p className="nota">{meus.length} {meus.length === 1 ? 'objetivo' : 'objetivos'}</p></div></div>
           <ul className="lista">{meus.map((o) => <LinhaObjetivo key={o.id} o={o} fontes={fontes} abrir={() => setEditar(o)} />)}</ul>
         </Cartao>
       ))}</div>
-      <h2 style={{ margin: '26px 0 12px', fontSize: '1.2rem' }}>Por trimestre</h2>
+      <h2 style={{ margin: '24px 0 12px', fontSize: 'var(--t4)' }}>Por trimestre</h2>
       <div className="grelha g4">{TRIMESTRES.slice(1).map(([n, nome]) => (
         <Cartao key={n} titulo={nome} lado={<button className="bt mini icone" aria-label={`Novo objetivo em ${nome}`} onClick={() => setEditar({ trimestre: Number(n) })}><Icone nome="mais" tamanho={16} /></button>}>
           {objetivos.some((o) => o.trimestre === Number(n))
             ? <ul className="lista">{objetivos.filter((o) => o.trimestre === Number(n)).sort((a, b) => a.prazo.localeCompare(b.prazo)).map((o) => <LinhaObjetivo key={o.id} o={o} fontes={fontes} abrir={() => setEditar(o)} />)}</ul>
-            : <Vazio texto="Sem objetivos." />}
+            : <Vazio desenho="montanha" texto="Nada para este trimestre." />}
         </Cartao>
       ))}</div>
       <div className="grelha" style={{ marginTop: 16 }}>
@@ -101,7 +101,7 @@ export function Objetivos() {
             <li key={m.id}><Visto feito={m.feito} rotulo={`${m.titulo} feito`} mudar={() => alterar('marcos', m.id, { feito: !m.feito })} />
               <button className="toque" onClick={() => setMarco(m)}><strong className={m.feito ? 'feito' : ''}>{m.titulo}</strong><span>{[m.area, m.data && dataCompleta(m.data)].filter(Boolean).join(' · ')}</span></button>
               {!m.feito && m.data && <span className="etiqueta">{faltam(m.data)}</span>}</li>
-          ))}</ul> : <Vazio texto="Sem marcos." />}
+          ))}</ul> : <Vazio desenho="montanha" texto="Marca datas importantes no caminho dos teus objetivos." />}
         </Cartao>
       </div>
       {editar && <EditarObjetivo objetivo={editar} fechar={() => setEditar(null)} />}

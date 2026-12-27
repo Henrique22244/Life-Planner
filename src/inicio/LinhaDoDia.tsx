@@ -18,7 +18,7 @@ export function LinhaDoDia({ data, agora }: { data: string; agora: number }) {
         {h >= ABRE && <b style={{ left: `${lugar(h)}%` }} />}
       </div>
       <div className="linha-dia-horas" aria-hidden="true">{[6, 9, 12, 15, 18, 21, 24].map((x) => <span key={x}>{x}h</span>)}</div>
-      {blocos.length ? <ul className="lista" style={{ marginTop: 10 }}>{blocos.map((b) => <li key={b.id} className={horas(b.fim) < h ? 'passou' : ''}><span className="numero nota">{b.inicio}</span><strong className="cresce">{b.titulo}</strong><span className="etiqueta">{b.tipo}</span></li>)}</ul>
+      {blocos.length ? <ul className="lista" style={{ marginTop: 12 }}>{blocos.map((b) => <li key={b.id} className={horas(b.fim) < h ? 'passou' : ''}><span className="numero nota">{b.inicio}</span><strong className="cresce">{b.titulo}</strong><span className="etiqueta">{b.tipo}</span></li>)}</ul>
         : <a className="bt mini" style={{ marginTop: 12 }} href="#/planeador/semana">Marcar na agenda</a>}
     </Cartao>
   )

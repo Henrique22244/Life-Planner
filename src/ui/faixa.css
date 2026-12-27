@@ -1,0 +1,23 @@
+.paisagem.faixa { height: auto; min-height: 172px; display: grid; }
+.faixa .paisagem-texto { position: relative; inset: auto; }
+.faixa .acoes { color: var(--texto); }
+.faixa .cume { transform: translateX(-250px); }
+.faixa .tronco { fill: #5b3b2f; } .faixa .copa { fill: var(--folha); } .faixa .fruto { fill: #ffc56b; }
+.faixa .copa.nova { fill: rgb(255 255 255 / 0.22); }
+.faixa .rebento { fill: var(--folha); stroke: var(--caule); stroke-width: 2; stroke-linecap: round; }
+.faixa .papel { fill: #fff9ec; stroke: rgb(40 40 80 / 0.28); stroke-linejoin: round; }
+.faixa .serra { fill: var(--pin); } .faixa .neve { fill: #f4f1fa; }
+.faixa .caminho { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 3 6; opacity: 0.6; }
+.faixa .aceso { fill: #ffc56b; stroke: #fff6e0; stroke-width: 2; } .faixa .apagado { fill: var(--m2); stroke: rgb(255 255 255 / 0.65); stroke-width: 1.5; }
+.faixa .mastro { fill: #e9745a; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.faixa .lanterna circle { fill: #ffc56b; opacity: 0.25; } .faixa .lanterna path { fill: #ffd27f; stroke: #e9745a; stroke-width: 1.5; stroke-linejoin: round; }
+@media (max-width: 639px) { /* O céu continua por cima do desenho, para os botões não o taparem. */ .faixa .cena { inset: auto 0 0; width: 100%; height: 180px; } .paisagem.faixa { min-height: 244px; } .faixa .cume { transform: translateX(96px); } .faixa .paisagem-texto { gap: 16px; } }
+/* Sem espaço para tudo lado a lado, os botões passam para baixo do título. */
+@media (min-width: 640px) and (max-width: 1099px) { .faixa .paisagem-texto { flex-direction: column; justify-content: space-between; } }
+
+/* Ecrã vazio: um desenho pequeno e o que fazer a seguir. */
+.vazio { grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 12px 16px; padding: 4px 0; }
+.vazio > svg { width: 84px; height: 64px; flex: none; }
+.vazio > div { display: grid; gap: 12px; justify-items: start; }
+.vazio .chao { fill: color-mix(in srgb, var(--cor) 20%, var(--sup)); } .vazio .tom { fill: color-mix(in srgb, var(--cor) 46%, var(--sup)); } .vazio .forte { fill: color-mix(in srgb, var(--cor) 82%, var(--sup)); } .vazio .luz { fill: #ffc56b; }
+.vazio .traco { fill: none; stroke: color-mix(in srgb, var(--cor) 82%, var(--sup)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

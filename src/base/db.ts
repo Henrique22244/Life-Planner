@@ -29,6 +29,7 @@ export interface Tabelas {
   datas: T.Data
   fixas: T.Fixa
   sonhos: T.Sonho
+  livros: T.Livro
 }
 export type NomeTabela = keyof Tabelas
 
@@ -59,13 +60,14 @@ const ESQUEMA: Record<NomeTabela, string> = {
   datas: 'id',
   fixas: 'id',
   sonhos: 'id',
+  livros: 'id',
 }
 export const NOMES_TABELAS = Object.keys(ESQUEMA) as NomeTabela[]
 
 export const db = new Dexie('vida') as Dexie & {
   [N in NomeTabela]: EntityTable<Tabelas[N], 'id'>
 }
-db.version(2).stores(ESQUEMA)
+db.version(3).stores(ESQUEMA)
 
 /** Registos por apagar de uma tabela. */
 export async function vivos<N extends NomeTabela>(tabela: N): Promise<Tabelas[N][]> {

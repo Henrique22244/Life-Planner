@@ -4,7 +4,7 @@ import { Icone, type NomeIcone } from './icones'
 import { Folha } from './ui'
 
 type Item = [caminho: string, nome: string, icone: NomeIcone, cor: string]
-const DIA: Item[] = [['', 'Início', 'inicio', 'terra'], ['planeador/semana', 'Calendário', 'planeador', 'azul'], ['planeador/tarefas', 'Tarefas', 'lista', 'menta'], ['habitos', 'Hábitos', 'flor', 'rosa'], ['planeador/objetivos', 'Objetivos', 'alvo', 'verde'], ['diario', 'Diário', 'caderno', 'lilas'], ['ano', 'O meu ano', 'bandeira', 'sol'], ['planeador/revisao', 'Revisão do mês', 'rever', 'ameixa']]
+const DIA: Item[] = [['', 'Início', 'inicio', 'terra'], ['planeador/semana', 'Calendário', 'planeador', 'azul'], ['planeador/tarefas', 'Tarefas', 'lista', 'menta'], ['habitos', 'Hábitos', 'flor', 'rosa'], ['planeador/objetivos', 'Objetivos', 'alvo', 'verde'], ['diario', 'Diário', 'caderno', 'lilas'], ['estante', 'Estante', 'livro', 'terra'], ['ano', 'O meu ano', 'bandeira', 'sol'], ['planeador/revisao', 'Revisão do mês', 'rever', 'ameixa']]
 const AREAS: Item[] = [['saude', 'Saúde', 'saude', 'terra'], ['financas', 'Finanças', 'financas', 'verde'], ['viagens', 'Viagens', 'viagens', 'azul'], ['vida', 'Roda da vida', 'roda', 'ameixa']]
 const BARRA: Item[] = [DIA[0]!, ['planeador', 'Planeador', 'planeador', 'azul'], DIA[3]!, AREAS[1]!]
 

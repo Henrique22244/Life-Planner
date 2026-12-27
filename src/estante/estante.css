@@ -1,0 +1,44 @@
+/* Móvel com prateleiras. A tábua repete-se no fundo, para os livros poderem passar para a linha de baixo. */
+.movel { --linha-livro: 196px; --tabua: 10px; display: grid; gap: 24px; }
+.prateleira header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.prateleira header h2 { font-family: var(--titulos); font-size: var(--t5); font-weight: 400; line-height: 1; }
+.prateleira ul { display: flex; flex-wrap: wrap; gap: 24px 3px; padding: 0 14px 24px; border-radius: var(--r2);
+  background: repeating-linear-gradient(var(--fundo-movel) 0 var(--linha-livro), var(--madeira) var(--linha-livro) calc(var(--linha-livro) + 7px), var(--madeira2) calc(var(--linha-livro) + 7px) calc(var(--linha-livro) + var(--tabua)), var(--fundo-movel) calc(var(--linha-livro) + var(--tabua)) calc(var(--linha-livro) + 24px)); }
+:root { --madeira: #c8a678; --madeira2: #a98457; --fundo-movel: #ece2ca; }
+:root[data-tema='noite'] { --madeira: #6d5470; --madeira2: #503d57; --fundo-movel: #1d1a28; }
+.lugar { height: var(--linha-livro); display: flex; align-items: flex-end; }
+
+/* Lombada e capa: cor do livro escurecida, para o título claro se ler bem em todas. */
+.lombada, .capa-livro { --livro: color-mix(in srgb, var(--flor) 68%, #17150f); background: var(--livro); color: #fffbf1; font-family: var(--titulos); }
+.lombada { position: relative; display: grid; place-items: center; padding: 14px 0; border-radius: 3px 3px 0 0; box-shadow: inset 3px 0 0 rgb(255 255 255 / 0.13), inset -4px 0 0 rgb(0 0 0 / 0.17); transition: transform 0.3s var(--sai); animation: chegar-livro 0.36s var(--sai) calc(var(--i) * 26ms) backwards; }
+.lombada span { writing-mode: vertical-rl; transform: rotate(180deg); max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t4); line-height: 1.1; }
+.lombada[data-longo] span { font-size: var(--t3); }
+.lombada::before, .lombada::after { content: ''; position: absolute; inset-inline: 0; height: 2px; background: rgb(255 251 241 / 0.55); }
+.lombada::before { top: 9px; } .lombada::after { bottom: 9px; }
+.lombada[data-faixa='1']::before { height: 5px; } .lombada[data-faixa='2']::after { height: 6px; }
+@media (hover: hover) { .lombada:hover { transform: translateY(-8px); } }
+.lombada:active { transform: translateY(-4px); }
+@keyframes chegar-livro { from { transform: translateY(-14px); opacity: 0; } }
+/* A ler: encostado ao vizinho, com a fita do marcador à vista. */
+.lugar[data-a-ler] { padding: 0 0 0 20px; }
+.lugar[data-a-ler] .lombada { rotate: -7deg; transform-origin: 0 100%; }
+.lugar[data-a-ler] .lombada::before { top: -12px; height: 16px; width: 7px; inset-inline: auto 8px; background: var(--terra); }
+/* Acabado de ler: endireita-se e entra no lugar. */
+.lombada[data-novo] { animation: arrumar 0.75s var(--sai) 0.15s backwards; }
+@keyframes arrumar { from { transform: translate(34px, -46px) rotate(-12deg); opacity: 0; } 60% { transform: translate(0, -18px) rotate(0); opacity: 1; } }
+.movel.pequeno { --linha-livro: 132px; } .pequeno .lombada { zoom: 0.68; }
+.pequeno .prateleira ul { gap: 24px 2px; padding-inline: 10px; }
+
+.capa-livro { width: 132px; aspect-ratio: 2 / 3; flex: none; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 12px 12px 20px; border-radius: 3px var(--r1) var(--r1) 3px; box-shadow: inset 7px 0 0 rgb(0 0 0 / 0.18), inset 8px 0 0 rgb(255 255 255 / 0.12), 0 10px 20px -12px rgb(30 20 5 / 0.55); text-align: left; overflow: hidden; }
+.capa-livro strong { font-weight: 400; font-size: var(--t4); line-height: 1.1; overflow-wrap: anywhere; }
+.capa-livro span { font-family: 'Space Grotesk Variable', sans-serif; font-size: var(--t1); }
+.capa-livro:has(img) { padding: 0; } .capa-livro img { width: 100%; height: 100%; object-fit: cover; }
+.a-ler { display: flex; gap: 24px; align-items: flex-start; } .a-ler > .pilha { flex: 1; min-width: 0; }
+.titulo-livro { font-family: var(--titulos); font-size: var(--t5); line-height: 1.1; overflow-wrap: anywhere; }
+.pagina-atual { display: flex; flex-wrap: wrap; gap: 8px; } .pagina-atual .entrada { flex: 1 1 84px; width: 84px; }
+.ficha-livro { display: flex; gap: 24px; align-items: flex-start; } .ficha-livro > .pilha { flex: 1; min-width: 0; gap: 16px; }
+.ficha-livro .capa-livro { width: 184px; } .ficha-livro .capa-livro strong { font-size: var(--t5); }
+.ficha-livro h1 { font-size: var(--t6); overflow-wrap: anywhere; }
+.resumo { white-space: pre-wrap; } .ficha-livro blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--ouro); font-family: var(--titulos); font-size: var(--t4); line-height: 1.3; white-space: pre-wrap; }
+.nota-livro { display: flex; gap: 4px; } .nota-livro i { width: 12px; height: 12px; border-radius: 50%; background: var(--trilho); } .nota-livro .cheia { background: var(--sol); }
+@media (max-width: 639px) { .ficha-livro { flex-direction: column; } .ficha-livro .capa-livro { width: 144px; align-self: center; } .a-ler .capa-livro { width: 96px; padding: 12px 8px 8px 16px; } .a-ler .capa-livro strong { font-size: var(--t3); } }
