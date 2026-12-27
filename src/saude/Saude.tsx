@@ -6,11 +6,12 @@ import { useDiarioEntre } from '../base/useDiario'
 import { useTreinosPorDia } from '../planeador/RegistoSemanal'
 import { BarrasH, Grafico } from '../ui/graficos'
 import { Barra, Cabeca, Cartao, Segmentos, useVivos } from '../ui/ui'
-import { fadiga, seriesPorMusculo } from './calculo'
+import { diasAteRecuperar, fadiga, seriesPorMusculo } from './calculo'
 import { Cardio, EditarCardio } from './Cardio'
 import { Corpo } from './Corpo'
 import { Exercicios, useBiblioteca } from './Exercicios'
 import { QuadradosMes, ListaHabitos } from './Habitos'
+import { MapaAnual } from './MapaAnual'
 import { Medidas } from './Medidas'
 import { Agua, Sono } from './SonoAgua'
 import { TreinoAtivo } from './TreinoAtivo'
@@ -32,6 +33,7 @@ function Painel() {
   const esta = feitos.at(-1)!
   const n = esta.ginasio + esta.cardio
   const f = useMemo(() => fadiga(treinos, bib, Date.now()), [treinos, bib])
+  const faltam = useMemo(() => diasAteRecuperar(treinos, bib, Date.now()), [treinos, bib])
   const musculos = [...seriesPorMusculo(treinos, bib, segunda(d))].map(([nome, valor]) => ({ nome, valor })).sort((a, b) => b.valor - a.valor)
   const noites = Array.from({ length: 14 }, (_, i) => somarDias(d, i - 13))
   const sono = new Map(useDiarioEntre(noites[0]!, d).filter((x) => x.chave === 'sono').map((x) => [x.data, x.numero]))
@@ -51,7 +53,7 @@ function Painel() {
           <Sono data={d} />
           <Agua data={d} />
         </div>
-        <Cartao titulo="Fadiga muscular" icone="saude"><Corpo fadiga={f} /></Cartao>
+        <Cartao titulo="Fadiga muscular" icone="saude"><Corpo fadiga={f} dias={faltam} /></Cartao>
         <div className="lado">
           <Cartao titulo={nomeMes(d.slice(0, 7))}><QuadradosMes mes={d.slice(0, 7)} /></Cartao>
           <Cartao titulo="Hábitos de hoje"><ListaHabitos data={d} /></Cartao>
@@ -61,6 +63,7 @@ function Painel() {
           series={[{ nome: 'Ginásio', cor: 'var(--saude)', valores: feitos.map((x) => x.ginasio) }, { nome: 'Cardio', cor: 'var(--viagens)', valores: feitos.map((x) => x.cardio) }]} /></Cartao>
         <Cartao titulo="Sono, últimas 2 semanas"><Grafico tipo="linha" rotulos={noites.map(dataCurta)} formato={(v) => `${num(v, 2)} h`} alvo={{ nome: 'Meta', valor: metas.sono }} series={[{ nome: 'Sono', cor: 'var(--planeador)', valores: noites.map((x) => sono.get(x) ?? null) }]} /></Cartao>
       </div>
+      <div className="grelha" style={{ marginTop: 16 }}><Cartao titulo="O teu ano"><MapaAnual /></Cartao></div>
       {cardio && <EditarCardio cardio={{}} fechar={() => setCardio(false)} />}
     </>
   )

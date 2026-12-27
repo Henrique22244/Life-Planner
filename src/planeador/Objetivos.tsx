@@ -6,6 +6,7 @@ import type { Marco, Objetivo } from '../base/tipos'
 import { Icone } from '../ui/icones'
 import { Anel, Barra, Cabeca, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
 import { progresso, valorAtual, type Fontes } from './regras'
+import { Sonhos } from './Sonhos'
 import { useFontes } from './useFontes'
 
 export const FONTES = [
@@ -78,6 +79,7 @@ export function Objetivos() {
       <Cabeca titulo="Objetivos 2027">
         <button className="bt ouro" onClick={() => setEditar({})}><Icone nome="mais" />Objetivo</button>
       </Cabeca>
+      <Sonhos />
       {doAno.length === 0 && <Cartao><Vazio texto="Sem objetivos." /></Cartao>}
       <div className="grelha g3">{areasDe(doAno, fontes).map(({ area, meus, media }) => (
         <Cartao key={area}>

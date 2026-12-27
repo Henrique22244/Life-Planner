@@ -19,6 +19,9 @@ import { iniciarTreino } from '../saude/Treinos'
 import { Icone, type NomeIcone } from '../ui/icones'
 import { Anel, Barra, Cabeca, Cartao, useVivos, Vazio } from '../ui/ui'
 import { foiVisitada, paisesVisitados } from '../viagens/regras'
+import { AnelDia } from './AnelDia'
+import { DatasAChegar } from './Datas'
+import { Frase } from './Frase'
 import './inicio.css'
 
 const Entrada = ({ area, nome, icone, valor, nota }: { area: string; nome: string; icone: NomeIcone; valor: string; nota: string }) => (
@@ -73,12 +76,14 @@ export function Inicio() {
       {!temDados && <div className="aviso"><span>A app ainda está vazia. Importa os teus dados para começar.</span><a className="bt mini" href="#/definicoes">Importar</a></div>}
       {temDados && copiaAtrasada() && <div className="aviso"><span>{diasSemCopia() === null ? 'Ainda não exportaste os dados deste aparelho.' : 'Há 7 dias ou mais que não exportas neste aparelho.'}</span><a className="bt mini" href="#/definicoes">Exportar</a></div>}
       {temDados && nDia >= 5 && nDia <= 9 && <div className="aviso"><span>É altura da revisão do mês.</span><a className="bt mini" href="#/planeador/revisao">Fazer revisão</a></div>}
+      <Frase />
       <div className="entradas">
         <Entrada area="planeador" nome="Planeador" icone="planeador" valor={String(abertas)} nota={abertas === 1 ? 'tarefa por fazer' : 'tarefas por fazer'} />
         <Entrada area="saude" nome="Saúde" icone="saude" valor={`${nTreinos} de ${metas.treinosAlvo}`} nota="treinos esta semana" />
         <Entrada area="financas" nome="Finanças" icone="financas" valor={eur(p?.valor, 0)} nota={p ? `património, ${nomeMes(p.mes).toLowerCase()}` : 'património'} />
         <Entrada area="viagens" nome="Viagens" icone="viagens" valor={String(nPaises)} nota={nPaises === 1 ? 'país visitado' : 'países visitados'} />
       </div>
+      <div className="grelha g2" style={{ marginBottom: 16 }}><AnelDia /><DatasAChegar /></div>
       <div className="grelha g3">
         <Hoje tarefas={tarefas} dia={dia} />
         <div className="lado" data-area="saude">

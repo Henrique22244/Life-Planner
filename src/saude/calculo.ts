@@ -62,6 +62,21 @@ export function seriesPorMusculo(ts: Treino[], bib: Map<string, Exercicio>, desd
 
 const DIAS_RECUPERACAO = 4
 const SERIES_FADIGA = 12
+/** Dias que faltam para cada músculo treinado recuperar. */
+export function diasAteRecuperar(ts: Treino[], bib: Map<string, Exercicio>, agora: number): Map<string, number> {
+  const m = new Map<string, number>()
+  for (const t of terminados(ts)) {
+    const faltam = Math.ceil(DIAS_RECUPERACAO - Math.max(0, agora - Date.parse(t.fim)) / 86_400_000)
+    if (faltam <= 0) continue
+    for (const i of t.itens) {
+      const e = bib.get(i.exercicioId)
+      if (!e || !seriesValidas(i).length) continue
+      for (const s of [e.musculo, ...e.secundarios]) m.set(s, Math.max(m.get(s) ?? 0, faltam))
+    }
+  }
+  return m
+}
+
 /**
  * Fadiga estimada por músculo, de 0 a 1: séries dos últimos 4 dias, que perdem peso
  * à medida que o tempo passa. 12 séries acabadas de fazer valem 1.

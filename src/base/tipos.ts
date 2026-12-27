@@ -40,6 +40,33 @@ export interface Habito extends Registo {
   nome: string
   metaSemana: number
   ordem: number
+  /** Hábito a evitar: no diário, `numero: 1` quer dizer que se falhou nesse dia. */
+  evitar?: boolean
+  /** Desde quando se conta, num hábito a evitar. */
+  desde?: string
+}
+
+/** Aniversário ou outra data a não esquecer. */
+export interface Data extends Registo {
+  titulo: string
+  data: string
+  anual: boolean
+}
+
+/** Despesa ou receita que se repete todos os meses, a partir de `desde`. */
+export interface Fixa extends Registo {
+  tipo: 'receita' | 'despesa'
+  categoria: string
+  descricao: string
+  valor: number
+  desde: string
+}
+
+export interface Sonho extends Registo {
+  objetivoId: string
+  legenda: string
+  /** Imagem reduzida, em data URL. */
+  imagem: string
 }
 
 export type FonteObjetivo =

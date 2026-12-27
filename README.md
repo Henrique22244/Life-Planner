@@ -23,6 +23,8 @@ Quando houver uma versão nova, a app avisa e atualiza quando tocares no aviso. 
 
 Em cada registo fica a versão com a alteração mais recente. Acerta a hora dos dois aparelhos.
 
+Atualiza a app nos dois aparelhos antes de importar: um ficheiro de uma versão mais recente é recusado. As imagens do quadro de sonhos seguem a mesma escolha que as fotos.
+
 ## Desenvolver
 
 ```

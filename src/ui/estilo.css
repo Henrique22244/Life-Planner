@@ -70,6 +70,41 @@ svg { display: block; }
   h1 { font-size: 2.1rem; }
 }
 
+/* App instalada no PC sem barra de título: sobram só os botões da janela. */
+@media (display-mode: window-controls-overlay) {
+  :root { --topo: env(titlebar-area-height, 33px); }
+  body::before { content: ''; position: fixed; inset: 0 0 auto; height: var(--topo); z-index: 10; background: var(--fundo); -webkit-app-region: drag; app-region: drag; }
+  dialog { -webkit-app-region: no-drag; app-region: no-drag; }
+  .lateral { z-index: 11; padding-top: 14px; }
+  .lateral .marca { -webkit-app-region: drag; app-region: drag; }
+}
+@media (display-mode: window-controls-overlay) and (min-width: 900px) {
+  .conteudo { padding-top: calc(var(--topo) + 6px); }
+}
+
+/* Início: frase e anel do dia */
+.frase { display: grid; gap: 6px; margin-bottom: 14px; }
+.frase .nota { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dia-anel { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.dia-anel .anel > div { font-size: 1.6rem; }
+.dia-anel ul { flex: 1 1 160px; display: grid; gap: 9px; }
+.dia-anel li > .linha { margin-bottom: 4px; }
+
+/* Mapa do ano */
+.ano-mapa { overflow-x: auto; padding-bottom: 4px; }
+.ano-mapa .dias { display: grid; grid-template-rows: repeat(7, 12px); grid-auto-columns: 12px; grid-auto-flow: column; gap: 2px; width: max-content; }
+.ano-mapa .meses { display: grid; grid-auto-columns: 12px; gap: 2px; margin-bottom: 4px; font-size: 0.72rem; color: var(--texto2); width: max-content; }
+.ano-mapa .meses span { grid-row: 1; white-space: nowrap; }
+.ano-mapa i { border-radius: 2px; background: var(--trilho); }
+.ano-mapa i.hoje { box-shadow: 0 0 0 1.5px var(--texto); }
+
+/* Quadro de sonhos */
+.sonhos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; align-items: start; }
+.sonhos button { min-width: 0; text-align: left; }
+.sonhos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.sonhos span { display: block; margin-top: 4px; font-size: 0.86rem; color: var(--texto2); }
+.sonho-grande { display: block; width: 100%; max-height: 55dvh; object-fit: contain; margin-bottom: 14px; }
+
 /* Grelha de cartões */
 .grelha { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .lado { display: grid; gap: 12px; align-content: start; min-width: 0; }
@@ -179,6 +214,16 @@ dialog.folha header h2 { font-size: 1.2rem; }
 .legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.86rem; color: var(--texto2); margin-top: 8px; }
 .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
 details.dados summary { cursor: pointer; font-size: 0.86rem; color: var(--texto3); margin-top: 8px; }
+.circular { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.circular svg { flex: none; margin: 0 auto; }
+.circular circle, .circular li { cursor: pointer; }
+.circular .rotulo { fill: var(--texto3); font-size: 11.5px; }
+.circular .total { fill: var(--texto); font-size: 15px; font-weight: 600; }
+.circular ul { flex: 1 1 200px; min-width: 0; display: grid; gap: 2px; }
+.circular li { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; font-size: 0.9rem; }
+.circular li.ativo { background: var(--sup2); }
+.circular li i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.circular li .corta { flex: 1; min-width: 0; }
 .barrash { display: grid; gap: 11px; }
 .barrash .topo { display: flex; justify-content: space-between; gap: 10px; font-size: 0.93rem; margin-bottom: 5px; }
 
@@ -193,6 +238,18 @@ details.dados summary { cursor: pointer; font-size: 0.86rem; color: var(--texto3
 .teclado { display: grid; grid-template-columns: repeat(3, 76px); gap: 12px; }
 .teclado button { height: 64px; border-radius: 18px; background: var(--sup); font-size: 1.5rem; font-weight: 500; display: grid; place-items: center; }
 .teclado button:active { background: var(--sup2); }
+
+/* iPhone e ecrãs de toque: alvos de pelo menos 44 px, como a Apple recomenda. */
+@media (max-width: 899px), (pointer: coarse) {
+  .bt, .bt.mini, select.simples, .segmentos a, .segmentos button, .fichas button, .lista .toque { min-height: 44px; }
+  .bt.icone, .bt.mini.icone { width: 44px; }
+  .segmentos a, .segmentos button { display: grid; place-content: center; }
+  .visto::after { inset: -11px; }
+  a.nota { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; margin-block: -12px; }
+  details.dados summary { display: flex; align-items: center; min-height: 44px; }
+  input[type='range'] { min-height: 44px; }
+  .tabela td button { min-height: 44px; min-width: 44px; }
+}
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .pin-dentro { display: grid; justify-items: center; gap: 22px; text-align: center; }

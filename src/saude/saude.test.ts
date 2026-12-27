@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Serie, Treino } from '../base/tipos'
-import { fadiga, itemDoPlano, recordes, segundos, seriesPorMusculo, ultimaVez, volume } from './calculo'
+import { diasAteRecuperar, fadiga, itemDoPlano, recordes, segundos, seriesPorMusculo, ultimaVez, volume } from './calculo'
 import { biblioteca, INCLUIDOS, MUSCULOS, procurar } from './biblioteca'
 
 const s = (kg: number, reps: number, extra: Partial<Serie> = {}): Serie => ({ tipo: 'Normal', kg, reps, feita: true, ...extra })
@@ -39,5 +39,12 @@ describe('treino', () => {
     expect(Object.fromEntries(seriesPorMusculo([t1], bib, '2027-01-01'))).toEqual({ Peito: 2, Tríceps: 1, Ombros: 1 })
     expect(fadiga([t1], bib, Date.parse(t1.fim)).get('Peito')).toBeCloseTo(2 / 12)
     expect(fadiga([t1], bib, Date.parse('2027-01-08T19:00:00Z')).size).toBe(0)
+  })
+})
+
+describe('recuperação', () => {
+  it('diz quantos dias faltam a cada músculo, contando do último treino', () => {
+    expect(diasAteRecuperar([t1, t2], bib, Date.parse('2027-01-07T19:00:00Z')).get('Peito')).toBe(3)
+    expect(diasAteRecuperar([t1, t2], bib, Date.parse('2027-01-11T19:00:00Z')).size).toBe(0)
   })
 })

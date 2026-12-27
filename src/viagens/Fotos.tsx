@@ -6,7 +6,7 @@ import { avisar, Cartao, Folha, Formulario, Vazio } from '../ui/ui'
 
 const LADO = 1600
 /** Reduz a foto para caber no ficheiro de sincronização. */
-async function reduzir(f: File): Promise<string> {
+export async function reduzir(f: File): Promise<string> {
   const url = URL.createObjectURL(f)
   try {
     const img = new Image()

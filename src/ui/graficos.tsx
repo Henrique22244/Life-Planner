@@ -1,4 +1,5 @@
 import { useEffect, useState, type PointerEvent } from 'react'
+import { pct } from '../base/numeros'
 
 type Formato = (v: number) => string
 export interface SerieGrafico { nome: string; cor: string; valores: (number | null)[] }
@@ -103,6 +104,50 @@ export function Grafico({ tipo, series, rotulos, formato, alvo, altura = 200, de
       </div>
       {series.length > 1 && <div className="legenda">{series.map((s) => <span key={s.nome}><i style={{ background: s.cor }} />{s.nome}</span>)}</div>}
       <Tabela series={series} rotulos={rotulos} formato={formato} />
+    </figure>
+  )
+}
+
+/** Cores das fatias, por ordem; validadas para o fundo escuro. Da nona em diante ficam neutras. */
+const FATIAS = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767']
+
+/** Distribuição em anel: apontar (ou tocar) numa fatia ou na legenda mostra o valor. */
+export function GraficoCircular({ itens, formato }: { itens: { nome: string; valor: number }[]; formato: Formato }) {
+  const [dica, setDica] = useState<{ k: number; top: number; left?: number; right?: number } | null>(null)
+  const total = itens.reduce((s, x) => s + x.valor, 0)
+  if (total <= 0) return <p className="nota">Sem dados.</p>
+  const raio = 70
+  const volta = 2 * Math.PI * raio
+  const cor = (k: number) => FATIAS[k] ?? 'var(--texto3)'
+  const parte = (v: number) => pct((v / total) * 100, 1)
+  const apontar = (k: number) => (e: PointerEvent) => {
+    const c = e.currentTarget.closest('.circular')!.getBoundingClientRect()
+    const [x, top] = [e.clientX - c.left, e.clientY - c.top + 12]
+    setDica(x > c.width / 2 ? { k, top, right: c.width - x + 8 } : { k, top, left: x + 8 })
+  }
+  const eventos = (k: number) => ({ onPointerMove: apontar(k), onPointerDown: apontar(k), onPointerLeave: (e: PointerEvent) => { if (e.pointerType === 'mouse') setDica(null) } })
+  let antes = 0
+  const sobre = dica && itens[dica.k]
+  return (
+    <figure>
+      <div className="circular">
+        <svg width="176" height="176" viewBox="0 0 176 176" role="img" aria-label="Gráfico circular. Os valores estão na tabela abaixo.">
+          {itens.map((x, k) => {
+            const arco = (x.valor / total) * volta
+            const inicio = antes
+            antes += arco
+            return <circle key={x.nome} cx="88" cy="88" r={raio} fill="none" stroke={cor(k)} strokeWidth="28" transform="rotate(-90 88 88)"
+              strokeDasharray={`${itens.length > 1 ? Math.max(1.5, arco - 2) : arco} ${volta}`} strokeDashoffset={-inicio} opacity={sobre && dica.k !== k ? 0.4 : 1} {...eventos(k)} />
+          })}
+          <text x="88" y="82" textAnchor="middle" className="rotulo">Total</text>
+          <text x="88" y="102" textAnchor="middle" className="total">{formato(total)}</text>
+        </svg>
+        <ul>{itens.map((x, k) => (
+          <li key={x.nome} className={dica?.k === k ? 'ativo' : ''} {...eventos(k)}><i style={{ background: cor(k) }} /><span className="corta">{x.nome}</span><span className="numero">{parte(x.valor)}</span></li>
+        ))}</ul>
+        {sobre && <div className="dica" style={{ top: dica.top, left: dica.left, right: dica.right }}><b>{sobre.nome}</b><div>{formato(sobre.valor)}</div><div>{parte(sobre.valor)} do total</div></div>}
+      </div>
+      <Tabela series={[{ nome: 'Valor', cor: '', valores: itens.map((x) => x.valor) }]} rotulos={itens.map((x) => x.nome)} formato={formato} />
     </figure>
   )
 }

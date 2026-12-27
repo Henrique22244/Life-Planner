@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { hoje, MESES, mesesDoAno, nomeMes, somarDias } from '../base/datas'
 import { definir } from '../base/db'
 import { eur, num, pct, soma } from '../base/numeros'
@@ -10,6 +10,9 @@ import { anos, patrimonio, porCategoria, projetar, ritmoInvestimento, totais, ul
 import { Carteiras } from './Carteiras'
 import { useObjetivosFinancas } from './definicoes'
 import { FecharMes } from './FecharMes'
+import { Fixas } from './Fixas'
+import { lancarFixas } from './recorrentes'
+import { Orcamento } from './Orcamento'
 import { DespesaRapida, EditarMovimento, ListaMovimentos } from './Movimentos'
 import { useFinancas } from './useFinancas'
 
@@ -27,6 +30,7 @@ function VistaMes() {
   const p = patrimonio(f, mes)
   const doMes = f.movimentos.filter((m) => m.data.startsWith(mes))
   const porNatureza = porNaturezaDe(doMes.filter((m) => m.tipo === 'despesa'))
+  useEffect(() => { lancarFixas() }, [])
   return (
     <>
       <Cabeca titulo={nomeMes(mes)}>
@@ -47,6 +51,8 @@ function VistaMes() {
         </Cartao>
         <div className="lado">
           <Cartao titulo="Património" lado={<button className="bt mini" onClick={() => setNovo('fechar')}>Fechar mês</button>}><p className="valor">{eur(p)}</p></Cartao>
+          <Orcamento despesas={doMes.filter((m) => m.tipo === 'despesa')} />
+          <Fixas />
           {porNatureza.map(([nome, ms]) => <Cartao key={nome} titulo={nome} lado={<strong className="numero">{eur(soma(ms, (m) => m.valor))}</strong>}>{ms.length ? <BarrasH itens={porCategoria(ms)} formato={(v) => eur(v)} /> : <Vazio texto="Sem despesas neste mês." />}</Cartao>)}
         </div>
       </div>

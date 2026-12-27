@@ -35,7 +35,7 @@ export function MusculosTrabalhados({ principal, secundarios }: { principal: str
   )
 }
 
-export function Corpo({ fadiga }: { fadiga: Map<string, number> }) {
+export function Corpo({ fadiga, dias }: { fadiga: Map<string, number>; dias: Map<string, number> }) {
   const cansados = [...fadiga].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])
   return (
     <>
@@ -44,7 +44,7 @@ export function Corpo({ fadiga }: { fadiga: Map<string, number> }) {
         <Lado partes={corpo.costas as [string, string[]][]} fadiga={fadiga} nome="costas" />
       </div>
       <div className="legenda"><span><i style={{ background: '#2b4a3b' }} />Recuperado</span><span><i style={{ background: cor(0.25) }} />A recuperar</span><span><i style={{ background: cor(1) }} />Fatigado</span></div>
-      <p className="nota" style={{ marginTop: 8 }}>{cansados.length ? cansados.slice(0, 5).map(([m, v]) => `${m} ${estado(v)}`).join(', ') : 'Todos os músculos recuperados.'}</p>
+      <p className="nota" style={{ marginTop: 8 }}>{cansados.length ? cansados.slice(0, 5).map(([m, v]) => `${m} ${estado(v)}, pronto em ${dias.get(m)} ${dias.get(m) === 1 ? 'dia' : 'dias'}`).join(' · ') : 'Todos os músculos recuperados.'}</p>
     </>
   )
 }

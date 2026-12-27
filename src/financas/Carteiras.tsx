@@ -3,7 +3,7 @@ import { dataCompleta, hoje } from '../base/datas'
 import { alterar, apagar, criar } from '../base/db'
 import { eur, num, pct } from '../base/numeros'
 import type { Aporte, Ativo, Carteira, Dividendo } from '../base/tipos'
-import { BarrasH } from '../ui/graficos'
+import { GraficoCircular } from '../ui/graficos'
 import { Icone } from '../ui/icones'
 import { Cabeca, Cartao, Folha, Formulario, Vazio } from '../ui/ui'
 import { resumoAtivo, resumoAtivos, type DadosFinancas } from './calculo'
@@ -96,9 +96,9 @@ export function Carteiras() {
       <Cabeca titulo="Carteiras" sub={precoEm ? `Preços de ${dataCompleta(precoEm)}` : undefined}>
         <a className="bt" href="#/definicoes">Importar cotações</a><button className="bt ouro" onClick={() => setCarteira({})}><Icone nome="mais" />Carteira</button>
       </Cabeca>
-      <div className="grelha g21" style={{ marginBottom: 16 }}>
+      <div className="grelha g2" style={{ marginBottom: 16 }}>
         <Cartao titulo="Valor investido"><p className="valor grande">{eur(total.valor)}</p><p><Ganho v={total.ganho} r={total.rent} /></p><p className="nota" style={{ marginTop: 8 }}>{eur(total.investido)} em reforços · {eur(total.dividendos)} em dividendos</p></Cartao>
-        <Cartao titulo="Distribuição">{cs.length ? <BarrasH itens={cs.filter((x) => x.r.valor > 0).map((x) => ({ nome: x.c.nome, valor: x.r.valor }))} formato={(v) => pct((v / (total.valor || 1)) * 100)} /> : <Vazio texto="Sem carteiras." />}</Cartao>
+        <Cartao titulo="Distribuição">{cs.length ? <GraficoCircular itens={cs.filter((x) => x.r.valor > 0).map((x) => ({ nome: x.c.nome, valor: x.r.valor }))} formato={eur} /> : <Vazio texto="Sem carteiras." />}</Cartao>
       </div>
       <div className="grelha g3">{cs.map(({ c, ativos, r }) => (
         <Cartao key={c.id} titulo={c.nome} lado={<button className="bt mini" onClick={() => setCarteira(c)}>Editar</button>}>

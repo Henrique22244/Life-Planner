@@ -1,7 +1,7 @@
 import { db, NOMES_TABELAS, type NomeTabela } from './db'
 import type { Foto, Registo } from './tipos'
 
-export const VERSAO_FICHEIRO = 1
+export const VERSAO_FICHEIRO = 2
 
 export interface Ficheiro {
   app: 'vida'
@@ -40,7 +40,7 @@ export async function exportar(comFotos: boolean): Promise<string> {
   await db.transaction('r', NOMES_TABELAS.map((t) => db.table(t)), async () => {
     for (const nome of NOMES_TABELAS) tabelas[nome] = await db.table(nome).toArray()
   })
-  if (!comFotos) tabelas.fotos = (tabelas.fotos as Foto[]).filter((f) => f.deletedAt)
+  if (!comFotos) for (const t of ['fotos', 'sonhos'] as const) tabelas[t] = (tabelas[t] as Foto[]).filter((f) => f.deletedAt)
   const ficheiro: Ficheiro = {
     app: 'vida', versao: VERSAO_FICHEIRO, exportadoEm: new Date().toISOString(), comFotos, tabelas,
   }

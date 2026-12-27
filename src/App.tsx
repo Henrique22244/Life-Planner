@@ -2,6 +2,7 @@ import { Component, useEffect, useState, type ReactNode } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Definicoes } from './definicoes/Definicoes'
 import { Financas } from './financas/Financas'
+import { lancarFixas } from './financas/recorrentes'
 import { Inicio } from './inicio/Inicio'
 import { Planeador } from './planeador/Planeador'
 import { Saude } from './saude/Saude'
@@ -41,6 +42,7 @@ export function App() {
     return () => document.removeEventListener('visibilitychange', mudou)
   }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [area, secao])
+  useEffect(() => { if (aberta) lancarFixas() }, [aberta])
   if (!aberta) return <Trinco abrir={() => setAberta(true)} />
   const ligacoes = AREAS.map(([a, nome, icone]) => <a key={a} href={`#/${a}`} aria-current={a === area ? 'page' : undefined}><Icone nome={icone} tamanho={22} />{nome}</a>)
   return (

@@ -16,6 +16,7 @@ export default defineConfig({
         description: 'Planeador, saúde, finanças e viagens num só sítio.',
         lang: 'pt-PT',
         display: 'standalone',
+        display_override: ['window-controls-overlay'],
         start_url: './',
         scope: './',
         background_color: '#0a1712',
