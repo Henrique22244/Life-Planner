@@ -1,26 +1,39 @@
 import { useState } from 'react'
 import { hoje, dataCurta, faltam } from '../base/datas'
 import { alterar, apagar, criar } from '../base/db'
-import type { Tarefa } from '../base/tipos'
+import type { Repete, Tarefa } from '../base/tipos'
 import { Icone } from '../ui/icones'
-import { Cabeca, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
+import { avisar, Cabeca, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
 import { abertas, dentroDoPrazo, porPrazo, PRAZOS, PRIORIDADES } from './regras'
+import { alterarTarefa, lerPassos, REPETICOES } from './repetir'
 
-const NOVA: Partial<Tarefa> = { titulo: '', prazo: '', prioridade: 'Média', categoria: '', estado: 'Por fazer', notas: '' }
+const NOVA: Partial<Tarefa> = { titulo: '', prazo: '', prioridade: 'Média', categoria: '', estado: 'Por fazer', notas: '', repete: '' }
+const NOME_REPETE = new Map(REPETICOES)
+
+async function mudarTarefa(id: string, mudancas: Partial<Tarefa>) {
+  const seguinte = await alterarTarefa(id, mudancas)
+  if (seguinte) avisar(`Feita. A próxima é a ${dataCurta(seguinte)}`)
+}
 
 export function EditarTarefa({ tarefa, fechar }: { tarefa: Partial<Tarefa>; fechar: () => void }) {
   const categorias = [...new Set(useVivos('tarefas').map((t) => t.categoria).filter(Boolean))].sort()
   const id = tarefa.id
   return (
     <Folha titulo={id ? 'Editar tarefa' : 'Nova tarefa'} fechar={fechar}>
-      <Formulario inicial={{ ...NOVA, ...tarefa }} campos={[
+      <Formulario inicial={{ ...NOVA, ...tarefa, passos: (tarefa.passos ?? []).map((p) => p.texto).join('\n') }} campos={[
         { n: 'titulo', r: 'Tarefa', obrig: true },
         { n: 'prazo', r: 'Prazo', t: 'data', meio: true },
         { n: 'prioridade', r: 'Prioridade', t: 'escolha', op: PRIORIDADES, meio: true },
         { n: 'categoria', r: 'Categoria', sugestoes: categorias, meio: true },
         { n: 'estado', r: 'Estado', t: 'escolha', op: ['Por fazer', 'Em curso', 'Feita'], meio: true },
+        { n: 'repete', r: 'Repetir', t: 'escolha', op: REPETICOES },
+        { n: 'passos', r: 'Subtarefas, uma por linha', t: 'area' },
         { n: 'notas', r: 'Notas', t: 'area' },
-      ]} gravar={(v) => (id ? alterar('tarefas', id, v as Partial<Tarefa>) : criar('tarefas', v as unknown as Tarefa))}
+      ]} gravar={(v) => {
+        if (v.repete && !v.prazo) throw new Error('Para se repetir, a tarefa precisa de um prazo.')
+        const dados = { ...v, repete: v.repete as Repete, passos: lerPassos(v.passos as string, tarefa.passos), diaMes: v.prazo === tarefa.prazo ? tarefa.diaMes : undefined } as unknown as Tarefa
+        return id ? mudarTarefa(id, dados) : criar('tarefas', dados)
+      }}
         apagar={id ? () => apagar('tarefas', id) : undefined} />
     </Folha>
   )
@@ -28,17 +41,22 @@ export function EditarTarefa({ tarefa, fechar }: { tarefa: Partial<Tarefa>; fech
 
 export function ListaTarefas({ tarefas, vazio }: { tarefas: Tarefa[]; vazio: string }) {
   const [editar, setEditar] = useState<Tarefa | null>(null)
+  const [aberta, setAberta] = useState('')
   if (!tarefas.length) return <Vazio texto={vazio} />
   return (
     <>
       <ul className="lista">{tarefas.map((t) => (
-        <li key={t.id}>
-          <Visto feito={t.estado === 'Feita'} rotulo={`${t.titulo} feita`} mudar={() => alterar('tarefas', t.id, { estado: t.estado === 'Feita' ? 'Por fazer' : 'Feita' })} />
+        <li key={t.id} className={t.passos?.length ? 'com-passos' : undefined}>
+          <Visto feito={t.estado === 'Feita'} rotulo={`${t.titulo} feita`} mudar={() => mudarTarefa(t.id, { estado: t.estado === 'Feita' ? 'Por fazer' : 'Feita' })} />
           <button className="toque" onClick={() => setEditar(t)}>
             <strong className={t.estado === 'Feita' ? 'feito' : ''}>{t.titulo}</strong>
-            <span>{[t.categoria, t.estado === 'Em curso' && 'em curso', t.prazo && `${dataCurta(t.prazo)}, ${faltam(t.prazo)}`].filter(Boolean).join(' · ') || 'sem prazo'}</span>
+            <span>{[t.categoria, t.estado === 'Em curso' && 'em curso', t.prazo && `${dataCurta(t.prazo)}, ${faltam(t.prazo)}`, t.repete && NOME_REPETE.get(t.repete)!.toLowerCase()].filter(Boolean).join(' · ') || 'sem prazo'}</span>
           </button>
           {t.estado !== 'Feita' && (t.prioridade === 'Extrema' || t.prioridade === 'Alta') && <span className={`etiqueta ${t.prioridade === 'Extrema' ? 'alerta' : 'ouro'}`}>{t.prioridade}</span>}
+          {!!t.passos?.length && <button className="bt mini passos-botao" aria-expanded={aberta === t.id} aria-label={`Subtarefas de ${t.titulo}: ${t.passos.filter((p) => p.feito).length} de ${t.passos.length} feitas`} onClick={() => setAberta(aberta === t.id ? '' : t.id)}>{t.passos.filter((p) => p.feito).length}/{t.passos.length}<Icone nome="direita" tamanho={14} /></button>}
+          {aberta === t.id && <ul className="passos">{t.passos?.map((p, i) => (
+            <li key={i}><Visto feito={p.feito} rotulo={p.texto} mudar={() => alterar('tarefas', t.id, (atual) => ({ passos: atual.passos?.map((x, j) => (j === i ? { ...x, feito: !x.feito } : x)) }))} /><span className={p.feito ? 'feito' : ''}>{p.texto}</span></li>
+          ))}</ul>}
         </li>
       ))}</ul>
       {editar && <EditarTarefa tarefa={editar} fechar={() => setEditar(null)} />}

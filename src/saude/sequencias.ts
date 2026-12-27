@@ -21,6 +21,33 @@ export function sequencia(feitos: string[], meta: number, hoje: string): { atual
   return { atual: viva ? corrida : 0, recorde, unidade: passo === 1 ? 'dias' : 'semanas' }
 }
 
+const MEIA_VIDA = 13
+const numeroDoDia = (d: string) => Date.parse(d) / 86_400_000
+
+/**
+ * Força de um hábito, de 0 a 1: uma média em que os dias recentes pesam mais. Cumprir aproxima-a de 1 e
+ * falhar um dia tira pouco; ao fim de 13 dias seguidos sem cumprir fica em metade. Com meta abaixo de 7,
+ * cada dia vale o que se cumpriu nos últimos 7. O dia de hoje só conta quando já está decidido.
+ */
+export function forca(dias: string[], meta: number, hoje: string, evitarDesde?: string): number {
+  const marcados = new Set(dias.filter((d) => d <= hoje).map(numeroDoDia))
+  const fim = numeroDoDia(hoje) - (marcados.has(numeroDoDia(hoje)) ? 0 : 1)
+  const inicio = evitarDesde ? numeroDoDia(evitarDesde) : Math.min(...marcados)
+  const guarda = 0.5 ** (1 / MEIA_VIDA)
+  let f = 0
+  for (let d = inicio; d <= fim; d++) {
+    let v = Number(marcados.has(d))
+    if (evitarDesde) v = 1 - v
+    else if (meta < 7) {
+      let n = 0
+      for (let i = 0; i < 7; i++) n += Number(marcados.has(d - i))
+      v = Math.min(1, n / meta)
+    }
+    f = f * guarda + v * (1 - guarda)
+  }
+  return f
+}
+
 /** Hábito a evitar: dias sem falhar, contando o de hoje, e o melhor período. */
 export function semFalhar(falhas: string[], desde: string, hoje: string): { atual: number; recorde: number } {
   let inicio = desde

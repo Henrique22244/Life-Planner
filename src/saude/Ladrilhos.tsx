@@ -12,20 +12,29 @@ import { chaveDe } from './regrasHabitos'
 import type { ItemHabito } from './useHabitos'
 import './ladrilhos.css'
 
-function Ladrilho({ x, data, editar }: { x: ItemHabito; data: string; editar: () => void }) {
+function Ladrilho({ x, i, data, editar }: { x: ItemHabito; i: number; data: string; editar: () => void }) {
   const [festa, setFesta] = useState(0)
+  const [toque, setToque] = useState({ n: 0, x: 0, y: 0 })
   const c = useCronometro()
   const aContar = c?.id === x.h.id && c.data === data
   const agora = useAgora(aContar)
   const comTempo = x.h.unidade === 'min' && !x.h.ligacao && !x.feito
   const somar = (n: number) => { if (!x.feito && n >= (x.h.alvo || 1)) setFesta(festa + 1) }
   return (
-    <div className="ladrilho" data-cor={x.cor} data-feito={x.feito || undefined} data-zero={x.progresso === 0 || undefined}>
+    <div className="ladrilho" style={{ '--i': Math.min(i, 10) } as React.CSSProperties} data-festa={festa > 0 || undefined} data-cor={x.cor} data-feito={x.feito || undefined} data-zero={x.progresso === 0 || undefined}>
       <i className="onda" style={{ transform: `translateY(${100 - x.progresso * 100}%)` }} />
-      <button className="ladrilho-toque" aria-pressed={x.feito} aria-label={`${x.h.nome}: ${x.estado}`} onClick={() => { if (!x.h.ligacao) somar(x.numero + (x.h.passo || x.h.alvo || 1)); x.tocar() }}>
+      {toque.n > 0 && <span key={`o${toque.n}`} className="ondulacao" aria-hidden="true" style={{ left: toque.x, top: toque.y }} />}
+      <button className="ladrilho-toque" aria-pressed={x.feito} aria-label={`${x.h.nome}: ${x.estado}`} onClick={(e) => {
+        const c = e.currentTarget.getBoundingClientRect()
+        // Com o teclado não há ponto de toque: parte do anel.
+        setToque({ n: toque.n + 1, x: e.detail ? e.clientX - c.left : 35, y: e.detail ? e.clientY - c.top : 35 })
+        if (!x.h.ligacao) somar(x.numero + (x.h.passo || x.h.alvo || 1))
+        x.tocar()
+      }}>
         <Anel valor={x.progresso} tamanho={46} grossura={4} cor="var(--flor)" rotulo={x.estado}><Icone nome={x.feito ? 'visto' : x.icone} tamanho={22} /></Anel>
         <strong>{x.h.nome}</strong>
-        <span className="numero">{aContar ? duracao((agora - c.inicio) / 1000) : x.estado}</span>
+        <span className="numero">{aContar ? duracao((agora - c.inicio) / 1000) : <span key={x.estado} className={toque.n ? 'sobe' : undefined}>{x.estado}</span>}</span>
+        <span className="ladrilho-forca" role="img" aria-label={`Força: ${Math.round(x.forca * 100)} %`}><span><i style={{ transform: `scaleX(${x.forca})` }} /></span>{Math.round(x.forca * 100)} %</span>
       </button>
       {x.atual > 0 && <span className="ladrilho-chama" title={`Recorde: ${x.recorde}`}><Icone nome="chama" tamanho={14} />{x.atual}{x.unidade === 'semanas' && ' sem.'}</span>}
       <span className="ladrilho-acoes">
@@ -48,9 +57,9 @@ export function Ladrilhos({ itens, data }: { itens: ItemHabito[]; data: string }
   const meus = itens.filter((x) => !x.h.evitar)
   const feitos = meus.filter((x) => x.feito)
   return (
-    <Cartao titulo="Hábitos" icone="flor" lado={<div className="linha"><strong className="numero">{feitos.length} de {meus.length}</strong><button className="bt mini icone" aria-label="Novo hábito" onClick={() => setEditar({})}><Icone nome="mais" /></button></div>}>
-      {feitos.length > 0 && <div className="grinalda" aria-hidden="true">{feitos.map((x) => <Flor key={x.h.id} cor={x.cor} />)}</div>}
-      {meus.length ? <div className="ladrilhos">{meus.map((x) => <Ladrilho key={x.h.id} x={x} data={data} editar={() => setEditar(x.h)} />)}</div> : <Vazio texto="Ainda sem hábitos." />}
+    <Cartao titulo="Hábitos" icone="flor" lado={<div className="linha"><strong className="numero"><span key={feitos.length} className="sobe">{feitos.length}</span> de {meus.length}</strong><button className="bt mini icone" aria-label="Novo hábito" onClick={() => setEditar({})}><Icone nome="mais" /></button></div>}>
+      {feitos.length > 0 && <div className="grinalda" data-completa={feitos.length === meus.length || undefined} aria-hidden="true">{feitos.map((x, i) => <span key={x.h.id} style={{ '--i': i } as React.CSSProperties}><Flor cor={x.cor} /></span>)}</div>}
+      {meus.length ? <div className="ladrilhos">{meus.map((x, i) => <Ladrilho key={x.h.id} x={x} i={i} data={data} editar={() => setEditar(x.h)} />)}</div> : <Vazio texto="Ainda sem hábitos." />}
       {meus.length < itens.length && <div style={{ marginTop: 14 }}><ListaHabitos data={data} soEvitar /></div>}
       {editar && <EditarHabito habito={editar} fechar={() => setEditar(null)} />}
     </Cartao>

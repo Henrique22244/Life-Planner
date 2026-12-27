@@ -30,10 +30,27 @@ a.entrada-area:hover { background: var(--sup2); }
 .frase { display: grid; gap: 6px; margin-bottom: 14px; }
 .frase .nota { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .dia-anel { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; }
-.dia-anel .anel > div { font-family: var(--titulos); font-size: 3.1rem; line-height: 1; }
-.dia-anel .anel strong { font-weight: 400; }
-.dia-anel ul { flex: 1 1 150px; display: grid; gap: 9px; }
-.dia-anel li > .linha { margin-bottom: 4px; }
+.fatias { position: relative; width: 148px; display: grid; place-items: center; flex: none; }
+.fatias svg { width: 100%; overflow: visible; }
+.fatias g { transition: opacity 0.2s; } .fatias .apagada { opacity: 0.28; }
+.fatias circle { fill: none; stroke-width: 11; stroke-linecap: round; }
+.fatias .calha { stroke: color-mix(in srgb, var(--flor) 20%, var(--sup)); }
+.fatias .fatia { stroke: var(--flor); transition: stroke-dasharray 0.6s var(--sai); animation: encher 0.7s var(--sai) calc(var(--i) * 70ms) backwards; }
+@keyframes encher { from { stroke-dasharray: 0 100; opacity: 0; } }
+.fatias > div { position: absolute; display: grid; justify-items: center; line-height: 1; }
+.fatias strong { font-family: var(--titulos); font-size: 3.1rem; font-weight: 400; }
+.fatias small { font-size: 0.8rem; color: var(--texto2); margin-top: 2px; }
+/* Dia completo: o anel dá um salto, uma só vez. */
+.dia-anel[data-completo] .fatias svg { animation: completar 0.7s var(--mola) 0.45s; }
+@keyframes completar { 45% { transform: scale(1.07) rotate(10deg); } }
+.dia-anel ul { flex: 1 1 170px; display: grid; gap: 4px; }
+.dia-anel li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 6px; border-radius: 12px; transition: background-color 0.2s; }
+.dia-anel li:hover { background: color-mix(in srgb, var(--flor) 10%, transparent); }
+.dia-anel li .linha { margin-bottom: 4px; }
+.dia-anel li .barra-prog { height: 6px; }
+.dia-icone { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--flor) 18%, var(--sup)); color: color-mix(in srgb, var(--flor) 72%, var(--texto)); transition: background-color 0.3s; }
+.dia-icone svg { animation: aparecer 0.25s; }
+.dia-anel li[data-feita] .dia-icone { background: color-mix(in srgb, var(--flor) 34%, var(--sup)); color: var(--texto); }
 .conselho { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linha); }
 
 .deslizar { position: relative; height: 56px; border-radius: 28px; background: color-mix(in srgb, var(--flor) 20%, var(--sup)); display: grid; place-items: center; font-weight: 600; overflow: hidden; }

@@ -28,6 +28,27 @@ export function useAgora(ativo: boolean, ms = 1000): number {
   return agora
 }
 
+/** Valor que desliza até ao alvo em vez de saltar. Com `direto`, acompanha-o sem atraso (ao arrastar). */
+export function useSuave(alvo: number, direto = false): number {
+  const [n, setN] = useState(alvo)
+  const atual = useRef(alvo)
+  useEffect(() => {
+    if (direto || matchMedia('(prefers-reduced-motion: reduce)').matches) { atual.current = alvo; return setN(alvo) }
+    const de = atual.current
+    const inicio = performance.now()
+    let q = 0
+    const passo = (t: number) => {
+      const f = Math.min(1, Math.max(0, (t - inicio) / 600))
+      atual.current = de + (alvo - de) * (1 - (1 - f) ** 3)
+      setN(atual.current)
+      if (f < 1) q = requestAnimationFrame(passo)
+    }
+    if (de !== alvo) q = requestAnimationFrame(passo)
+    return () => cancelAnimationFrame(q)
+  }, [alvo, direto])
+  return direto ? alvo : n
+}
+
 export function Cartao({ titulo, icone, lado, para, className = '', area, children }: {
   titulo?: string; icone?: NomeIcone; lado?: ReactNode; para?: string; className?: string; area?: string; children: ReactNode
 }) {
@@ -66,14 +87,14 @@ export function Anel({ valor, tamanho = 64, grossura = 7, cor = 'var(--cor)', ch
 
 export const Barra = ({ valor, cor }: { valor: number; cor?: string }) => (
   <div className="barra-prog" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.max(0, Math.min(1, valor || 0)) * 100)}>
-    <i style={{ width: `${Math.max(0, Math.min(1, valor || 0)) * 100}%`, background: cor }} />
+    <i style={{ transform: `translateX(${Math.max(0, Math.min(1, valor || 0)) * 100 - 100}%)`, background: cor }} />
   </div>
 )
 
 export function Visto({ feito, mudar, rotulo }: { feito: boolean; mudar: () => void; rotulo: string }) {
   const [faiscas, setFaiscas] = useState(0)
   return (
-    <button type="button" className="visto" role="checkbox" aria-checked={feito} aria-label={rotulo} onClick={() => { if (!feito) setFaiscas(faiscas + 1); mudar() }}><Icone nome="visto" tamanho={16} />
+    <button type="button" className="visto" data-novo={faiscas > 0 || undefined} role="checkbox" aria-checked={feito} aria-label={rotulo} onClick={() => { if (!feito) setFaiscas(faiscas + 1); mudar() }}><Icone nome="visto" tamanho={16} />
       {feito && faiscas > 0 && <span key={faiscas} className="faiscas" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} style={{ '--a': `${i * 45}deg` } as CSSProperties} />)}</span>}</button>
   )
 }

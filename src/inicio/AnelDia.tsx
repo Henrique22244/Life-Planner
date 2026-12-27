@@ -1,37 +1,52 @@
-import { useEffect, useRef, useState } from 'react'
-import { Anel, Barra, Cartao } from '../ui/ui'
+import { useState, type CSSProperties } from 'react'
+import { Icone, type NomeIcone } from '../ui/icones'
+import type { Cor } from '../ui/Planta'
+import { Barra, Cartao, useSuave } from '../ui/ui'
 import type { Parte } from './dia'
 
-/** Número que sobe até ao valor em vez de saltar. */
-function useContagem(alvo: number): number {
-  const [n, setN] = useState(alvo)
-  const atual = useRef(alvo)
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { atual.current = alvo; return setN(alvo) }
-    const de = atual.current
-    const inicio = performance.now()
-    let q = 0
-    const passo = (t: number) => {
-      const f = Math.min(1, Math.max(0, (t - inicio) / 600))
-      atual.current = Math.round(de + (alvo - de) * (1 - (1 - f) ** 3))
-      setN(atual.current)
-      if (f < 1) q = requestAnimationFrame(passo)
-    }
-    if (de !== alvo) q = requestAnimationFrame(passo)
-    return () => cancelAnimationFrame(q)
-  }, [alvo])
-  return n
+const ASPETO: Record<string, [NomeIcone, Cor]> = { Tarefas: ['lista', 'menta'], Hábitos: ['flor', 'rosa'], Água: ['gota', 'azul'], Sono: ['lua', 'lilas'], Treino: ['haltere', 'terra'] }
+const R = 62
+/** Espaço entre fatias, em percentagem da volta, já com as pontas redondas. */
+const FOLGA = 4.6
+
+/** Uma fatia igual por parte, porque todas pesam o mesmo nos pontos. */
+function Fatias({ partes, ativa }: { partes: Parte[]; ativa: string }) {
+  const fatia = 100 / partes.length
+  const util = partes.length > 1 ? fatia - FOLGA : 100
+  return (
+    <svg viewBox="0 0 140 140" aria-hidden="true">{partes.map((p, i) => {
+      const comum = { cx: 70, cy: 70, r: R, pathLength: 100, transform: `rotate(${(i * fatia + FOLGA / 2) * 3.6 - 90} 70 70)` }
+      return (
+        <g key={p.nome} data-cor={ASPETO[p.nome]![1]} className={ativa && ativa !== p.nome ? 'apagada' : ''} style={{ '--i': i } as CSSProperties}>
+          <circle {...comum} className="calha" strokeDasharray={`${util} 100`} />
+          {p.feito > 0 && <circle {...comum} className="fatia" style={{ strokeDasharray: `${util * Math.min(1, p.feito / p.total)} 100` }} />}
+        </g>
+      )
+    })}</svg>
+  )
 }
 
 export function AnelDia({ partes, pontos, conselho }: { partes: Parte[]; pontos: number; conselho: { com: number; sem: number } | null }) {
-  const n = useContagem(pontos)
+  const n = Math.round(useSuave(pontos))
+  const [ativa, setAtiva] = useState('')
+  const vista = partes.find((p) => p.nome === ativa)
   return (
     <Cartao titulo="O teu dia" icone="alvo" area="planeador">
-      <div className="dia-anel">
-        <Anel valor={pontos / 100} tamanho={132} grossura={13} cor="var(--ouro)" rotulo={`${pontos} pontos em 100`}><strong>{n}</strong></Anel>
-        <ul>{partes.map((x) => (
-          <li key={x.nome}><div className="linha entre"><span>{x.nome}</span><span className="nota numero">{x.feito} de {x.total}</span></div><Barra valor={x.feito / x.total} cor="var(--ouro)" /></li>
-        ))}</ul>
+      <div className="dia-anel" data-completo={pontos >= 100 || undefined}>
+        <div className="fatias" role="img" aria-label={`${pontos} pontos em 100`}>
+          <Fatias partes={partes} ativa={vista ? ativa : ''} />
+          <div key={vista?.nome ?? ''} className="sobe"><strong>{vista ? `${vista.feito}/${vista.total}` : n}</strong><small>{vista ? vista.nome : pontos >= 100 ? 'dia completo' : 'de 100'}</small></div>
+        </div>
+        <ul onPointerLeave={() => setAtiva('')}>{partes.map((x) => {
+          const [icone, cor] = ASPETO[x.nome]!
+          const feita = x.feito >= x.total
+          return (
+            <li key={x.nome} data-cor={cor} data-feita={feita || undefined} onPointerEnter={() => setAtiva(x.nome)}>
+              <span className="dia-icone"><Icone key={String(feita)} nome={feita ? 'visto' : icone} tamanho={17} /></span>
+              <div><div className="linha entre"><span>{x.nome}</span><span className="nota numero">{x.feito} de {x.total}</span></div><Barra valor={x.feito / x.total} cor="var(--flor)" /></div>
+            </li>
+          )
+        })}</ul>
       </div>
       {conselho && conselho.com > conselho.sem && <p className="conselho">Quando dormes o que precisas cumpres {conselho.com} % dos hábitos. Nos outros dias, {conselho.sem} %.</p>}
     </Cartao>

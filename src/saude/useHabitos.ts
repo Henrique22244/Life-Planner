@@ -11,7 +11,7 @@ import { CORES, type Cor } from '../ui/Planta'
 import { ir, useVivos } from '../ui/ui'
 import { diaTreino, terminados } from './calculo'
 import { aoTocar, chaveDe, diasFeitos, escreveu, feito, progresso } from './regrasHabitos'
-import { semFalhar, sequencia } from './sequencias'
+import { forca, semFalhar, sequencia } from './sequencias'
 
 /** Dias com treino de ginásio ou cardio. */
 export function useDiasTreino(): Set<string> {
@@ -36,7 +36,7 @@ export function useMarcas(): Map<string, string[]> {
 
 export interface ItemHabito {
   h: Habito; cor: Cor; icone: NomeIcone; numero: number; feito: boolean; progresso: number; estado: string
-  atual: number; recorde: number; unidade: 'dias' | 'semanas'; naSemana: number; tocar: () => void
+  atual: number; recorde: number; unidade: 'dias' | 'semanas'; naSemana: number; forca: number; tocar: () => void
 }
 
 /** Os hábitos de um dia, já com o progresso, a sequência e o que faz um toque. */
@@ -59,6 +59,7 @@ export function useHabitos(data: string): ItemHabito[] {
     return {
       h, cor: CORES.find((c) => c === h.cor) ?? CORES[i % CORES.length]!, icone: (h.icone as NomeIcone) || 'flor', numero: n, feito: ok, progresso: h.evitar ? Number(ok) : progresso(comAlvo, n),
       estado: alvo ? `${num(n)} / ${num(alvo)} ${unidade}` : ok ? 'Feito' : 'Por fazer', ...s, naSemana: dias.filter((d) => semana.includes(d)).length,
+      forca: forca(dias, h.metaSemana, data, h.evitar ? h.desde ?? data : undefined),
       tocar: () => {
         if (h.ligacao === 'agua') guardarDiario(data, 'agua', { numero: n + 1 })
         else if (h.ligacao) ir({ sono: 'saude', treino: 'saude/treinos', diario: 'diario' }[h.ligacao])

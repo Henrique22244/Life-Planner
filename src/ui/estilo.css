@@ -24,6 +24,9 @@
   --corpo: color-mix(in srgb, var(--texto) 18%, var(--sup));
   --cor: var(--planeador);
   --raio: 20px;
+  /* Movimento: chegar depressa e assentar devagar; a mola só em recompensas. */
+  --sai: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mola: cubic-bezier(0.3, 1.5, 0.5, 1);
   --titulos: 'Instrument Serif', Georgia, serif;
   --topo: env(safe-area-inset-top, 0px);
   --baixo: env(safe-area-inset-bottom, 0px);
@@ -202,6 +205,11 @@ select.simples { background: var(--sup2); border: 0; border-radius: 12px; min-he
 .lista .toque { flex: 1; min-width: 0; text-align: left; }
 .lista .toque strong { font-weight: 500; display: block; overflow-wrap: anywhere; }
 .lista .toque span { color: var(--texto3); font-size: 0.86rem; }
+.lista > .com-passos { flex-wrap: wrap; }
+.passos-botao { font-variant-numeric: tabular-nums; gap: 3px; } .passos-botao svg { transition: transform 0.2s var(--sai); } .passos-botao[aria-expanded='true'] svg { transform: rotate(90deg); }
+.passos { flex: 1 0 100%; display: grid; gap: 10px; padding: 4px 0 4px 40px; animation: subir 0.24s var(--sai); }
+.passos li { display: flex; align-items: center; gap: 12px; } .passos span { min-width: 0; overflow-wrap: anywhere; }
+.passos .visto { width: 24px; height: 24px; }
 .numero { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .visto { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--texto3) 75%, var(--sup)); background: radial-gradient(circle at 34% 28%, #fff9 0 14%, transparent 46%), color-mix(in srgb, var(--texto3) 14%, var(--sup)); display: grid; place-items: center; color: transparent; position: relative; }
 .visto::after { content: ''; position: absolute; inset: -9px; }
@@ -209,7 +217,7 @@ select.simples { background: var(--sup2); border: 0; border-radius: 12px; min-he
 /* Risco que atravessa a frase ao cumprir. */
 .riscado { background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1.5px no-repeat; color: var(--texto3); width: fit-content; }
 .faiscas { position: absolute; left: 50%; top: 50%; pointer-events: none; }
-.faiscas i { position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: var(--terra); animation: voar-curto 0.6s ease-out both; }
+.faiscas i { opacity: 0; position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: var(--terra); animation: voar-curto 0.6s ease-out both; }
 @keyframes voar-curto { from { transform: rotate(var(--a)) translateY(-8px); opacity: 1; } to { transform: rotate(var(--a)) translateY(-32px) scale(0.3); opacity: 0; } }
 .menu-todos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .menu-todos a { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 12px; border-radius: 14px; background: color-mix(in srgb, var(--flor) 14%, var(--sup)); }
@@ -222,10 +230,10 @@ select.simples { background: var(--sup2); border: 0; border-radius: 12px; min-he
 .vazio { color: var(--texto2); padding: 6px 0; display: grid; gap: 12px; justify-items: start; }
 
 .barra-prog { height: 8px; border-radius: 99px; background: var(--trilho); overflow: hidden; }
-.barra-prog > i { display: block; height: 100%; border-radius: 99px; background: var(--cor); transition: width 0.35s; }
+.barra-prog > i { display: block; height: 100%; border-radius: 99px; background: var(--cor); transition: transform 0.5s var(--sai); }
 .anel { position: relative; display: grid; place-items: center; flex: none; }
 .anel > div { position: absolute; text-align: center; font-weight: 600; }
-.anel circle { transition: stroke-dashoffset 0.4s; }
+.anel circle { transition: stroke-dashoffset 0.5s var(--sai); }
 
 /* Folha (janela de edição) */
 dialog.folha { border: 0; padding: 0; color: var(--texto); background: var(--sup); width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: calc(100dvh - var(--topo) - 24px); overflow-y: auto; overscroll-behavior: contain; }
@@ -300,6 +308,22 @@ details.dados summary { cursor: pointer; font-size: 0.86rem; color: var(--texto3
   .tabela td button { min-height: 44px; min-width: 44px; }
   a.etiqueta { min-height: 44px; line-height: 40px; }
 }
+
+/* Detalhes de movimento, só em resposta a uma ação. */
+.bt, .fichas button, .visto { transition: transform 0.16s var(--sai), background-color 0.16s; }
+.bt:active:not(:disabled), .fichas button:active { transform: scale(0.96); }
+.visto:active { transform: scale(0.88); }
+.visto[data-novo][aria-checked='true'] > svg path { stroke-dasharray: 24; animation: desenhar 0.28s var(--sai) both; }
+@keyframes desenhar { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.sobe { display: inline-block; animation: subir 0.26s var(--sai); }
+@keyframes subir { from { transform: translateY(0.5em); opacity: 0; } }
+dialog.folha[open] { animation: entrar-folha 0.26s var(--sai); }
+dialog.folha[open]::backdrop { animation: aparecer 0.2s; }
+@keyframes entrar-folha { from { transform: translateY(28px); opacity: 0; } }
+@keyframes aparecer { from { opacity: 0; } }
+.toast { animation: entrar-toast 0.26s var(--sai); }
+@keyframes entrar-toast { from { transform: translate(-50%, 14px); opacity: 0; } }
+@media (hover: hover) { a.cartao { transition: transform 0.2s var(--sai), background-color 0.2s; } a.cartao:hover { transform: translateY(-2px); } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .pin-dentro { display: grid; justify-items: center; gap: 22px; text-align: center; }

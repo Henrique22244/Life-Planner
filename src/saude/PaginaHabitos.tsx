@@ -16,6 +16,7 @@ export function PaginaHabitos() {
         <button className="bt icone" aria-label="Dia seguinte" disabled={data >= hoje()} onClick={() => setData(somarDias(data, 1))}><Icone nome="direita" /></button>
       </Cabeca>
       <Ladrilhos key={data} itens={itens} data={data} />
+      <p className="nota" style={{ marginTop: 10 }}>A barra mostra a força do hábito: sobe quando cumpres e desce só um pouco quando falhas um dia.</p>
       <div className="grelha" style={{ marginTop: 16 }}><Cartao titulo={nomeMes(data.slice(0, 7))}><QuadradosMes mes={data.slice(0, 7)} /></Cartao></div>
     </>
   )

@@ -7,6 +7,9 @@ export interface Registo {
 export type Prioridade = 'Extrema' | 'Alta' | 'Média' | 'Baixa'
 export type EstadoTarefa = 'Por fazer' | 'Em curso' | 'Feita'
 
+export type Repete = '' | 'dia' | 'uteis' | 'semana' | 'quinzena' | 'mes' | 'ano'
+export interface Passo { texto: string; feito: boolean }
+
 export interface Tarefa extends Registo {
   titulo: string
   prazo: string
@@ -14,6 +17,12 @@ export interface Tarefa extends Registo {
   categoria: string
   estado: EstadoTarefa
   notas: string
+  /** Ao concluir, cria-se a seguinte. */
+  repete?: Repete
+  /** Dia do mês pedido, para o 31 voltar a 31 depois de um mês curto. */
+  diaMes?: number
+  /** Subtarefas. */
+  passos?: Passo[]
 }
 
 export interface Bloco extends Registo {

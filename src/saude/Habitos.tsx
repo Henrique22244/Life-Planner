@@ -19,10 +19,10 @@ export function ListaHabitos({ data, soEvitar }: { data: string; soEvitar?: bool
   return (
     <>
       {itens.length ? <ul className="lista">{itens.map((x) => x.h.evitar
-        ? <li key={x.h.id}><button className="toque" onClick={() => setEditar(x.h)}><strong>{x.h.nome}</strong><span>{um(x.atual, 'dias')} sem falhar · recorde {x.recorde}</span></button>
+        ? <li key={x.h.id}><button className="toque" onClick={() => setEditar(x.h)}><strong>{x.h.nome}</strong><span>{um(x.atual, 'dias')} sem falhar · recorde {x.recorde} · força {Math.round(x.forca * 100)} %</span></button>
           <button className={`bt mini ${x.feito ? '' : 'perigo'}`} aria-pressed={!x.feito} aria-label={`Falhei: ${x.h.nome}`} onClick={x.tocar}>{x.feito ? 'Falhei?' : 'Falhei'}</button></li>
         : <li key={x.h.id}><Visto feito={x.feito} rotulo={x.h.nome} mudar={x.tocar} />
-          <button className="toque" onClick={() => setEditar(x.h)}><strong className={x.feito ? 'riscado' : ''}>{x.h.nome}</strong><span>{x.estado.includes('/') && `${x.estado} · `}{x.naSemana} de {x.h.metaSemana} esta semana · {um(x.atual, x.unidade)} seguid{x.unidade === 'dias' ? 'os' : 'as'}</span></button></li>)}</ul> : <Vazio texto="Ainda sem hábitos." />}
+          <button className="toque" onClick={() => setEditar(x.h)}><strong className={x.feito ? 'riscado' : ''}>{x.h.nome}</strong><span>{x.estado.includes('/') && `${x.estado} · `}{x.naSemana} de {x.h.metaSemana} esta semana · {um(x.atual, x.unidade)} seguid{x.unidade === 'dias' ? 'os' : 'as'} · força {Math.round(x.forca * 100)} %</span></button></li>)}</ul> : <Vazio texto="Ainda sem hábitos." />}
       {!soEvitar && <button className="bt mini" style={{ marginTop: 12 }} onClick={() => setEditar({})}><Icone nome="mais" tamanho={16} />Hábito</button>}
       {editar && <EditarHabito habito={editar} fechar={() => setEditar(null)} />}
     </>
