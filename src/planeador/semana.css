@@ -1,0 +1,20 @@
+.semana { overflow: auto; max-height: calc(100dvh - 210px); padding: 0 12px 12px; }
+.semana-grelha { display: grid; grid-template-columns: 34px repeat(7, minmax(92px, 1fr)); min-width: 700px; column-gap: 4px; }
+.semana-grelha > :first-child { position: sticky; top: 0; left: 0; z-index: 4; background: var(--sup); }
+.semana-dia { position: sticky; top: 0; z-index: 3; background: var(--sup); padding: 12px 4px 8px; display: grid; gap: 2px; justify-items: start; align-content: start; min-width: 0; }
+.semana-dia span { color: var(--texto3); font-size: 0.84rem; }
+.semana-dia strong { font-size: 1.3rem; font-weight: 600; }
+.semana-dia .etiqueta { max-width: 100%; font-size: 0.72rem; }
+.semana-dia.hoje strong { color: var(--ouro); }
+.semana-horas { position: sticky; left: 0; z-index: 2; background: var(--sup); }
+.semana-horas span { position: absolute; font-size: 0.74rem; color: var(--texto3); transform: translateY(-50%); }
+.semana-horas span:first-child { transform: none; }
+.semana-coluna { position: relative; border-radius: 8px; cursor: pointer; background-image: linear-gradient(var(--linha) 1px, transparent 1px); }
+.semana-coluna.hoje { background-color: #15301f; }
+.semana-bloco { position: absolute; text-align: left; overflow: hidden; padding: 5px 7px; border-radius: 8px; background: #274a39; font-size: 0.8rem; line-height: 1.2; }
+.semana-bloco strong { display: block; font-weight: 600; }
+.semana-bloco span { color: #c9d9cf; font-size: 0.72rem; }
+.semana-bloco[data-tipo='Foco'] { background: var(--ouro); color: var(--tinta); }
+.semana-bloco[data-tipo='Foco'] span { color: #4c4526; }
+.semana-bloco[data-tipo='Treino'] { background: #8f3a17; }
+.semana-bloco[data-tipo='Compromisso'] { background: #1f4f88; }

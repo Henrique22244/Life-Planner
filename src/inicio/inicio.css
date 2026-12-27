@@ -1,0 +1,9 @@
+.entradas { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; }
+@media (min-width: 1100px) { .entradas { gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.entrada-area svg { color: var(--cor); }
+.entrada-area .valor { margin-top: 8px; font-size: clamp(1.35rem, 5.6vw, 1.85rem); white-space: nowrap; }
+a.entrada-area { display: grid; gap: 4px; align-content: start; }
+a.entrada-area:hover { background: var(--sup2); }
+.aneis { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px 8px; }
+.aneis a { display: grid; justify-items: center; gap: 6px; font-size: 0.86rem; color: var(--texto2); text-align: center; }
+@media (min-width: 900px) { .so-movel { display: none !important; } }

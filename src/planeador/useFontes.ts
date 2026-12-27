@@ -1,0 +1,29 @@
+import { useMemo } from 'react'
+import { trimestreDe } from '../base/datas'
+import { resumoAtivos, ultimoPatrimonio } from '../financas/calculo'
+import { useFinancas } from '../financas/useFinancas'
+import { diaTreino, terminados } from '../saude/calculo'
+import { useVivos } from '../ui/ui'
+import type { Fontes } from './regras'
+
+/** Liga os objetivos aos dados: património, investimentos, treinos e medidas. */
+export function useFontes(): Fontes {
+  const financas = useFinancas()
+  const treinos = useVivos('treinos')
+  const cardio = useVivos('cardio')
+  const medidas = useVivos('medidas')
+  return useMemo(() => {
+    const noPeriodo = (data: string, ano: number, trimestre: number) =>
+      data.startsWith(String(ano)) && (!trimestre || trimestreDe(data) === trimestre)
+    const recentes = [...medidas].sort((a, b) => b.data.localeCompare(a.data))
+    return (fonte, ano, trimestre) => {
+      switch (fonte) {
+        case 'patrimonio': return ultimoPatrimonio(financas)?.valor ?? null
+        case 'investido': return resumoAtivos(financas, financas.ativos).valor
+        case 'treinos': return terminados(treinos).filter((t) => noPeriodo(diaTreino(t), ano, trimestre)).length
+        case 'cardio': return cardio.filter((c) => noPeriodo(c.data, ano, trimestre)).length
+        default: return recentes.find((m) => m[fonte] !== null)?.[fonte] ?? null
+      }
+    }
+  }, [financas, treinos, cardio, medidas])
+}

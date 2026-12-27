@@ -1,0 +1,6 @@
+node_modules
+dist
+dev-dist
+# Dados pessoais nunca entram no repositório
+dados-privados
+*.dados.json

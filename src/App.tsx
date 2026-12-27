@@ -1,0 +1,64 @@
+import { Component, useEffect, useState, type ReactNode } from 'react'
+import { useRegisterSW } from 'virtual:pwa-register/react'
+import { Definicoes } from './definicoes/Definicoes'
+import { Financas } from './financas/Financas'
+import { Inicio } from './inicio/Inicio'
+import { Planeador } from './planeador/Planeador'
+import { Saude } from './saude/Saude'
+import { Trinco } from './Trinco'
+import { Icone, type NomeIcone } from './ui/icones'
+import { Toast, useRota } from './ui/ui'
+import { Viagens } from './viagens/Viagens'
+
+const AREAS: [string, string, NomeIcone][] = [['', 'Início', 'inicio'], ['planeador', 'Planeador', 'planeador'], ['saude', 'Saúde', 'saude'], ['financas', 'Finanças', 'financas'], ['viagens', 'Viagens', 'viagens']]
+const BLOQUEAR_APOS = 5 * 60_000
+
+class Seguranca extends Component<{ children: ReactNode }, { erro: Error | null }> {
+  state = { erro: null as Error | null }
+  static getDerivedStateFromError(erro: Error) { return { erro } }
+  render() {
+    if (!this.state.erro) return this.props.children
+    return <div className="cartao pilha" role="alert"><h2>Este ecrã falhou</h2><p className="nota">Os teus dados continuam guardados. {this.state.erro.message}</p><button className="bt ouro" onClick={() => { location.hash = '#/'; location.reload() }}>Voltar ao início</button></div>
+  }
+}
+
+function Atualizacao() {
+  const { needRefresh: [ha], updateServiceWorker } = useRegisterSW()
+  return ha ? <div className="aviso"><span>Há uma versão nova da app.</span><button className="bt mini" onClick={() => updateServiceWorker(true)}>Atualizar</button></div> : null
+}
+
+export function App() {
+  const [aberta, setAberta] = useState(false)
+  const [area = '', secao] = useRota()
+  useEffect(() => { navigator.storage?.persist?.() }, [])
+  useEffect(() => {
+    let saida = 0
+    const mudou = () => {
+      if (document.hidden) saida = Date.now()
+      else if (saida && Date.now() - saida > BLOQUEAR_APOS) setAberta(false)
+    }
+    document.addEventListener('visibilitychange', mudou)
+    return () => document.removeEventListener('visibilitychange', mudou)
+  }, [])
+  useEffect(() => { window.scrollTo(0, 0) }, [area, secao])
+  if (!aberta) return <Trinco abrir={() => setAberta(true)} />
+  const ligacoes = AREAS.map(([a, nome, icone]) => <a key={a} href={`#/${a}`} aria-current={a === area ? 'page' : undefined}><Icone nome={icone} tamanho={22} />{nome}</a>)
+  return (
+    <div className="app" data-area={area || 'planeador'}>
+      <nav className="lateral" aria-label="Áreas"><div className="marca"><img src="./icone.svg" width="30" height="30" alt="" />Vida</div>{ligacoes}<a className="fim" href="#/definicoes" aria-current={area === 'definicoes' ? 'page' : undefined}><Icone nome="definicoes" tamanho={22} />Definições</a></nav>
+      <main className="conteudo">
+        <Atualizacao />
+        <Seguranca key={`${area}/${secao}`}>
+          {area === '' && <Inicio />}
+          {area === 'planeador' && <Planeador secao={secao} />}
+          {area === 'saude' && <Saude secao={secao} />}
+          {area === 'financas' && <Financas secao={secao} />}
+          {area === 'viagens' && <Viagens id={secao} />}
+          {area === 'definicoes' && <Definicoes />}
+        </Seguranca>
+      </main>
+      <nav className="barra" aria-label="Áreas">{ligacoes}</nav>
+      <Toast />
+    </div>
+  )
+}

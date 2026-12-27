@@ -1,0 +1,34 @@
+import corpo from './corpo.json'
+
+/** Nome do músculo no desenho → grupo usado na app. */
+const GRUPO: Record<string, string> = {
+  chest: 'Peito', obliques: 'Oblíquos', abs: 'Abdominais', biceps: 'Bíceps', triceps: 'Tríceps', 'front-deltoids': 'Ombros', 'back-deltoids': 'Ombros',
+  abductors: 'Abdutores', abductor: 'Adutores', quadriceps: 'Quadríceps', calves: 'Gémeos', 'left-soleus': 'Gémeos', 'right-soleus': 'Gémeos', forearm: 'Antebraço',
+  trapezius: 'Trapézio', 'upper-back': 'Costas', 'lower-back': 'Lombar', gluteal: 'Glúteos', hamstring: 'Posteriores',
+}
+const estado = (v: number) => (v >= 0.5 ? 'fatigado' : v > 0 ? 'a recuperar' : 'recuperado')
+const cor = (v: number) => (v > 0 ? `color-mix(in oklab, #ff7a3d ${Math.round(25 + v * 75)}%, #2b4a3b)` : '#2b4a3b')
+
+const Lado = ({ partes, fadiga, nome }: { partes: [string, string[]][]; fadiga: Map<string, number>; nome: string }) => (
+  <svg viewBox="0 0 100 200" role="img" aria-label={`Corpo, ${nome}`} style={{ width: '100%', maxHeight: 330 }}>
+    {partes.map(([m, pts], i) => {
+      const g = GRUPO[m]
+      const v = g ? (fadiga.get(g) ?? 0) : 0
+      return <g key={i} fill={g ? cor(v) : '#1f382c'}>{g && <title>{`${g}: ${estado(v)}`}</title>}{pts.map((p) => <polygon key={p} points={p} />)}</g>
+    })}
+  </svg>
+)
+
+export function Corpo({ fadiga }: { fadiga: Map<string, number> }) {
+  const cansados = [...fadiga].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])
+  return (
+    <>
+      <div className="mosaico2">
+        <Lado partes={corpo.frente as [string, string[]][]} fadiga={fadiga} nome="frente" />
+        <Lado partes={corpo.costas as [string, string[]][]} fadiga={fadiga} nome="costas" />
+      </div>
+      <div className="legenda"><span><i style={{ background: '#2b4a3b' }} />Recuperado</span><span><i style={{ background: cor(0.25) }} />A recuperar</span><span><i style={{ background: cor(1) }} />Fatigado</span></div>
+      <p className="nota" style={{ marginTop: 8 }}>{cansados.length ? cansados.slice(0, 5).map(([m, v]) => `${m} ${estado(v)}`).join(', ') : 'Todos os músculos recuperados.'} <span className="fraco">Estimativa pelas séries dos últimos 4 dias.</span></p>
+    </>
+  )
+}
