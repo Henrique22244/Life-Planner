@@ -5,7 +5,7 @@ import { alterar, db } from '../base/db'
 import type { Bloco } from '../base/tipos'
 import { Icone } from '../ui/icones'
 import { Cabeca, useVivos } from '../ui/ui'
-import { horaTexto, intervalo, PASSO } from './arrastar'
+import { deslocar, horaTexto, intervalo, PASSO } from './arrastar'
 import { EditarBloco } from './Dia'
 import './semana.css'
 
@@ -14,8 +14,8 @@ const ALTURA = 46
 const horas = (h: string) => Number(h.slice(0, 2)) + Number(h.slice(3)) / 60
 const TOQUE_LONGO = 300
 
-/** Arrasto em curso: `a` é onde começou, `b` onde está. Com `id`, está a mudar a duração de um bloco. */
-interface Arrasto { dia: string; a: number; b: number; id?: string }
+/** Arrasto em curso: `a` é onde começou, `b` onde está. Com `id`, está a mudar a duração de um bloco; com `novo`, a movê-lo para `dia`. */
+interface Arrasto { dia: string; a: number; b: number; id?: string; novo?: { inicio: string; fim: string } }
 
 /** Hora sob o ponteiro, aos quartos de hora. `coluna` é o elemento de um dia. */
 function horaEm(clientY: number, coluna: Element, arredondar = Math.round): number {
@@ -26,7 +26,9 @@ function horaEm(clientY: number, coluna: Element, arredondar = Math.round): numb
 function useArrasto(criar: (dia: string, a: number, b: number) => void) {
   const [arrasto, setArrasto] = useState<Arrasto | null>(null)
   const atual = useRef<Arrasto | null>(null)
-  const inicio = useRef<{ y: number; x: number; espera?: number } | null>(null)
+  /** `pega`: o bloco agarrado e a altura, na coluna, onde foi agarrado. */
+  const inicio = useRef<{ y: number; x: number; espera?: number; pega?: { bloco: Bloco; y0: number } } | null>(null)
+  const arrastou = useRef(false)
   const caixa = useRef<HTMLDivElement>(null)
   const mudar = (a: Arrasto | null) => { atual.current = a; setArrasto(a) }
   const largar = () => { window.clearTimeout(inicio.current?.espera); inicio.current = null; mudar(null) }
@@ -53,8 +55,23 @@ function useArrasto(criar: (dia: string, a: number, b: number) => void) {
     onPointerMove(e: PointerEvent<HTMLDivElement>) {
       const i = inicio.current
       const a = atual.current
+      const longe = i ? Math.hypot(e.clientX - i.x, e.clientY - i.y) : 0
+      if (i?.pega) {
+        // Com o dedo, mexer antes do toque longo é deslizar o ecrã; com o rato, menos de 5 px é um clique.
+        if (!a && i.espera) { if (longe > 8) largar(); return }
+        if (!arrastou.current && longe < 5) return
+        arrastou.current = true
+        const { bloco, y0 } = i.pega
+        const dy = e.clientY - e.currentTarget.getBoundingClientRect().top - y0
+        const alvo = [...caixa.current!.querySelectorAll<HTMLElement>('[data-dia]')].find((c) => {
+          const r = c.getBoundingClientRect()
+          return e.clientX >= r.left && e.clientX < r.right + 4
+        })
+        const novo = deslocar(bloco.inicio, bloco.fim, Math.round(dy / ALTURA / PASSO) * PASSO, DE)
+        return mudar({ dia: alvo?.dataset.dia ?? a?.dia ?? bloco.data, a: 0, b: 0, id: bloco.id, novo })
+      }
       if (!a) {
-        if (i?.espera && Math.hypot(e.clientX - i.x, e.clientY - i.y) > 8) largar()
+        if (i?.espera && longe > 8) largar()
         return
       }
       if (!a.id && i && Math.abs(e.clientY - i.y) < 5 && a.a === a.b) return
@@ -63,7 +80,11 @@ function useArrasto(criar: (dia: string, a: number, b: number) => void) {
     },
     onPointerUp(e: PointerEvent<HTMLDivElement>) {
       const a = atual.current
-      if (a?.id) alterar('blocos', a.id, { fim: horaTexto(a.b) })
+      const pega = inicio.current?.pega
+      if (pega) {
+        const { bloco } = pega
+        if (a?.novo && (a.dia !== bloco.data || a.novo.inicio !== bloco.inicio)) alterar('blocos', bloco.id, { data: a.dia, ...a.novo })
+      } else if (a?.id) alterar('blocos', a.id, { fim: horaTexto(a.b) })
       else if (a) criar(a.dia, a.a, a.b)
       // Toque curto com o dedo: bloco com a duração normal.
       else if (inicio.current) {
@@ -73,6 +94,23 @@ function useArrasto(criar: (dia: string, a: number, b: number) => void) {
       largar()
     },
     onPointerCancel: largar,
+  })
+
+  /** O próprio bloco: arrastar move-o; um clique abre-o. */
+  const pegar = (b: Bloco) => ({
+    onPointerDown(e: PointerEvent<HTMLButtonElement>) {
+      arrastou.current = false
+      if (e.button !== 0) return
+      const el = e.currentTarget
+      const id = e.pointerId
+      inicio.current = { x: e.clientX, y: e.clientY, pega: { bloco: b, y0: e.clientY - el.parentElement!.getBoundingClientRect().top } }
+      if (e.pointerType !== 'touch') return el.setPointerCapture(id)
+      inicio.current.espera = window.setTimeout(() => {
+        el.setPointerCapture(id)
+        inicio.current!.espera = undefined
+        mudar({ dia: b.data, a: 0, b: 0, id: b.id, novo: { inicio: b.inicio, fim: b.fim } })
+      }, TOQUE_LONGO)
+    },
   })
 
   /** Margem de baixo de um bloco. */
@@ -85,7 +123,9 @@ function useArrasto(criar: (dia: string, a: number, b: number) => void) {
     },
     onClick: (e: { stopPropagation: () => void }) => e.stopPropagation(),
   })
-  return { arrasto, caixa, coluna, margem }
+  /** Verdadeiro uma vez, logo depois de um arrasto: o clique que se segue não abre o bloco. */
+  const foiArrasto = () => { const foi = arrastou.current; arrastou.current = false; return foi }
+  return { arrasto, caixa, coluna, margem, pegar, foiArrasto }
 }
 
 /** Põe lado a lado os blocos que se sobrepõem. */
@@ -113,7 +153,7 @@ export function Semana({ data, mudar }: { data: string; mudar: (d: string) => vo
   const blocos = useLiveQuery(() => db.blocos.where('data').between(dias[0]!, dias[6]!, true, true).filter((b) => !b.deletedAt).toArray(), [dias[0]]) ?? []
   const tarefas = useVivos('tarefas')
   const [editar, setEditar] = useState<(Partial<Bloco> & { data: string }) | null>(null)
-  const { arrasto, caixa, coluna, margem } = useArrasto((data, a, b) => {
+  const { arrasto, caixa, coluna, margem, pegar, foiArrasto } = useArrasto((data, a, b) => {
     const [de, ate] = intervalo(a, b)
     setEditar({ data, inicio: horaTexto(de), fim: horaTexto(ate) })
   })
@@ -136,18 +176,22 @@ export function Semana({ data, mudar }: { data: string; mudar: (d: string) => vo
           <div className="semana-horas" style={{ height: (ATE - DE) * ALTURA }}>{Array.from({ length: ATE - DE }, (_, i) => <span key={i} style={{ top: i * ALTURA }}>{DE + i}h</span>)}</div>
           {dias.map((d) => (
             <div key={d} className={`semana-coluna ${d === hoje() ? 'hoje' : ''}`} style={{ height: (ATE - DE) * ALTURA, backgroundSize: `100% ${ALTURA}px` }}
-              {...coluna(d)}>
+              data-dia={d} {...coluna(d)}>
               {arrasto && !arrasto.id && arrasto.dia === d && arrasto.a !== arrasto.b && (() => {
                 const [de, ate] = intervalo(arrasto.a, arrasto.b)
                 return <div className="semana-selecao" style={{ top: (de - DE) * ALTURA, height: (ate - de) * ALTURA }}>{horaTexto(de)} – {horaTexto(ate)}</div>
               })()}
+              {arrasto?.novo && arrasto.dia === d && (
+                <div className="semana-selecao" style={{ top: (Math.max(horas(arrasto.novo.inicio), DE) - DE) * ALTURA, height: (horas(arrasto.novo.fim) - Math.max(horas(arrasto.novo.inicio), DE)) * ALTURA }}>{arrasto.novo.inicio} – {arrasto.novo.fim}</div>
+              )}
               {colunas(blocos.filter((b) => b.data === d)).map(({ b, col, de }) => {
                 const topo = Math.max(horas(b.inicio), DE)
-                const fim = arrasto?.id === b.id ? arrasto.b : horas(b.fim)
+                const aEsticar = arrasto?.id === b.id && !arrasto.novo ? arrasto.b : null
+                const fim = aEsticar ?? horas(b.fim)
                 return (
-                  <button key={b.id} className="semana-bloco" data-tipo={b.tipo} onClick={() => setEditar(b)}
+                  <button key={b.id} className={`semana-bloco ${arrasto?.novo && arrasto.id === b.id ? 'a-mover' : ''}`} data-tipo={b.tipo} {...pegar(b)} onClick={() => { if (!foiArrasto()) setEditar(b) }}
                     style={{ top: (topo - DE) * ALTURA + 1, height: Math.max(20, (fim - topo) * ALTURA - 2), left: `${(col / de) * 100}%`, width: `calc(${100 / de}% - 3px)` }}>
-                    <strong>{b.titulo}</strong><span>{b.inicio} – {arrasto?.id === b.id ? horaTexto(arrasto.b) : b.fim}</span>
+                    <strong>{b.titulo}</strong><span>{b.inicio} – {aEsticar === null ? b.fim : horaTexto(aEsticar)}</span>
                     <span className="semana-margem" aria-hidden="true" {...margem(b)} />
                   </button>
                 )

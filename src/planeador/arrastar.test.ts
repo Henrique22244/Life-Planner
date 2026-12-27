@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { horaTexto, intervalo } from './arrastar'
+import { deslocar, horaTexto, intervalo } from './arrastar'
 
 describe('arrasto na semana', () => {
   it('arrastar para baixo ou para cima dá o mesmo intervalo', () => {
@@ -13,5 +13,15 @@ describe('arrasto na semana', () => {
   it('escreve as horas com minutos e não passa das 23:59', () => {
     expect(horaTexto(9.25)).toBe('09:15')
     expect(horaTexto(24)).toBe('23:59')
+  })
+  it('mover um bloco mantém a duração e os minutos', () => {
+    expect(deslocar('09:00', '10:30', 2.25)).toEqual({ inicio: '11:15', fim: '12:45' })
+    expect(deslocar('09:10', '09:40', -0.25)).toEqual({ inicio: '08:55', fim: '09:25' })
+  })
+  it('mover não sai do dia mostrado', () => {
+    expect(deslocar('07:00', '08:00', -5)).toEqual({ inicio: '06:00', fim: '07:00' })
+    expect(deslocar('21:00', '22:00', 9)).toEqual({ inicio: '23:00', fim: '23:59' })
+    expect(deslocar('22:00', '23:59', 1)).toEqual({ inicio: '22:00', fim: '23:59' })
+    expect(deslocar('05:00', '06:00', 0)).toEqual({ inicio: '05:00', fim: '06:00' })
   })
 })
