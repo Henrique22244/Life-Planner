@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { dataCurta, hoje } from '../base/datas'
 import { criar, guardarDiario } from '../base/db'
 import { eur } from '../base/numeros'
@@ -16,7 +16,10 @@ function descrever(p: Pedido, dia: string): string {
 }
 
 /** Uma caixa para tudo: a frase vai para as finanças, a agenda, as tarefas ou a água. */
-export function Frase() {
+export function Frase({ foco, aoGuardar }: { foco?: boolean; aoGuardar?: () => void }) {
+  const caixa = useRef<HTMLInputElement>(null)
+  // O showModal() da folha dá o cursor a quem tiver `autofocus`; o autoFocus do React não escreve o atributo.
+  useEffect(() => { if (foco) caixa.current!.setAttribute('autofocus', '') }, [foco])
   const cats = useCategorias()
   const dia = hoje()
   const copos = useDiario(dia).get('agua')?.numero ?? 0
@@ -39,12 +42,13 @@ export function Frase() {
     avisar(descrever(p, dia))
     setTexto('')
     setComoTarefa(false)
+    aoGuardar?.()
   }
 
   return (
     <form className="frase" onSubmit={(e) => { e.preventDefault(); gravar() }}>
       <div className="linha">
-        <input className="entrada cresce" value={texto} onChange={(e) => { setTexto(e.target.value); setComoTarefa(false) }} aria-label="Adicionar com uma frase" placeholder="café 1,20 · estudar 15h" autoComplete="off" />
+        <input ref={caixa} className="entrada cresce" value={texto} onChange={(e) => { setTexto(e.target.value); setComoTarefa(false) }} aria-label="Adicionar com uma frase" placeholder="café 1,20 · estudar 15h" autoComplete="off" />
         <button className="bt ouro" disabled={!pedido}>Guardar</button>
       </div>
       {pedido && <p className="nota">{descrever(pedido, dia)}{lido && (lido.tipo === 'despesa' || lido.tipo === 'bloco') && <button type="button" className="bt mini" aria-pressed={comoTarefa} onClick={() => setComoTarefa(!comoTarefa)}>{comoTarefa ? 'Desfazer' : 'É uma tarefa'}</button>}</p>}

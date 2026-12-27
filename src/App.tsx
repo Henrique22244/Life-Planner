@@ -1,17 +1,21 @@
 import { Component, useEffect, useState, type ReactNode } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
+import { adiantarHistorico } from './base/historico'
 import { Definicoes } from './definicoes/Definicoes'
 import { Financas } from './financas/Financas'
 import { lancarFixas } from './financas/recorrentes'
 import { Inicio } from './inicio/Inicio'
 import { Planeador } from './planeador/Planeador'
+import { PaginaHabitos } from './saude/PaginaHabitos'
 import { Saude } from './saude/Saude'
 import { Trinco } from './Trinco'
-import { Icone, type NomeIcone } from './ui/icones'
+import { Menu } from './ui/Menu'
 import { Toast, useRota } from './ui/ui'
 import { Viagens } from './viagens/Viagens'
+import { Ano } from './vida/Ano'
+import { Diario } from './vida/Diario'
+import { Vida } from './vida/Vida'
 
-const AREAS: [string, string, NomeIcone][] = [['', 'Início', 'inicio'], ['planeador', 'Planeador', 'planeador'], ['saude', 'Saúde', 'saude'], ['financas', 'Finanças', 'financas'], ['viagens', 'Viagens', 'viagens']]
 const BLOQUEAR_APOS = 5 * 60_000
 
 class Seguranca extends Component<{ children: ReactNode }, { erro: Error | null }> {
@@ -31,7 +35,7 @@ function Atualizacao() {
 export function App() {
   const [aberta, setAberta] = useState(false)
   const [area = '', secao] = useRota()
-  useEffect(() => { navigator.storage?.persist?.() }, [])
+  useEffect(() => { navigator.storage?.persist?.(); adiantarHistorico() }, [])
   useEffect(() => {
     let saida = 0
     const mudou = () => {
@@ -44,10 +48,9 @@ export function App() {
   useEffect(() => { window.scrollTo(0, 0) }, [area, secao])
   useEffect(() => { if (aberta) lancarFixas() }, [aberta])
   if (!aberta) return <Trinco abrir={() => setAberta(true)} />
-  const ligacoes = AREAS.map(([a, nome, icone]) => <a key={a} href={`#/${a}`} aria-current={a === area ? 'page' : undefined}><Icone nome={icone} tamanho={22} />{nome}</a>)
   return (
     <div className="app" data-area={area || 'planeador'}>
-      <nav className="lateral" aria-label="Áreas"><div className="marca"><img src="./icone.svg" width="30" height="30" alt="" />Life Planner</div>{ligacoes}<a className="fim" href="#/definicoes" aria-current={area === 'definicoes' ? 'page' : undefined}><Icone nome="definicoes" tamanho={22} />Definições</a></nav>
+      <Menu area={area} secao={secao} />
       <main className="conteudo">
         <Atualizacao />
         <Seguranca key={`${area}/${secao}`}>
@@ -56,10 +59,13 @@ export function App() {
           {area === 'saude' && <Saude secao={secao} />}
           {area === 'financas' && <Financas secao={secao} />}
           {area === 'viagens' && <Viagens id={secao} />}
+          {area === 'habitos' && <PaginaHabitos />}
+          {area === 'diario' && <Diario />}
+          {area === 'ano' && <Ano />}
+          {area === 'vida' && <Vida />}
           {area === 'definicoes' && <Definicoes />}
         </Seguranca>
       </main>
-      <nav className="barra" aria-label="Áreas">{ligacoes}</nav>
       <Toast />
     </div>
   )

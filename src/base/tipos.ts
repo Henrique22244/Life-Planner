@@ -42,8 +42,16 @@ export interface Habito extends Registo {
   ordem: number
   /** Hábito a evitar: no diário, `numero: 1` quer dizer que se falhou nesse dia. */
   evitar?: boolean
-  /** Desde quando se conta, num hábito a evitar. */
+  /** Desde quando se conta. */
   desde?: string
+  icone?: string
+  cor?: string
+  /** Quantidade por dia; sem alvo, é só feito ou por fazer. */
+  alvo?: number
+  passo?: number
+  unidade?: string
+  /** Fica feito sozinho, a partir de outros registos. */
+  ligacao?: 'agua' | 'sono' | 'treino' | 'diario'
 }
 
 /** Aniversário ou outra data a não esquecer. */

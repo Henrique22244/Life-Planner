@@ -1,0 +1,27 @@
+.cara { flex: none; } .cara circle { fill: color-mix(in srgb, var(--flor) 62%, #fff); } .cara path { fill: none; stroke: #2a2330; stroke-width: 2.4; stroke-linecap: round; }
+.humores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.humores button { display: grid; justify-items: center; gap: 5px; padding: 8px 2px; border-radius: 14px; font-size: 0.78rem; min-height: 44px; }
+.humores button:hover { background: var(--sup2); }
+.humores button[aria-pressed='true'] { background: var(--sup2); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ouro); }
+.energia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.energia button { height: 44px; border-radius: 12px; background: var(--trilho); }
+.energia button[aria-pressed='true'] { background: var(--ouro); }
+.fila-humor { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.fila-humor button { display: grid; justify-items: center; gap: 4px; padding: 6px 0; border-radius: 12px; font-size: 0.82rem; }
+.fila-humor button[aria-pressed='true'] { background: var(--sup2); }
+.fila-humor i { width: 34px; height: 34px; border-radius: 50%; border: 2px dashed var(--linha); }
+.respirar { position: relative; width: 170px; height: 170px; margin: 8px auto 18px; }
+.respirar i { position: absolute; left: 50%; top: 50%; width: 46px; height: 74px; margin: -74px 0 0 -23px; transform-origin: 50% 100%; border-radius: 50% 50% 40% 40%; background: color-mix(in srgb, var(--f7) 55%, transparent); transform: scale(0.55); }
+.respirar.ativo i { animation: respirar 10s ease-in-out infinite; }
+@keyframes respirar { 0%, 100% { transform: scale(0.45); } 40% { transform: scale(1.1); } }
+.roda { width: 100%; max-width: 560px; margin: 0 auto; overflow: visible; }
+.roda .vazia { fill: color-mix(in srgb, var(--flor) 13%, var(--sup)); } .roda .cheia { fill: var(--flor); }
+.roda .antes { fill: none; stroke: var(--texto); stroke-width: 2; stroke-dasharray: 3 4; }
+.roda text { fill: var(--texto2); font-size: 12px; font-weight: 600; } .roda .centro { fill: var(--sup); } .roda .nota-vida { fill: var(--texto); font-family: var(--titulos); font-size: 25px; font-weight: 400; }
+.legenda i.tracejado { height: 0; width: 18px; border-radius: 0; border-top: 2px dashed var(--texto); vertical-align: middle; }
+.avaliar { display: grid; gap: 8px; } .avaliar input { appearance: none; -webkit-appearance: none; width: 100%; height: 30px; margin: 0; background: linear-gradient(90deg, var(--flor) var(--v), var(--trilho) var(--v)) center / 100% 8px no-repeat; }
+.avaliar input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--flor); border: 3px solid var(--sup); box-shadow: 0 0 0 1px var(--flor); } .avaliar .por-avaliar { opacity: 0.45; }
+.faixa-ano p { margin-bottom: 6px; } .faixa-ano strong { font-family: var(--titulos); font-weight: 400; font-size: 1.6rem; margin-right: 6px; }
+.faixa-ano svg { width: 100%; height: 74px; } .faixa-ano path { fill: none; stroke-width: 2; }
+.faixa-ano .vazios { stroke: color-mix(in srgb, var(--texto3) 55%, var(--sup)); } .faixa-ano .cheios { stroke: color-mix(in srgb, var(--ouro) 62%, var(--sup)); } .faixa-ano .agora { stroke: var(--terra); stroke-width: 3.5; }
+.faixa-meses { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 0.74rem; color: var(--texto2); }

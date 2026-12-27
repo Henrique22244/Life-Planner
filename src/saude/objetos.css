@@ -1,0 +1,30 @@
+.agua { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.agua > svg { width: 112px; flex: none; }
+.agua > div { flex: 1 1 150px; min-width: 0; }
+.agua .fundo-copo { fill: color-mix(in srgb, var(--viagens) 9%, var(--sup)); }
+.agua .nivel { transition: transform 0.9s cubic-bezier(0.3, 1.1, 0.5, 1); }
+.agua .liquido { fill: color-mix(in srgb, var(--viagens) 72%, #fff); }
+.agua .gelo { fill: #fff; opacity: 0.5; }
+.agua .vidro { fill: none; stroke: color-mix(in srgb, var(--texto) 45%, var(--sup)); stroke-width: 3; stroke-linejoin: round; }
+.agua .reflexo-copo { stroke: #fff; stroke-width: 5; stroke-linecap: round; opacity: 0.5; }
+.agua .jorro { stroke: color-mix(in srgb, var(--viagens) 72%, #fff); stroke-width: 7; stroke-linecap: round; animation: jorrar 0.7s ease-in both; }
+@keyframes jorrar { from { transform: translateY(-60px); opacity: 1; } 60% { opacity: 1; } to { transform: translateY(70px); opacity: 0; } }
+
+/* O sono é sempre de noite, seja qual for o tema. */
+.cartao.noturno { --sup2: #453c7c; --texto: #fff; --texto2: #dcd6f5; --cor: #cfc4ff; background: linear-gradient(180deg, #282250, #4a3f86); color: #fff; }
+.cartao.noturno > header .nota { color: #dcd6f5; }
+.ceu-sono { width: 100%; max-width: 330px; margin: 0 auto; overflow: visible; }
+.ceu-sono .estrelinhas { fill: #fff; opacity: 0.7; }
+.ceu-sono .arco { fill: none; stroke: rgb(255 255 255 / 0.2); stroke-width: 7; stroke-linecap: round; }
+.ceu-sono .feito-sono { stroke: #b9a8ff; }
+.ceu-sono .meta-sono { fill: #ffc56b; }
+.ceu-sono .horas { fill: #fff; font-size: 38px; font-family: var(--titulos); }
+.ceu-sono .frase-sono { fill: #dcd6f5; font-size: 14px; }
+.ceu-sono .lua { cursor: grab; touch-action: none; }
+.ceu-sono .lua:focus-visible { outline: none; } .ceu-sono .lua:focus-visible .disco { stroke: #fff; stroke-width: 3; }
+.ceu-sono .disco { fill: #fdf3d3; } .ceu-sono .sombra { fill: #3a3170; }
+.capsulas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+.capsulas span { display: grid; justify-items: center; gap: 4px; font-size: 0.78rem; color: #dcd6f5; }
+.capsulas b { width: 14px; height: 38px; border-radius: 8px; background: rgb(255 255 255 / 0.16); overflow: hidden; }
+.capsulas i { display: block; height: 100%; background: #b9a8ff; transform-origin: bottom; border-radius: 8px; }
+.capsulas .hoje { color: #fff; font-weight: 700; }

@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { dataCompleta, deIso, diasDoMes, hoje, mesesDoAno, nomeMes } from '../base/datas'
 import { useVivos } from '../ui/ui'
-import { diaTreino, terminados } from './calculo'
-import { chaveDe, useMarcas } from './Habitos'
+import { chaveDe } from './regrasHabitos'
+import { useDiasTreino, useMarcas } from './useHabitos'
 
 const PASSO = 14 // largura de uma coluna: quadrado mais intervalo
 
@@ -13,13 +13,14 @@ export function MapaAnual() {
   const [ver, setVer] = useState('tudo')
   const habitos = useVivos('habitos')
   const marcas = useMarcas()
-  const treinos = new Set([...terminados(useVivos('treinos')).map(diaTreino), ...useVivos('cardio').map((c) => c.data)])
+  const conjuntos = useMemo(() => new Map([...marcas].map(([c, d]) => [c, new Set(d)])), [marcas])
+  const treinos = useDiasTreino()
   const dias = mesesDoAno(ano).flatMap(diasDoMes)
   const antes = (deIso(dias[0]!).getDay() + 6) % 7
   const rotina = habitos.filter((h) => !h.evitar)
   const feito = (id: string, d: string) => {
     const h = habitos.find((x) => x.id === id)!
-    const marcado = marcas.get(chaveDe(h))?.includes(d) ?? false
+    const marcado = conjuntos.get(chaveDe(h))?.has(d) ?? false
     return h.evitar ? d >= (h.desde ?? d) && !marcado : marcado
   }
   const valor = (d: string) => {

@@ -1,59 +1,30 @@
-import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { diasDaSemana, diasDoMes, hoje, nomeMes } from '../base/datas'
-import { alterar, apagar, criar, db, guardarDiario } from '../base/db'
+import { diasDoMes, hoje, nomeMes } from '../base/datas'
+import { guardarDiario } from '../base/db'
 import { useMetas } from '../base/metas'
 import type { Habito } from '../base/tipos'
 import { useDiarioEntre } from '../base/useDiario'
 import { Icone } from '../ui/icones'
-import { Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
-import { diaTreino, terminados } from './calculo'
-import { semFalhar, sequencia } from './sequencias'
+import { useVivos, Vazio, Visto } from '../ui/ui'
+import { EditarHabito } from './EditarHabito'
+import { chaveDe } from './regrasHabitos'
+import { useDiasTreino, useHabitos, useMarcas } from './useHabitos'
 import './habitos.css'
 
-export const chaveDe = (h: Habito) => `habito:${h.id}`
 const um = (n: number, unidade: 'dias' | 'semanas') => `${n} ${n === 1 ? unidade.slice(0, -1) : unidade}`
 
-/** Todos os dias marcados de cada hábito, desde sempre. */
-export function useMarcas(): Map<string, string[]> {
-  return useLiveQuery(async () => {
-    const m = new Map<string, string[]>()
-    for (const d of await db.diario.where('chave').startsWith('habito:').toArray()) {
-      if (!d.deletedAt && d.numero === 1) m.set(d.chave, [...(m.get(d.chave) ?? []), d.data])
-    }
-    return m
-  }, []) ?? new Map()
-}
-
-export function ListaHabitos({ data }: { data: string }) {
-  const habitos = [...useVivos('habitos')].sort((a, b) => a.ordem - b.ordem)
-  const semana = diasDaSemana(data)
-  const marcas = useMarcas()
+export function ListaHabitos({ data, soEvitar }: { data: string; soEvitar?: boolean }) {
+  const itens = useHabitos(data).filter((x) => !soEvitar || x.h.evitar)
   const [editar, setEditar] = useState<Partial<Habito> | null>(null)
   return (
     <>
-      {habitos.length ? <ul className="lista">{habitos.map((h) => {
-        const meus = marcas.get(chaveDe(h)) ?? []
-        const marcado = meus.includes(data)
-        const marcar = () => guardarDiario(data, chaveDe(h), { numero: marcado ? 0 : 1 })
-        if (h.evitar) {
-          const s = semFalhar(meus, h.desde ?? data, data)
-          return <li key={h.id}><button className="toque" onClick={() => setEditar(h)}><strong>{h.nome}</strong><span>{um(s.atual, 'dias')} sem falhar · recorde {s.recorde}</span></button>
-            <button className={`bt mini ${marcado ? 'perigo' : ''}`} aria-pressed={marcado} aria-label={`Falhei: ${h.nome}`} onClick={marcar}>{marcado ? 'Falhei' : 'Falhei?'}</button></li>
-        }
-        const s = sequencia(meus, h.metaSemana, data)
-        return <li key={h.id}><Visto feito={marcado} rotulo={h.nome} mudar={marcar} />
-          <button className="toque" onClick={() => setEditar(h)}><strong>{h.nome}</strong><span>{meus.filter((d) => semana.includes(d)).length} de {h.metaSemana} esta semana · {um(s.atual, s.unidade)} seguid{s.unidade === 'dias' ? 'os' : 'as'} · recorde {s.recorde}</span></button></li>
-      })}</ul> : <Vazio texto="Ainda sem hábitos." />}
-      <button className="bt mini" style={{ marginTop: 12 }} onClick={() => setEditar({})}><Icone nome="mais" tamanho={16} />Hábito</button>
-      {editar && <Folha titulo={editar.id ? 'Editar hábito' : 'Novo hábito'} fechar={() => setEditar(null)}>
-        <Formulario inicial={{ nome: '', metaSemana: 7, evitar: false, ...editar }} campos={[{ n: 'nome', r: 'Hábito', obrig: true }, { n: 'metaSemana', r: 'Vezes por semana', t: 'numero', obrig: true }, { n: 'evitar', r: 'É um hábito a evitar', t: 'sim' }]}
-          gravar={(v) => {
-            const evitar = v.evitar as boolean
-            const dados = { nome: v.nome as string, metaSemana: Math.min(7, Math.max(1, Math.round(v.metaSemana as number))), evitar, desde: editar.desde || hoje() }
-            return editar.id ? alterar('habitos', editar.id, dados) : criar('habitos', { ...dados, ordem: (habitos.at(-1)?.ordem ?? 0) + 1 })
-          }} apagar={editar.id ? () => apagar('habitos', editar.id!) : undefined} />
-      </Folha>}
+      {itens.length ? <ul className="lista">{itens.map((x) => x.h.evitar
+        ? <li key={x.h.id}><button className="toque" onClick={() => setEditar(x.h)}><strong>{x.h.nome}</strong><span>{um(x.atual, 'dias')} sem falhar · recorde {x.recorde}</span></button>
+          <button className={`bt mini ${x.feito ? '' : 'perigo'}`} aria-pressed={!x.feito} aria-label={`Falhei: ${x.h.nome}`} onClick={x.tocar}>{x.feito ? 'Falhei?' : 'Falhei'}</button></li>
+        : <li key={x.h.id}><Visto feito={x.feito} rotulo={x.h.nome} mudar={x.tocar} />
+          <button className="toque" onClick={() => setEditar(x.h)}><strong className={x.feito ? 'riscado' : ''}>{x.h.nome}</strong><span>{x.estado.includes('/') && `${x.estado} · `}{x.naSemana} de {x.h.metaSemana} esta semana · {um(x.atual, x.unidade)} seguid{x.unidade === 'dias' ? 'os' : 'as'}</span></button></li>)}</ul> : <Vazio texto="Ainda sem hábitos." />}
+      {!soEvitar && <button className="bt mini" style={{ marginTop: 12 }} onClick={() => setEditar({})}><Icone nome="mais" tamanho={16} />Hábito</button>}
+      {editar && <EditarHabito habito={editar} fechar={() => setEditar(null)} />}
     </>
   )
 }
@@ -64,17 +35,22 @@ export function QuadradosMes({ mes }: { mes: string }) {
   const dias = diasDoMes(mes)
   const diario = useDiarioEntre(dias[0]!, dias.at(-1)!)
   const habitos = [...useVivos('habitos')].sort((a, b) => a.ordem - b.ordem)
-  const comTreino = new Set([...terminados(useVivos('treinos')).map(diaTreino), ...useVivos('cardio').map((c) => c.data)])
+  const comTreino = useDiasTreino()
+  const marcas = useMarcas()
   const passados = dias.filter((d) => d <= hoje()).length
   const valor = new Map(diario.map((d) => [`${d.data}|${d.chave}`, d.numero]))
-  const linhas: { nome: string; feito: (d: string) => boolean; semana: number; chave?: string; evitar?: boolean }[] = [
+  const linhas: { nome: string; feito: (d: string) => boolean; semana: number; chave?: string; evitar?: boolean; alvo?: number }[] = [
     { nome: 'Treino', feito: (d) => comTreino.has(d), semana: metas.treinosAlvo },
     { nome: `Sono de ${metas.sono} h`, feito: (d) => (valor.get(`${d}|sono`) ?? 0) >= metas.sono, semana: 7 },
     { nome: 'Água', feito: (d) => (valor.get(`${d}|agua`) ?? 0) >= metas.copos, semana: 7 },
-    ...habitos.map((h) => ({
-      nome: h.nome, semana: h.evitar ? 7 : h.metaSemana, chave: chaveDe(h), evitar: h.evitar,
-      feito: (d: string) => (h.evitar ? d >= (h.desde ?? d) && d <= hoje() && valor.get(`${d}|${chaveDe(h)}`) !== 1 : valor.get(`${d}|${chaveDe(h)}`) === 1),
-    })),
+    // A água, o sono e o treino já têm linha própria.
+    ...habitos.filter((h) => !h.ligacao || h.ligacao === 'diario').map((h) => {
+      const dias = new Set(marcas.get(chaveDe(h)))
+      return {
+        nome: h.nome, semana: h.evitar ? 7 : h.metaSemana, chave: h.ligacao ? undefined : chaveDe(h), evitar: h.evitar, alvo: h.alvo,
+        feito: (d: string) => (h.evitar ? d >= (h.desde ?? d) && d <= hoje() && !dias.has(d) : dias.has(d)),
+      }
+    }),
   ]
   return (
     <div className="quadrados" aria-label={`Consistência em ${nomeMes(mes)}`}>
@@ -88,7 +64,7 @@ export function QuadradosMes({ mes }: { mes: string }) {
               const f = l.feito(d)
               const props = { className: `q ${f ? 'sim' : ''} ${d === hoje() ? 'hoje' : ''} ${d > hoje() ? 'futuro' : ''}`, title: `${Number(d.slice(8))}: ${f ? 'cumprido' : 'por cumprir'}` }
               return l.chave && d <= hoje()
-                ? <button key={d} {...props} aria-label={`${l.nome}, dia ${Number(d.slice(8))}`} aria-pressed={f} onClick={() => guardarDiario(d, l.chave!, { numero: (l.evitar ? valor.get(`${d}|${l.chave}`) !== 1 : !f) ? 1 : 0 })} />
+                ? <button key={d} {...props} aria-label={`${l.nome}, dia ${Number(d.slice(8))}`} aria-pressed={f} onClick={() => guardarDiario(d, l.chave!, { numero: l.evitar ? (valor.get(`${d}|${l.chave}`) === 1 ? 0 : 1) : f ? 0 : l.alvo || 1 })} />
                 : <i key={d} {...props} />
             })}</div>
           </div>

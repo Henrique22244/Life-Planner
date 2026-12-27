@@ -6,6 +6,7 @@ import { aplicar, lerFicheiro, type Ficheiro, type Resultado } from '../base/syn
 import { categoriasDespesa, useCategorias } from '../financas/definicoes'
 import { importarCotacoes, importarFinancasAntigas, type Categorias } from '../financas/importar'
 import { ROTINA_BASE, type Rotina } from '../planeador/Dia'
+import { aplicarTema, useTema } from '../ui/tema'
 import { avisar, Cabeca, Cartao, Folha, Formulario } from '../ui/ui'
 import { CriarPin } from '../Trinco'
 
@@ -78,9 +79,11 @@ function Importar() {
 
 export function Definicoes() {
   const metas = useMetas()
+  const nome = useDefinicao('nome', '')
+  const tema = useTema()
   const rotina = useDefinicao<Rotina>('rotina', ROTINA_BASE)
   const cats = useCategorias()
-  const [aberto, setAberto] = useState<'' | 'metas' | 'rotina' | 'categorias' | 'pin'>('')
+  const [aberto, setAberto] = useState<'' | 'nome' | 'metas' | 'rotina' | 'categorias' | 'pin'>('')
   const fechar = () => setAberto('')
   return (
     <>
@@ -89,11 +92,13 @@ export function Definicoes() {
         <Copia />
         <Importar />
         <Cartao titulo="Personalizar"><ul className="lista">
-          {([['metas', 'Metas'], ['rotina', 'Rotina'], ['categorias', 'Categorias'], ['pin', 'Mudar o PIN']] as const).map(([k, nome]) => (
+          {([['nome', 'O teu nome'], ['metas', 'Metas'], ['rotina', 'Rotina'], ['categorias', 'Categorias'], ['pin', 'Mudar o PIN']] as const).map(([k, nome]) => (
             <li key={k}><button className="toque" onClick={() => setAberto(k)}><strong>{nome}</strong></button></li>
           ))}
         </ul></Cartao>
+        <Cartao titulo="Aspeto deste aparelho"><div className="fichas">{([['creme', 'Creme'], ['noite', 'Noite']] as const).map(([t, r]) => <button key={t} aria-pressed={tema === t} onClick={() => aplicarTema(t)}>{r}</button>)}</div></Cartao>
       </div>
+      {aberto === 'nome' && <Folha titulo="O teu nome" fechar={fechar}><Formulario inicial={{ nome }} campos={[{ n: 'nome', r: 'Como te trato no início' }]} gravar={(v) => definir('nome', v.nome)} /></Folha>}
       {aberto === 'metas' && <Folha titulo="Metas" fechar={fechar}><Formulario inicial={{ ...metas }} campos={[
         { n: 'sono', r: 'Sono por noite (h)', t: 'numero', obrig: true, meio: true }, { n: 'copos', r: 'Copos de água (250 ml)', t: 'numero', obrig: true, meio: true },
         { n: 'treinosAlvo', r: 'Treinos por semana', t: 'numero', obrig: true, meio: true }, { n: 'treinosMin', r: 'Mínimo de treinos', t: 'numero', obrig: true, meio: true },

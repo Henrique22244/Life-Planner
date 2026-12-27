@@ -109,7 +109,7 @@ export function Grafico({ tipo, series, rotulos, formato, alvo, altura = 200, de
 }
 
 /** Cores das fatias, por ordem; validadas para o fundo escuro. Da nona em diante ficam neutras. */
-const FATIAS = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767']
+const FATIAS = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `var(--f${n})`)
 
 /** Distribuição em anel: apontar (ou tocar) numa fatia ou na legenda mostra o valor. */
 export function GraficoCircular({ itens, formato }: { itens: { nome: string; valor: number }[]; formato: Formato }) {

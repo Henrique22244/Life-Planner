@@ -1,9 +1,9 @@
-.mapa { position: relative; border-radius: var(--raio); overflow: hidden; background: #0d1f2b; }
+.mapa { position: relative; border-radius: var(--raio); overflow: hidden; background: color-mix(in srgb, var(--viagens) 14%, var(--sup)); }
 .mapa svg:first-child { width: 100%; aspect-ratio: 1000 / 660; touch-action: none; cursor: grab; }
-.mapa g path { fill: #2b4639; stroke: #0d1f2b; stroke-width: 0.8px; vector-effect: non-scaling-stroke; }
+.mapa g path { fill: color-mix(in srgb, var(--texto) 18%, var(--sup)); stroke: var(--sup); stroke-width: 0.8px; vector-effect: non-scaling-stroke; }
 .mapa g path.visitado { fill: var(--viagens); }
-.mapa .cidade { fill: #0d1f2b; stroke: var(--ouro); cursor: pointer; }
-.mapa .cidade.visitada { fill: var(--ouro); stroke: #0d1f2b; }
+.mapa .cidade { fill: var(--sup); stroke: var(--ouro); cursor: pointer; }
+.mapa .cidade.visitada { fill: var(--ouro); stroke: var(--sup); }
 .mapa-botoes { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 6px; }
 .mapa-espera { position: absolute; inset: 0; display: grid; place-items: center; }
 .cartao-viagem { padding: 0; overflow: hidden; display: block; }

@@ -70,9 +70,13 @@ export const Barra = ({ valor, cor }: { valor: number; cor?: string }) => (
   </div>
 )
 
-export const Visto = ({ feito, mudar, rotulo }: { feito: boolean; mudar: () => void; rotulo: string }) => (
-  <button type="button" className="visto" role="checkbox" aria-checked={feito} aria-label={rotulo} onClick={mudar}><Icone nome="visto" tamanho={16} /></button>
-)
+export function Visto({ feito, mudar, rotulo }: { feito: boolean; mudar: () => void; rotulo: string }) {
+  const [faiscas, setFaiscas] = useState(0)
+  return (
+    <button type="button" className="visto" role="checkbox" aria-checked={feito} aria-label={rotulo} onClick={() => { if (!feito) setFaiscas(faiscas + 1); mudar() }}><Icone nome="visto" tamanho={16} />
+      {feito && faiscas > 0 && <span key={faiscas} className="faiscas" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} style={{ '--a': `${i * 45}deg` } as CSSProperties} />)}</span>}</button>
+  )
+}
 
 export const Vazio = ({ texto, children }: { texto: string; children?: ReactNode }) => <div className="vazio"><p>{texto}</p>{children}</div>
 

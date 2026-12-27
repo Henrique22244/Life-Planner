@@ -7,14 +7,14 @@ const GRUPO: Record<string, string> = {
   trapezius: 'Trapézio', 'upper-back': 'Costas', 'lower-back': 'Lombar', gluteal: 'Glúteos', hamstring: 'Posteriores',
 }
 const estado = (v: number) => (v >= 0.5 ? 'fatigado' : v > 0 ? 'a recuperar' : 'recuperado')
-const cor = (v: number) => (v > 0 ? `color-mix(in oklab, #ff7a3d ${Math.round(25 + v * 75)}%, #2b4a3b)` : '#2b4a3b')
+const cor = (v: number) => (v > 0 ? `color-mix(in oklab, var(--saude) ${Math.round(25 + v * 75)}%, var(--corpo))` : 'var(--corpo)')
 
 const Lado = ({ partes, fadiga, nome, legenda = estado }: { partes: [string, string[]][]; fadiga: Map<string, number>; nome: string; legenda?: (v: number) => string }) => (
   <svg viewBox="0 0 100 200" role="img" aria-label={`Corpo, ${nome}`} style={{ width: '100%', maxHeight: 330 }}>
     {partes.map(([m, pts], i) => {
       const g = GRUPO[m]
       const v = g ? (fadiga.get(g) ?? 0) : 0
-      return <g key={i} fill={g ? cor(v) : '#1f382c'}>{g && <title>{`${g}: ${legenda(v)}`}</title>}{pts.map((p) => <polygon key={p} points={p} />)}</g>
+      return <g key={i} fill={g ? cor(v) : 'color-mix(in srgb, var(--texto) 9%, var(--sup))'}>{g && <title>{`${g}: ${legenda(v)}`}</title>}{pts.map((p) => <polygon key={p} points={p} />)}</g>
     })}
   </svg>
 )
@@ -43,7 +43,7 @@ export function Corpo({ fadiga, dias }: { fadiga: Map<string, number>; dias: Map
         <Lado partes={corpo.frente as [string, string[]][]} fadiga={fadiga} nome="frente" />
         <Lado partes={corpo.costas as [string, string[]][]} fadiga={fadiga} nome="costas" />
       </div>
-      <div className="legenda"><span><i style={{ background: '#2b4a3b' }} />Recuperado</span><span><i style={{ background: cor(0.25) }} />A recuperar</span><span><i style={{ background: cor(1) }} />Fatigado</span></div>
+      <div className="legenda"><span><i style={{ background: 'var(--corpo)' }} />Recuperado</span><span><i style={{ background: cor(0.25) }} />A recuperar</span><span><i style={{ background: cor(1) }} />Fatigado</span></div>
       <p className="nota" style={{ marginTop: 8 }}>{cansados.length ? cansados.slice(0, 5).map(([m, v]) => `${m} ${estado(v)}, pronto em ${dias.get(m)} ${dias.get(m) === 1 ? 'dia' : 'dias'}`).join(' · ') : 'Todos os músculos recuperados.'}</p>
     </>
   )

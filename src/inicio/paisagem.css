@@ -1,0 +1,50 @@
+.paisagem { position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; height: clamp(270px, 25vw, 330px); color: #fff; margin-bottom: 16px; background: var(--c1); }
+.paisagem[data-ceu='noite'] { --c1: #1a1942; --c2: #3b3678; --c3: #7468b0; --m1: #514b8d; --m2: #333764; --lago: #877dc4; --relva: #172a3d; --astro: #f7f3e6; --brilho: #cfc8ff; --pin: #232750; --nuvem: #4a4688; --folha: #5aa588; --caule: #4b9378; }
+.paisagem[data-ceu='amanhecer'] { --c1: #4c4b92; --c2: #c08bb0; --c3: #fbd6ac; --m1: #a38cb6; --m2: #647f8c; --lago: #f6cdb4; --relva: #2c5a4d; --astro: #ffe2a0; --brilho: #ffe9bd; --pin: #46606d; --nuvem: #f3c9c6; --folha: #7fc894; --caule: #69b182; }
+.paisagem[data-ceu='dia'] { --c1: #225f94; --c2: #5fa5d0; --c3: #cde8ec; --m1: #93c1ae; --m2: #5a9b80; --lago: #b0dbe8; --relva: #2a6549; --astro: #ffe08a; --brilho: #fff3c8; --pin: #37735b; --nuvem: #f4fafb; --folha: #8fd39a; --caule: #74bd84; }
+.paisagem[data-ceu='entardecer'] { --c1: #453a86; --c2: #c5668c; --c3: #f8b485; --m1: #8b5f98; --m2: #644a82; --lago: #f3a88d; --relva: #2b4453; --astro: #ffd98c; --brilho: #ffd2a1; --pin: #473968; --nuvem: #f0a9a0; --folha: #78c294; --caule: #5fab82; }
+.cena { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cena .c1 { stop-color: var(--c1); } .cena .c2 { stop-color: var(--c2); } .cena .c3 { stop-color: var(--c3); }
+.cena .b1 { stop-color: var(--brilho); stop-opacity: 0.6; } .cena .b0 { stop-color: var(--brilho); stop-opacity: 0; }
+.cena .astro { fill: var(--astro); } .cena .crateras { fill: #d9d2bd; }
+.cena .estrelas { fill: #fff; opacity: 0.85; } .cena .nuvem { fill: var(--nuvem); opacity: 0.7; }
+.cena .monte1 { fill: var(--m1); } .cena .monte2 { fill: var(--m2); } .cena .lago { fill: var(--lago); } .cena .relva { fill: var(--relva); }
+.cena .reflexo path { stroke: var(--astro); stroke-width: 2.500; stroke-linecap: round; stroke-dasharray: 26 7; opacity: 0.75; }
+.cena .barco { fill: #5b3b2f; } .cena .vela { fill: #fff6e6; } .cena .pinheiro { fill: var(--pin); }
+.cena .parede { fill: #6a4636; } .cena .telhado { fill: #3e2a2c; } .cena .janela { fill: #ffd67c; } .cena .luz { opacity: 0; }
+[data-ceu='noite'] .cena .luz { opacity: 1; }
+.cena .balao .b-a { fill: #e9745a; } .cena .balao .b-b { fill: #ffe9c9; } .cena .balao .b-c { fill: #7a4b34; stroke: #7a4b34; }
+.cena .raios { fill: #fff0c0; opacity: 0.32; } .cena .pirilampos { fill: #ffe58f; }
+.canteiro { position: absolute; inset: auto 14px 4px; display: flex; justify-content: space-evenly; align-items: flex-end; height: 122px; pointer-events: none; }
+.canteiro span { flex: 0 1 62px; min-width: 0; height: calc(76% + var(--i) * 6%); transform: translateY(calc(var(--i) * -2px)); }
+.canteiro .planta { width: 100%; height: 100%; }
+.paisagem-texto { position: absolute; inset: 0; background: radial-gradient(110% 120% at 0 0, rgb(18 18 52 / 0.55), rgb(18 18 52 / 0.3) 38%, transparent 62%); padding: 22px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.paisagem-texto h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1; }
+.paisagem-texto p { margin-top: 8px; font-weight: 550; }
+.paisagem-fichas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.paisagem-fichas > * { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: rgb(16 18 40 / 0.55); font-weight: 600; font-size: 0.88rem; white-space: nowrap; }
+
+.planta { overflow: visible; }
+.planta .caule { fill: none; stroke: var(--caule, #5a9a72); stroke-width: 2; stroke-linecap: round; }
+.planta .folha { fill: var(--folha, #6fae83); }
+.planta .botao { fill: color-mix(in oklab, var(--flor) 60%, var(--folha, #6fae83)); }
+.planta .flor { fill: var(--flor); transform-box: fill-box; transform-origin: 50% 100%; animation: abrir 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.planta .miolo { fill: #ffd76a; } .planta .miolo.escuro { fill: #7a4a26; }
+@keyframes abrir { from { transform: scale(0.1) rotate(-25deg); opacity: 0; } }
+@keyframes deriva { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
+@keyframes balancar { from { transform: translateY(-4px); } to { transform: translateY(6px); } }
+@keyframes luzir { from { opacity: 0.25; } to { opacity: 1; } }
+.cena .deriva { animation: deriva 40s ease-in-out infinite alternate; }
+.cena .balao, .cena .barco { animation: balancar 6s ease-in-out infinite alternate; }
+.cena .pirilampos { animation: luzir 2.4s ease-in-out infinite alternate; }
+.paisagem.parada .cena * { animation-play-state: paused; }
+@media (max-width: 639px) {
+  .paisagem { height: 316px; }
+  .paisagem-texto { flex-direction: column; padding: 18px; justify-content: flex-start; }
+  .paisagem-fichas { justify-content: flex-start; }
+  .canteiro { inset-inline: 6px; height: 92px; }
+  /* No telemóvel a cena centra-se no astro e na casa. */
+  .cena .deriva, .cena .balao { display: none; }
+  [data-ceu='dia'] .cena .astro, [data-ceu='dia'] .cena .halo, [data-ceu='noite'] .cena .astro, [data-ceu='noite'] .cena .halo, .cena .crateras { transform: translateY(82px); }
+  .cena { inset: 0 auto auto -445px; width: 1115px; }
+}

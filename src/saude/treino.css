@@ -7,14 +7,14 @@
 .serie input, .serie select { width: 100%; min-width: 0; height: 42px; text-align: center; border: 0; border-radius: 10px; background: var(--sup2); font-size: 16px; font-weight: 550; }
 .serie select { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .serie select option { background: var(--sup); }
-.serie.feita { background: #1d4a35; }
+.serie.feita { background: color-mix(in srgb, var(--bom) 18%, var(--sup)); }
 .serie.feita input, .serie.feita select { background: transparent; }
-.serie.feita .nota { color: #cfe3d6; }
+.serie.feita .nota { color: var(--texto2); }
 .visto.quadrado { width: 42px; height: 42px; border-radius: 10px; }
 .visto.quadrado::after { inset: 0; }
 .descanso { position: fixed; z-index: 25; left: 50%; transform: translateX(-50%); bottom: calc(var(--baixo) + 84px); display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 18px; border-radius: 18px; background: var(--ouro); color: var(--tinta); white-space: nowrap; }
 .descanso strong { font-size: 1.3rem; min-width: 58px; font-variant-numeric: tabular-nums; }
-.descanso .bt { background: #d8bd70; }
+.descanso .bt { background: color-mix(in srgb, var(--tinta) 16%, var(--ouro)); }
 @media (min-width: 900px) { .descanso { bottom: 26px; } }
 select.simples.mini { min-height: 34px; font-size: 0.9rem; width: 88px; }
 .item-plano { border: 0; margin: 0; padding: 12px; border-radius: 14px; background: var(--sup2); display: grid; gap: 10px; min-width: 0; }

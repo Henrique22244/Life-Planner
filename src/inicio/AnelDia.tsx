@@ -1,41 +1,39 @@
-import { diasDaSemana, hoje } from '../base/datas'
-import { useMetas } from '../base/metas'
-import { useDiario } from '../base/useDiario'
-import { CHAVES } from '../planeador/Prioridades'
-import { useTreinosPorDia } from '../planeador/RegistoSemanal'
-import { diaTreino, terminados } from '../saude/calculo'
-import { chaveDe } from '../saude/Habitos'
-import { Anel, Barra, Cartao, useVivos } from '../ui/ui'
-import { partesDoDia, percentagem } from './dia'
+import { useEffect, useRef, useState } from 'react'
+import { Anel, Barra, Cartao } from '../ui/ui'
+import type { Parte } from './dia'
 
-export function AnelDia() {
-  const dia = hoje()
-  const diario = useDiario(dia)
-  const metas = useMetas()
-  const contar = useTreinosPorDia()
-  const tarefas = useVivos('tarefas')
-  const habitos = useVivos('habitos').filter((h) => !h.evitar)
-  const treinos = terminados(useVivos('treinos'))
-  const cardio = useVivos('cardio')
-  const semana = contar(diasDaSemana(dia))
-  const partes = partesDoDia({
-    dia, tarefas,
-    prioridades: CHAVES.map((c) => ({ texto: diario.get(c)?.texto ?? '', feito: diario.get(c)?.numero === 1 })),
-    habitos: [habitos.filter((h) => diario.get(chaveDe(h))?.numero === 1).length, habitos.length],
-    copos: diario.get('agua')?.numero ?? 0, metaCopos: metas.copos,
-    sono: diario.get('sono')?.numero, metaSono: metas.sono,
-    treinouHoje: treinos.some((t) => diaTreino(t) === dia) || cardio.some((c) => c.data === dia),
-    treinosSemana: semana.ginasio + semana.cardio, alvoTreinos: metas.treinosAlvo,
-  })
-  const p = percentagem(partes)
+/** Número que sobe até ao valor em vez de saltar. */
+function useContagem(alvo: number): number {
+  const [n, setN] = useState(alvo)
+  const atual = useRef(alvo)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { atual.current = alvo; return setN(alvo) }
+    const de = atual.current
+    const inicio = performance.now()
+    let q = 0
+    const passo = (t: number) => {
+      const f = Math.min(1, Math.max(0, (t - inicio) / 600))
+      atual.current = Math.round(de + (alvo - de) * (1 - (1 - f) ** 3))
+      setN(atual.current)
+      if (f < 1) q = requestAnimationFrame(passo)
+    }
+    if (de !== alvo) q = requestAnimationFrame(passo)
+    return () => cancelAnimationFrame(q)
+  }, [alvo])
+  return n
+}
+
+export function AnelDia({ partes, pontos, conselho }: { partes: Parte[]; pontos: number; conselho: { com: number; sem: number } | null }) {
+  const n = useContagem(pontos)
   return (
     <Cartao titulo="O teu dia" icone="alvo" area="planeador">
       <div className="dia-anel">
-        <Anel valor={p / 100} tamanho={132} grossura={13} cor="var(--ouro)" rotulo={`${p} % do dia feito`}>{p} %</Anel>
+        <Anel valor={pontos / 100} tamanho={132} grossura={13} cor="var(--ouro)" rotulo={`${pontos} pontos em 100`}><strong>{n}</strong></Anel>
         <ul>{partes.map((x) => (
           <li key={x.nome}><div className="linha entre"><span>{x.nome}</span><span className="nota numero">{x.feito} de {x.total}</span></div><Barra valor={x.feito / x.total} cor="var(--ouro)" /></li>
         ))}</ul>
       </div>
+      {conselho && conselho.com > conselho.sem && <p className="conselho">Quando dormes o que precisas cumpres {conselho.com} % dos hábitos. Nos outros dias, {conselho.sem} %.</p>}
     </Cartao>
   )
 }

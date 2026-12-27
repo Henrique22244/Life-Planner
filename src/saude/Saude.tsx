@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { dataCurta, diasDaSemana, hoje, nomeMes, segunda, somarDias } from '../base/datas'
+import { dataCurta, diasDaSemana, hoje, segunda, somarDias } from '../base/datas'
 import { useMetas } from '../base/metas'
 import { num } from '../base/numeros'
 import { useDiarioEntre } from '../base/useDiario'
@@ -10,7 +10,6 @@ import { diasAteRecuperar, fadiga, seriesPorMusculo } from './calculo'
 import { Cardio, EditarCardio } from './Cardio'
 import { Corpo } from './Corpo'
 import { Exercicios, useBiblioteca } from './Exercicios'
-import { QuadradosMes, ListaHabitos } from './Habitos'
 import { MapaAnual } from './MapaAnual'
 import { Medidas } from './Medidas'
 import { Agua, Sono } from './SonoAgua'
@@ -55,13 +54,11 @@ function Painel() {
         </div>
         <Cartao titulo="Fadiga muscular" icone="saude"><Corpo fadiga={f} dias={faltam} /></Cartao>
         <div className="lado">
-          <Cartao titulo={nomeMes(d.slice(0, 7))}><QuadradosMes mes={d.slice(0, 7)} /></Cartao>
-          <Cartao titulo="Hábitos de hoje"><ListaHabitos data={d} /></Cartao>
+          <Cartao titulo="Séries por músculo, esta semana">{musculos.length ? <BarrasH itens={musculos} formato={(v) => num(v)} /> : <p className="nota">Sem treinos esta semana.</p>}</Cartao>
+          <Cartao titulo="Treinos por semana"><Grafico tipo="colunas" rotulos={semanas.map(dataCurta)} formato={(v) => num(v, 0)} alvo={{ nome: 'Mínimo', valor: metas.treinosMin }}
+            series={[{ nome: 'Ginásio', cor: 'var(--saude)', valores: feitos.map((x) => x.ginasio) }, { nome: 'Cardio', cor: 'var(--viagens)', valores: feitos.map((x) => x.cardio) }]} /></Cartao>
+          <Cartao titulo="Sono, últimas 2 semanas"><Grafico tipo="linha" rotulos={noites.map(dataCurta)} formato={(v) => `${num(v, 2)} h`} alvo={{ nome: 'Meta', valor: metas.sono }} series={[{ nome: 'Sono', cor: 'var(--planeador)', valores: noites.map((x) => sono.get(x) ?? null) }]} /></Cartao>
         </div>
-        <Cartao titulo="Séries por músculo, esta semana">{musculos.length ? <BarrasH itens={musculos} formato={(v) => num(v)} /> : <p className="nota">Sem treinos esta semana.</p>}</Cartao>
-        <Cartao titulo="Treinos por semana"><Grafico tipo="colunas" rotulos={semanas.map(dataCurta)} formato={(v) => num(v, 0)} alvo={{ nome: 'Mínimo', valor: metas.treinosMin }}
-          series={[{ nome: 'Ginásio', cor: 'var(--saude)', valores: feitos.map((x) => x.ginasio) }, { nome: 'Cardio', cor: 'var(--viagens)', valores: feitos.map((x) => x.cardio) }]} /></Cartao>
-        <Cartao titulo="Sono, últimas 2 semanas"><Grafico tipo="linha" rotulos={noites.map(dataCurta)} formato={(v) => `${num(v, 2)} h`} alvo={{ nome: 'Meta', valor: metas.sono }} series={[{ nome: 'Sono', cor: 'var(--planeador)', valores: noites.map((x) => sono.get(x) ?? null) }]} /></Cartao>
       </div>
       <div className="grelha" style={{ marginTop: 16 }}><Cartao titulo="O teu ano"><MapaAnual /></Cartao></div>
       {cardio && <EditarCardio cardio={{}} fechar={() => setCardio(false)} />}
