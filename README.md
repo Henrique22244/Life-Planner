@@ -4,7 +4,7 @@
 
 # Life Planner
 
-**Tarefas, hábitos, saúde, finanças e viagens numa só aplicação, que funciona sem internet e guarda os dados apenas no teu aparelho.**
+**Tarefas, hábitos, saúde, finanças, livros e viagens numa só aplicação, que funciona sem internet e guarda os dados apenas no teu aparelho.**
 
 [![Publicação](https://github.com/Henrique22244/Life-Planner/actions/workflows/publicar.yml/badge.svg)](https://github.com/Henrique22244/Life-Planner/actions/workflows/publicar.yml)
 ![React 19](https://img.shields.io/badge/React-19-2c5c43)
@@ -13,7 +13,7 @@
 
 [**Abrir a aplicação**](https://henrique22244.github.io/Life-Planner/) · [Funcionalidades](#funcionalidades) · [Instalar](#instalar) · [Desenvolver](#desenvolver)
 
-<img src="docs/imagens/inicio.webp" alt="Ecrã inicial com a paisagem do dia, os hábitos e o anel O teu dia">
+<img src="docs/imagens/inicio.webp" alt="Ecrã inicial com a paisagem do dia e o anel O teu dia em destaque">
 
 </div>
 
@@ -63,11 +63,22 @@ Uma aplicação para as tarefas, outra para os hábitos, outra para o treino e u
 |:---:|:---:|
 | <img src="docs/imagens/financas.webp" alt="Resumo anual das finanças"> | <img src="docs/imagens/viagens.webp" alt="Mapa com os países visitados"> |
 
+### Estante e diário
+
+- Estante com uma prateleira por ano. A grossura de cada lombada vem do número de páginas.
+- Ficha de cada livro com datas, nota, resumo, frase favorita e capa desenhada pela aplicação ou fotografada.
+- Página atual do livro em leitura. As páginas lidas podem marcar um hábito, e os livros terminados podem contar para um objetivo.
+- Diário com humor, energia e três coisas boas do dia.
+
+| Estante | Ficha do livro |
+|:---:|:---:|
+| <img src="docs/imagens/estante.webp" alt="Estante com os livros lidos em cada ano"> | <img src="docs/imagens/livro.webp" alt="Ficha de um livro com capa, nota e resumo"> |
+
 ### No telemóvel e no tema escuro
 
-| Início | Hábitos | Água e sono | Tarefas |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/imagens/telemovel-inicio.webp" alt="Início no telemóvel"> | <img src="docs/imagens/telemovel-habitos.webp" alt="Hábitos no telemóvel"> | <img src="docs/imagens/telemovel-agua.webp" alt="Água e sono no telemóvel"> | <img src="docs/imagens/telemovel-tarefas.webp" alt="Tarefas no telemóvel, no tema escuro"> |
+| Início | Hábitos | Água e sono | Estante | Tarefas |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/imagens/telemovel-inicio.webp" alt="Início no telemóvel"> | <img src="docs/imagens/telemovel-habitos.webp" alt="Hábitos no telemóvel"> | <img src="docs/imagens/telemovel-agua.webp" alt="Água e sono no telemóvel"> | <img src="docs/imagens/telemovel-estante.webp" alt="Estante no telemóvel"> | <img src="docs/imagens/telemovel-tarefas.webp" alt="Tarefas no telemóvel, no tema escuro"> |
 
 <img src="docs/imagens/inicio-noite.webp" alt="Ecrã inicial no tema escuro">
 
@@ -92,7 +103,7 @@ Quando há uma versão nova, a aplicação avisa e atualiza ao tocar no aviso.
 2. No outro, abre **Definições → Escolher ficheiro**. Vês o que muda antes de confirmar.
 3. Para ficarem iguais, faz o mesmo no sentido contrário.
 
-Em cada registo fica a alteração mais recente, por isso convém ter a hora certa e a mesma versão nos dois aparelhos.
+Em cada registo fica a alteração mais recente, por isso convém ter a hora certa nos dois aparelhos. Atualiza a aplicação em ambos antes de passar dados: uma versão antiga não abre ficheiros exportados por uma mais recente.
 
 ## Desenvolver
 
@@ -132,6 +143,7 @@ src/
 ├── saude/       hábitos, treinos, sono, água e medidas
 ├── financas/    movimentos, orçamento, carteiras e património
 ├── viagens/     mapa, viagens e planos
+├── estante/     livros, leitura e prateleiras
 ├── vida/        diário, ano e roda da vida
 ├── definicoes/  metas, aspeto, importar e exportar
 └── ui/          componentes, gráficos, ícones e temas
