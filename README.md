@@ -1,39 +1,154 @@
+<div align="center">
+
+<img src="public/folha-192.png" width="88" alt="">
+
 # Life Planner
 
-Planeador, saúde e treino, finanças e viagens numa só app, para iPhone e Windows. Funciona sem internet e sem servidor: os dados ficam no aparelho e passam para outro por ficheiro.
+**Tarefas, hábitos, saúde, finanças e viagens numa só aplicação, que funciona sem internet e guarda os dados apenas no teu aparelho.**
 
-## Publicar
+[![Publicação](https://github.com/Henrique22244/Life-Planner/actions/workflows/publicar.yml/badge.svg)](https://github.com/Henrique22244/Life-Planner/actions/workflows/publicar.yml)
+![React 19](https://img.shields.io/badge/React-19-2c5c43)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-2c5c43)
+![PWA](https://img.shields.io/badge/PWA-offline-2c5c43)
 
-1. No GitHub, cria um repositório **público** e vazio, por exemplo `vida`.
-2. Em **Settings → Pages → Source**, escolhe **GitHub Actions**.
-3. Envia o código para o ramo `main`. Os testes correm e a app é publicada em `https://<utilizador>.github.io/<repositório>/`.
+[**Abrir a aplicação**](https://henrique22244.github.io/Life-Planner/) · [Funcionalidades](#funcionalidades) · [Instalar](#instalar) · [Desenvolver](#desenvolver)
 
-Quando houver uma versão nova, a app avisa e atualiza quando tocares no aviso. Para voltar à anterior: `git revert HEAD` e `git push`.
+<img src="docs/imagens/inicio.webp" alt="Ecrã inicial com a paisagem do dia, os hábitos e o anel O teu dia">
+
+</div>
+
+> As imagens desta página usam dados inventados.
+
+## Porquê
+
+Uma aplicação para as tarefas, outra para os hábitos, outra para o treino e uma folha de cálculo para as contas: cada uma vê só uma parte do dia. O Life Planner junta-as, para que o treino registado conte como hábito, o património alimente os objetivos e tudo se reflita num só resumo diário.
+
+- **Privado por construção.** Não há conta, servidor nem estatísticas de utilização.
+- **Sempre disponível.** Depois de instalado, abre e funciona sem internet.
+- **Um só código.** A mesma aplicação no iPhone e no Windows.
+
+## Funcionalidades
+
+### Planeador
+
+- Tarefas com prioridade, categoria, subtarefas e filtros por prazo.
+- Tarefas que se repetem: ao concluir uma, a seguinte é criada com a data certa.
+- Semana com blocos de tempo que se arrastam para outra hora ou outro dia.
+- Entrada rápida por frase, como `café 1,20` ou `estudar sexta 15h`.
+- Objetivos anuais e trimestrais, registo semanal e revisão do mês.
+
+| Tarefas | Semana |
+|:---:|:---:|
+| <img src="docs/imagens/tarefas.webp" alt="Lista de tarefas com subtarefas e repetição"> | <img src="docs/imagens/semana.webp" alt="Semana com blocos de tempo"> |
+
+### Hábitos e saúde
+
+- Hábitos diários ou semanais, com quantidade, sequência e **força de 0 a 100 %**, que desce só um pouco quando se falha um dia.
+- Água e sono com registo visual e metas próprias.
+- Treinos com planos, cronómetro de descanso, recordes e mais de 150 exercícios.
+- Mapa de fadiga muscular, cardio e medidas corporais.
+
+| Hábitos | Saúde e treino |
+|:---:|:---:|
+| <img src="docs/imagens/habitos.webp" alt="Hábitos do dia e quadro do mês"> | <img src="docs/imagens/saude.webp" alt="Painel de saúde com sono, água e fadiga muscular"> |
+
+### Finanças e viagens
+
+- Receitas e despesas, movimentos fixos lançados todos os meses e orçamento por categoria.
+- Carteiras de investimento e património no fim de cada mês, ativo a ativo.
+- Projeção de poupança até à reforma.
+- Mapa dos países visitados e plano dia a dia de cada viagem.
+
+| Finanças | Viagens |
+|:---:|:---:|
+| <img src="docs/imagens/financas.webp" alt="Resumo anual das finanças"> | <img src="docs/imagens/viagens.webp" alt="Mapa com os países visitados"> |
+
+### No telemóvel e no tema escuro
+
+| Início | Hábitos | Água e sono | Tarefas |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/imagens/telemovel-inicio.webp" alt="Início no telemóvel"> | <img src="docs/imagens/telemovel-habitos.webp" alt="Hábitos no telemóvel"> | <img src="docs/imagens/telemovel-agua.webp" alt="Água e sono no telemóvel"> | <img src="docs/imagens/telemovel-tarefas.webp" alt="Tarefas no telemóvel, no tema escuro"> |
+
+<img src="docs/imagens/inicio-noite.webp" alt="Ecrã inicial no tema escuro">
 
 ## Instalar
 
-- **iPhone:** abre o endereço no Safari, toca em Partilhar e em **Adicionar ao ecrã principal**. Abre a app sempre por esse ícone, porque o Safari guarda os dados à parte.
-- **Windows:** abre o endereço no Edge ou no Chrome e escolhe **Instalar** na barra de endereço.
+Abre **https://henrique22244.github.io/Life-Planner/** e instala a partir do navegador:
 
-## Passar dados entre aparelhos
+- **iPhone:** no Safari, toca em **Partilhar** e em **Adicionar ao ecrã principal**. Abre a aplicação sempre por esse ícone, porque o Safari guarda os dados à parte.
+- **Windows:** no Edge ou no Chrome, escolhe **Instalar** na barra de endereço.
 
-1. Num aparelho: **Definições → Exportar tudo**. Guarda o ficheiro num sítio só teu, porque não vai cifrado.
-2. No outro: **Definições → Escolher ficheiro**. Vês o que muda antes de confirmar.
+Quando há uma versão nova, a aplicação avisa e atualiza ao tocar no aviso.
+
+## Dados e privacidade
+
+- Os registos ficam na base de dados do navegador (IndexedDB) e nunca são enviados para um servidor.
+- O PIN de quatro algarismos bloqueia o ecrã, mas **não cifra os dados**.
+- Apagar os dados do navegador apaga também os registos. Exporta uma cópia com regularidade.
+
+### Passar dados entre aparelhos
+
+1. Num aparelho, abre **Definições → Exportar tudo** e guarda o ficheiro num sítio só teu, porque não vai cifrado.
+2. No outro, abre **Definições → Escolher ficheiro**. Vês o que muda antes de confirmar.
 3. Para ficarem iguais, faz o mesmo no sentido contrário.
 
-Em cada registo fica a versão com a alteração mais recente. Acerta a hora dos dois aparelhos.
-
-Atualiza a app nos dois aparelhos antes de importar: um ficheiro de uma versão mais recente é recusado. As imagens do quadro de sonhos seguem a mesma escolha que as fotos.
+Em cada registo fica a alteração mais recente, por isso convém ter a hora certa e a mesma versão nos dois aparelhos.
 
 ## Desenvolver
 
-```
+É preciso o [Node.js](https://nodejs.org/) 24, a versão usada na publicação.
+
+```bash
+git clone https://github.com/Henrique22244/Life-Planner.git
+cd Life-Planner
 npm install
 npm run dev
-npm test
-npm run build
 ```
 
-A pasta `dados-privados` e os ficheiros `*.dados.json` são ignorados pelo Git. Nunca ponhas dados pessoais no repositório.
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor local com atualização imediata |
+| `npm test` | Testes automáticos |
+| `npm run build` | Verifica os tipos e cria a versão final em `dist` |
+| `npm run preview` | Serve a versão final localmente |
 
-Mapa e cidades: Natural Earth, domínio público. Imagens dos exercícios: [free-exercise-db](https://github.com/yuhonas/free-exercise-db), domínio público (Unlicense).
+### Tecnologias
+
+| Parte | Escolha |
+|---|---|
+| Interface | React 19, TypeScript e CSS sem bibliotecas de componentes |
+| Dados | IndexedDB, através do Dexie |
+| Compilação e modo offline | Vite e vite-plugin-pwa |
+| Testes | Vitest e fake-indexeddb |
+| Publicação | GitHub Actions e GitHub Pages |
+
+### Estrutura
+
+```
+src/
+├── base/        base de dados, datas, sincronização e PIN
+├── inicio/      ecrã inicial, resumo do dia e entrada rápida
+├── planeador/   tarefas, semana, objetivos e revisões
+├── saude/       hábitos, treinos, sono, água e medidas
+├── financas/    movimentos, orçamento, carteiras e património
+├── viagens/     mapa, viagens e planos
+├── vida/        diário, ano e roda da vida
+├── definicoes/  metas, aspeto, importar e exportar
+└── ui/          componentes, gráficos, ícones e temas
+```
+
+### Publicar a tua cópia
+
+1. Faz um *fork* deste repositório.
+2. Em **Settings → Pages → Source**, escolhe **GitHub Actions**.
+3. Envia o código para o ramo `main`. Se os testes passarem, a aplicação fica em `https://<utilizador>.github.io/<repositório>/`.
+
+Para voltar à versão anterior: `git revert HEAD` e `git push`.
+
+> [!IMPORTANT]
+> Nunca ponhas dados pessoais no repositório. A pasta `dados-privados` e os ficheiros `*.dados.json` já são ignorados pelo Git.
+
+## Créditos
+
+- Mapa e cidades: [Natural Earth](https://www.naturalearthdata.com/), domínio público.
+- Imagens dos exercícios: [free-exercise-db](https://github.com/yuhonas/free-exercise-db), domínio público (Unlicense).
