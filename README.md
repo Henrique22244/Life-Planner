@@ -1,4 +1,4 @@
-# Vida
+# Life Planner
 
 Planeador, saúde e treino, finanças e viagens numa só app, para iPhone e Windows. Funciona sem internet e sem servidor: os dados ficam no aparelho e passam para outro por ficheiro.
 
@@ -34,4 +34,4 @@ npm run build
 
 A pasta `dados-privados` e os ficheiros `*.dados.json` são ignorados pelo Git. Nunca ponhas dados pessoais no repositório.
 
-Mapa e cidades: Natural Earth, domínio público.
+Mapa e cidades: Natural Earth, domínio público. Imagens dos exercícios: [free-exercise-db](https://github.com/yuhonas/free-exercise-db), domínio público (Unlicense).

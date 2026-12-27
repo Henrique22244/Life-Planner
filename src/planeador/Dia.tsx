@@ -75,7 +75,7 @@ export function Dia({ data, mudar }: { data: string; mudar: (d: string) => void 
           <Cartao titulo="Blocos do dia" icone="relogio" lado={<button className="bt mini" onClick={() => setBloco({ data })}><Icone nome="mais" tamanho={16} />Bloco</button>}>
             {blocos.length ? <ul className="lista">{blocos.map((b) => (
               <li key={b.id}><button className="toque" onClick={() => setBloco(b)}><strong>{b.titulo}</strong><span className="numero">{b.inicio} – {b.fim} · {b.tipo}</span></button></li>
-            ))}</ul> : <Vazio texto="Sem blocos. Reserva horas para a prioridade 1." />}
+            ))}</ul> : <Vazio texto="Sem blocos." />}
           </Cartao>
           <Cartao titulo="Tarefas deste dia"><ListaTarefas tarefas={doDia} vazio="Nenhum prazo neste dia." /></Cartao>
           {atrasadas.length > 0 && <Cartao titulo="Atrasadas" lado={<a className="nota" href="#/planeador/tarefas">Ver {atrasadas.length}</a>}><ListaTarefas tarefas={atrasadas.slice(0, 4)} vazio="" /></Cartao>}

@@ -34,7 +34,7 @@ export function Revisao() {
   const [m1, m0] = medidas.filter((m) => m.data <= limite)
   return (
     <>
-      <Cabeca titulo="Revisão do mês" sub={`${nomeMes(mes)}. Faz-se no dia 5 do mês seguinte.`}>
+      <Cabeca titulo="Revisão do mês" sub={nomeMes(mes)}>
         <button className="bt icone" aria-label="Mês anterior" onClick={() => setMes(mesAntes(mes))}><Icone nome="esquerda" /></button>
         <button className="bt icone" aria-label="Mês seguinte" onClick={() => setMes(mesDepois(mes))}><Icone nome="direita" /></button>
       </Cabeca>
@@ -42,7 +42,6 @@ export function Revisao() {
         <Cartao titulo="Património" icone="financas" area="financas" lado={<button className="bt mini" onClick={() => setFechar(true)}>Fechar mês</button>}>
           <p className="valor grande">{eur(p)}</p>
           {p !== null && antes !== null && <p className={p >= antes ? 'bom' : 'mau'}>{p >= antes ? '+' : ''}{eur(p - antes)} face ao mês anterior</p>}
-          {p === null && <p className="nota">Falta a conta bancária ou o valor das posições deste mês.</p>}
           <table className="tabela" style={{ marginTop: 14 }}><tbody>
             <tr><td>Receitas</td><td className="d">{eur(t.receitas)}</td></tr><tr><td>Despesas</td><td className="d">{eur(t.despesas)}</td></tr>
             <tr><td>Investido</td><td className="d">{eur(t.investido)}</td></tr><tr><td>Taxa de poupança</td><td className="d">{t.taxa === null ? '—' : `${num(t.taxa, 0)} %`}</td></tr>

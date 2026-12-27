@@ -113,7 +113,7 @@ export function Carteiras() {
       {aberto && <VerAtivo key={aberto.id} f={f} ativo={aberto} fechar={() => setVer('')} />}
       {novo && <FormAtivo ativo={{ carteiraId: novo }} fechar={() => setNovo('')} />}
       {carteira && <Folha titulo={carteira.id ? 'Editar carteira' : 'Nova carteira'} fechar={() => setCarteira(null)}>
-        <Formulario inicial={carteira as Record<string, unknown>} campos={[{ n: 'nome', r: 'Nome', obrig: true }, { n: 'tipo', r: 'Tipo', dica: 'ETF, ações, PPR…' }, { n: 'cashback', r: 'É de cashback (não conta como investimento do mês)', t: 'sim' }]}
+        <Formulario inicial={carteira as Record<string, unknown>} campos={[{ n: 'nome', r: 'Nome', obrig: true }, { n: 'tipo', r: 'Tipo', dica: 'ETF, ações, PPR…' }, { n: 'cashback', r: 'É de cashback', t: 'sim' }]}
           gravar={(v) => (carteira.id ? alterar('carteiras', carteira.id, v as Partial<Carteira>) : criar('carteiras', v as unknown as Carteira))}
           apagar={carteira.id && !f.ativos.some((a) => a.carteiraId === carteira.id) ? () => apagar('carteiras', carteira.id!) : undefined} />
       </Folha>}

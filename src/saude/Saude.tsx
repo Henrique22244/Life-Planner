@@ -53,10 +53,10 @@ function Painel() {
         </div>
         <Cartao titulo="Fadiga muscular" icone="saude"><Corpo fadiga={f} /></Cartao>
         <div className="lado">
-          <Cartao titulo={nomeMes(d.slice(0, 7))} lado={<span className="nota">consistência</span>}><QuadradosMes mes={d.slice(0, 7)} /></Cartao>
+          <Cartao titulo={nomeMes(d.slice(0, 7))}><QuadradosMes mes={d.slice(0, 7)} /></Cartao>
           <Cartao titulo="Hábitos de hoje"><ListaHabitos data={d} /></Cartao>
         </div>
-        <Cartao titulo="Séries por músculo, esta semana">{musculos.length ? <BarrasH itens={musculos} formato={(v) => num(v)} /> : <p className="nota">Aparece depois do primeiro treino da semana.</p>}</Cartao>
+        <Cartao titulo="Séries por músculo, esta semana">{musculos.length ? <BarrasH itens={musculos} formato={(v) => num(v)} /> : <p className="nota">Sem treinos esta semana.</p>}</Cartao>
         <Cartao titulo="Treinos por semana"><Grafico tipo="colunas" rotulos={semanas.map(dataCurta)} formato={(v) => num(v, 0)} alvo={{ nome: 'Mínimo', valor: metas.treinosMin }}
           series={[{ nome: 'Ginásio', cor: 'var(--saude)', valores: feitos.map((x) => x.ginasio) }, { nome: 'Cardio', cor: 'var(--viagens)', valores: feitos.map((x) => x.cardio) }]} /></Cartao>
         <Cartao titulo="Sono, últimas 2 semanas"><Grafico tipo="linha" rotulos={noites.map(dataCurta)} formato={(v) => `${num(v, 2)} h`} alvo={{ nome: 'Meta', valor: metas.sono }} series={[{ nome: 'Sono', cor: 'var(--planeador)', valores: noites.map((x) => sono.get(x) ?? null) }]} /></Cartao>

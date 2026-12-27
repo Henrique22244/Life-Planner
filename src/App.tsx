@@ -45,7 +45,7 @@ export function App() {
   const ligacoes = AREAS.map(([a, nome, icone]) => <a key={a} href={`#/${a}`} aria-current={a === area ? 'page' : undefined}><Icone nome={icone} tamanho={22} />{nome}</a>)
   return (
     <div className="app" data-area={area || 'planeador'}>
-      <nav className="lateral" aria-label="Áreas"><div className="marca"><img src="./icone.svg" width="30" height="30" alt="" />Vida</div>{ligacoes}<a className="fim" href="#/definicoes" aria-current={area === 'definicoes' ? 'page' : undefined}><Icone nome="definicoes" tamanho={22} />Definições</a></nav>
+      <nav className="lateral" aria-label="Áreas"><div className="marca"><img src="./icone.svg" width="30" height="30" alt="" />Life Planner</div>{ligacoes}<a className="fim" href="#/definicoes" aria-current={area === 'definicoes' ? 'page' : undefined}><Icone nome="definicoes" tamanho={22} />Definições</a></nav>
       <main className="conteudo">
         <Atualizacao />
         <Seguranca key={`${area}/${secao}`}>

@@ -16,11 +16,11 @@ export function FecharMes({ mes, fechar }: { mes: string; fechar: () => void }) 
   // A chave refaz o formulário quando os dados acabam de ser lidos; sem ela, as carteiras ficavam a 0.
   return (
     <Folha titulo={`Fechar ${nomeMes(mes)}`} fechar={fechar}>
-      <p className="nota" style={{ marginBottom: 14 }}>Valor atual das carteiras: {eur(agora)}.{!recente && ' Este mês já passou há mais tempo: escreve o valor que tinham nessa altura.'}</p>
+      <p className="nota" style={{ marginBottom: 14 }}>Valor atual das carteiras: {eur(agora)}.</p>
       <Formulario key={`${atual?.updatedAt}|${agora}`} inicial={{ conta: atual?.conta, posicoes: atual?.posicoes ?? (recente ? agora : null), patrimonioManual: atual?.patrimonioManual, notas: atual?.notas }} campos={[
         { n: 'conta', r: 'Saldo da conta bancária (€)', t: 'numero' },
         { n: 'posicoes', r: 'Valor das carteiras no fim do mês (€)', t: 'numero' },
-        { n: 'patrimonioManual', r: 'Património escrito à mão (só se quiseres substituir a soma)', t: 'numero' },
+        { n: 'patrimonioManual', r: 'Património à mão (substitui a soma)', t: 'numero' },
         { n: 'notas', r: 'Notas', t: 'area' },
       ]} gravar={(v) => criar('meses', { ...v, mes } as unknown as Mes, mes)} />
     </Folha>

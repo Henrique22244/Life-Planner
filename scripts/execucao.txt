@@ -1,0 +1,161 @@
+Supino plano com barra|Barbell_Bench_Press_-_Medium_Grip|Deitado no banco, pés no chão e omoplatas juntas; pega um pouco mais larga que os ombros.|Desce a barra até ao meio do peito, com os cotovelos a cerca de 45° do tronco.|Empurra até esticar os braços, sem levantar a anca do banco.
+Supino plano com halteres|Dumbbell_Bench_Press|Deitado no banco, halteres ao nível do peito e omoplatas juntas.|Empurra para cima até esticar os braços, aproximando os halteres sem bater.|Desce devagar até os cotovelos passarem ligeiramente a linha do banco.
+Supino inclinado com barra|Barbell_Incline_Bench_Press_-_Medium_Grip|Banco inclinado a 30–45°, pés no chão e omoplatas juntas.|Desce a barra até à parte de cima do peito.|Empurra na vertical até esticar os braços.
+Supino inclinado com halteres|Incline_Dumbbell_Press|Banco inclinado a 30–45°, halteres ao lado do peito.|Empurra para cima, aproximando os halteres no topo.|Desce de forma controlada até sentires o peito alongar.
+Supino declinado com barra|Decline_Barbell_Bench_Press|No banco declinado, pés bem presos e pega um pouco mais larga que os ombros.|Desce a barra até à parte de baixo do peito.|Empurra até esticar os braços.
+Supino declinado com halteres|Decline_Dumbbell_Bench_Press|No banco declinado, pés presos e halteres ao lado do peito.|Empurra para cima até esticar os braços.|Desce devagar até aos lados do peito.
+Supino na Smith|Smith_Machine_Bench_Press|Banco plano centrado na máquina, barra alinhada com o meio do peito.|Roda a barra para a soltar e desce até ao peito.|Empurra até esticar os braços e volta a prender no fim da série.
+Supino inclinado na Smith|Smith_Machine_Incline_Bench_Press|Banco inclinado a 30–45° centrado na máquina.|Desce a barra até à parte de cima do peito.|Empurra até esticar os braços.
+Press de peito na máquina|Machine_Bench_Press|Ajusta o banco para as pegas ficarem à altura do meio do peito.|Empurra em frente até quase esticar os braços.|Volta devagar sem deixar os pesos pousarem.
+Press inclinado na máquina|Leverage_Incline_Chest_Press|Costas apoiadas e pegas à altura da parte de cima do peito.|Empurra em frente e para cima.|Volta devagar até sentires o peito alongar.
+Aberturas com halteres|Dumbbell_Flyes|Deitado no banco, halteres por cima do peito e cotovelos ligeiramente fletidos.|Abre os braços em arco até sentires o peito alongar.|Fecha pelo mesmo arco, como num abraço.
+Aberturas inclinadas com halteres|Incline_Dumbbell_Flyes|Banco inclinado, halteres por cima do peito e cotovelos um pouco fletidos.|Abre em arco até à linha do tronco.|Fecha contraindo o peito.
+Aberturas na máquina (peck deck)|Butterfly|Costas no encosto e pegas à altura do peito.|Junta os braços à frente, contraindo o peito.|Abre devagar até sentires o alongamento.
+Cruzamento de cabos|Cable_Crossover|Roldanas altas, um pé à frente e tronco ligeiramente inclinado.|Puxa as pegas para a frente e para baixo até as mãos se encontrarem.|Volta devagar com os cotovelos sempre um pouco fletidos.
+Cruzamento de cabos de baixo para cima|Low_Cable_Crossover|Roldanas baixas, braços ao lado do corpo com as palmas para a frente.|Sobe em arco até as mãos se juntarem à altura do peito.|Desce devagar.
+Flexões|Pushups|Mãos à largura dos ombros e corpo em linha reta dos ombros aos calcanhares.|Desce até o peito quase tocar no chão.|Empurra até esticar os braços sem deixar a anca cair.
+Flexões inclinadas|Incline_Push-Up|Mãos num banco ou barra, pés no chão e corpo em linha reta.|Desce o peito até ao apoio.|Empurra até esticar os braços.
+Flexões com os pés elevados|Push-Ups_With_Feet_Elevated|Pés num banco, mãos no chão à largura dos ombros.|Desce o peito até quase ao chão.|Empurra mantendo o corpo direito.
+Fundos nas paralelas para peito|Dips_-_Chest_Version|Apoiado nas paralelas, inclina o tronco para a frente e afasta um pouco os cotovelos.|Desce até sentires o peito alongar.|Sobe até esticar os braços.
+Pullover com haltere|Bent-Arm_Dumbbell_Pullover|Deitado no banco, segura um haltere com as duas mãos por cima do peito.|Leva-o para trás da cabeça em arco, com os cotovelos um pouco fletidos.|Volta acima do peito sem arquear a lombar.
+Elevações pronadas|Pullups|Pega na barra com as palmas para a frente, mais larga que os ombros.|Baixa as omoplatas e puxa até o queixo passar a barra.|Desce até esticar os braços, sem balanço.
+Elevações supinadas|Chin-Up|Pega com as palmas viradas para ti, à largura dos ombros.|Puxa até o queixo passar a barra.|Desce devagar até ao fim.
+Elevações com pega neutra|V-Bar_Pullup|Pega com as palmas viradas uma para a outra.|Puxa o peito na direção das mãos.|Desce até esticar os braços.
+Elevações assistidas na máquina|-|Escolhe o peso de ajuda e apoia os joelhos na plataforma.|Puxa até o queixo passar a barra.|Desce devagar até esticar os braços.
+Puxada alta à frente|Wide-Grip_Lat_Pulldown|Sentado com as coxas presas, pega larga com as palmas para a frente.|Puxa a barra até ao cimo do peito, levando os cotovelos para baixo.|Volta devagar até esticar os braços.
+Puxada alta com pega fechada|Close-Grip_Front_Lat_Pulldown|Sentado, pega à largura dos ombros ou mais fechada.|Puxa até ao peito sem te deitares para trás.|Volta devagar.
+Puxada alta com pega neutra|V-Bar_Pulldown|Sentado, usa o triângulo com as palmas viradas uma para a outra.|Puxa até ao peito, com os cotovelos junto ao corpo.|Volta até esticar os braços.
+Puxada unilateral no cabo|One_Arm_Lat_Pulldown|Segura a pega com uma mão, braço esticado acima.|Puxa o cotovelo para baixo, junto à anca.|Volta devagar e troca de lado no fim.
+Pulldown de braços esticados|Straight-Arm_Pulldown|De pé frente à roldana alta, braços quase esticados.|Puxa a barra até às coxas sem dobrar os cotovelos.|Volta devagar até à altura dos ombros.
+Remada curvada com barra|Bent_Over_Barbell_Row|Pés à largura da anca, tronco inclinado e costas direitas.|Puxa a barra até ao umbigo, cotovelos junto ao corpo.|Desce sem arredondar as costas.
+Remada curvada supinada|Reverse_Grip_Bent-Over_Rows|Tronco inclinado, pega com as palmas para a frente.|Puxa a barra até ao umbigo.|Desce de forma controlada.
+Remada Pendlay|-|Tronco quase paralelo ao chão, barra pousada no chão.|Puxa de forma explosiva até à parte de baixo do peito.|Volta a pousar a barra entre repetições.
+Remada unilateral com haltere|One-Arm_Dumbbell_Row|Um joelho e a mão do mesmo lado apoiados no banco, costas direitas.|Puxa o haltere até à anca, sem rodar o tronco.|Desce até esticar o braço.
+Remada com halteres apoiado no banco|Dumbbell_Incline_Row|Peito apoiado num banco inclinado, halteres pendurados.|Puxa os cotovelos para trás e junta as omoplatas.|Desce devagar.
+Remada baixa no cabo|Seated_Cable_Rows|Sentado, pés apoiados e joelhos um pouco fletidos.|Puxa a pega até ao abdómen, juntando as omoplatas.|Volta a esticar os braços sem te dobrares pela lombar.
+Remada baixa com pega aberta|Elevated_Cable_Rows|Sentado, pega larga na barra.|Puxa até ao peito com os cotovelos afastados.|Volta devagar.
+Remada na máquina|Leverage_Iso_Row|Peito no apoio e pegas ao alcance com os braços esticados.|Puxa os cotovelos para trás.|Volta sem deixar os ombros caírem para a frente de repente.
+Remada em T|T-Bar_Row_with_Handle|De pé sobre a barra, tronco inclinado e costas direitas.|Puxa a pega até ao peito.|Desce até esticar os braços.
+Remada invertida|Inverted_Row|Deitado por baixo de uma barra baixa, corpo em linha reta e calcanhares no chão.|Puxa o peito até à barra.|Desce devagar.
+Peso morto|Barbell_Deadlift|Barra por cima do meio do pé, pega à largura dos ombros e costas direitas.|Empurra o chão e sobe com a barra junto às pernas.|No topo fica direito, sem te inclinares para trás; desce pelo mesmo caminho.
+Peso morto com barra hexagonal|Trap_Bar_Deadlift|Dentro da barra, pés à largura da anca e peito levantado.|Empurra o chão até esticares joelhos e anca.|Desce de forma controlada.
+Peso morto sumo|Sumo_Deadlift|Pés muito afastados e pontas para fora, mãos por dentro das pernas.|Sobe empurrando os joelhos para fora, com as costas direitas.|Desce junto ao corpo.
+Rack pull|Rack_Pulls|Barra pousada nos apoios à altura dos joelhos.|Estende a anca até ficares direito.|Volta a pousar a barra sem arredondar as costas.
+Hiperextensões lombares|Hyperextensions_Back_Extensions|Coxas no apoio e tornozelos presos.|Desce o tronco dobrando pela anca.|Sobe até o corpo ficar em linha reta, sem passar disso.
+Bom dia com barra|Good_Morning|Barra apoiada no trapézio, joelhos um pouco fletidos.|Leva a anca para trás e inclina o tronco com as costas direitas.|Volta a subir empurrando a anca para a frente.
+Super-homem|-|Deitado de barriga para baixo, braços esticados à frente.|Levanta ao mesmo tempo braços, peito e pernas.|Segura um instante e desce devagar.
+Encolhimentos com barra|Barbell_Shrug|De pé, barra à frente das coxas.|Sobe os ombros na direção das orelhas, com os braços esticados.|Segura um instante e desce.
+Encolhimentos com halteres|Dumbbell_Shrug|De pé, um haltere em cada mão ao lado do corpo.|Sobe os ombros na vertical, sem os rodar.|Desce devagar.
+Encolhimentos na Smith|Smith_Machine_Behind_the_Back_Shrug|Barra da máquina à altura das coxas.|Sobe os ombros o mais possível.|Desce de forma controlada.
+Remada alta com barra|Upright_Barbell_Row|De pé, pega à largura dos ombros.|Puxa a barra junto ao corpo até ao peito, cotovelos acima das mãos.|Desce devagar.
+Remada alta no cabo|Upright_Cable_Row|De frente para a roldana baixa, pega à largura dos ombros.|Puxa até ao peito com os cotovelos a subir.|Volta devagar.
+Face pull|Face_Pull|Roldana à altura da cara, corda com as duas mãos.|Puxa na direção da testa, afastando as mãos e os cotovelos.|Volta devagar.
+Press militar com barra|Standing_Military_Press|De pé, barra à frente dos ombros, glúteos e abdominais contraídos.|Empurra na vertical até esticar os braços, passando a cabeça para a frente.|Desce até ao cimo do peito.
+Press de ombros com halteres sentado|Seated_Dumbbell_Press|Sentado com as costas apoiadas, halteres à altura das orelhas.|Empurra até esticar os braços.|Desce até os cotovelos ficarem abaixo dos ombros.
+Press de ombros com halteres em pé|Standing_Dumbbell_Press|De pé, halteres à altura dos ombros e abdominais contraídos.|Empurra para cima sem arquear a lombar.|Desce devagar.
+Press Arnold|Arnold_Dumbbell_Press|Sentado, halteres à frente dos ombros com as palmas viradas para ti.|Ao subir, roda as mãos até as palmas ficarem para a frente.|Desce fazendo a rotação ao contrário.
+Press de ombros na máquina|Machine_Shoulder_Military_Press|Ajusta o banco para as pegas ficarem à altura dos ombros.|Empurra para cima até quase esticar os braços.|Desce devagar.
+Press de ombros na Smith|Smith_Machine_Overhead_Shoulder_Press|Sentado, barra à frente da cara.|Empurra até esticar os braços.|Desce até ao queixo.
+Push press|Push_Press|De pé, barra à frente dos ombros.|Fletes um pouco os joelhos e estende com força para lançar a barra.|Termina com os braços esticados e desce até aos ombros.
+Elevações laterais com halteres|Side_Lateral_Raise|De pé, halteres ao lado do corpo e cotovelos um pouco fletidos.|Sobe os braços para os lados até à altura dos ombros.|Desce devagar, sem balanço.
+Elevações laterais no cabo|Standing_Low-Pulley_Deltoid_Raise|Roldana baixa do lado contrário ao braço que trabalha.|Sobe o braço para o lado até à altura do ombro.|Desce devagar e troca de lado.
+Elevações laterais na máquina|-|Sentado, braços por dentro dos apoios à altura dos cotovelos.|Sobe os cotovelos para os lados até à altura dos ombros.|Desce devagar.
+Elevações frontais com halteres|Front_Dumbbell_Raise|De pé, halteres à frente das coxas.|Sobe um ou os dois braços em frente até à altura dos ombros.|Desce sem balanço.
+Elevações frontais com disco|Front_Plate_Raise|Segura um disco com as duas mãos à frente das coxas.|Sobe até à altura dos olhos com os braços quase esticados.|Desce devagar.
+Elevações frontais no cabo|Front_Cable_Raise|De costas para a roldana baixa, pega na mão.|Sobe o braço em frente até à altura do ombro.|Volta devagar.
+Pássaro com halteres (deltoide posterior)|Seated_Bent-Over_Rear_Delt_Raise|Sentado ou de pé com o tronco inclinado, halteres por baixo do peito.|Abre os braços para os lados até à altura dos ombros.|Desce devagar.
+Pássaro na máquina (deltoide posterior)|Reverse_Machine_Flyes|De frente para o encosto, pegas à altura dos ombros.|Abre os braços para trás.|Volta devagar.
+Pássaro no cabo (deltoide posterior)|Cable_Rear_Delt_Fly|Cruza os cabos à altura dos ombros.|Abre os braços para os lados e para trás.|Volta de forma controlada.
+Rotação externa no cabo|External_Rotation_with_Cable|Roldana à altura do cotovelo, cotovelo colado ao corpo a 90°.|Roda o antebraço para fora sem afastar o cotovelo.|Volta devagar, com pouco peso.
+Curl de bíceps com barra|Barbell_Curl|De pé, pega à largura dos ombros com as palmas para a frente.|Sobe a barra sem mexer os cotovelos.|Desce até quase esticar os braços.
+Curl com barra EZ|EZ-Bar_Curl|De pé, pega nas curvas da barra.|Sobe até aos ombros com os cotovelos junto ao corpo.|Desce devagar.
+Curl alternado com halteres|Dumbbell_Alternate_Bicep_Curl|De pé, halteres ao lado do corpo.|Sobe um de cada vez, rodando a palma para cima.|Desce devagar antes de subir o outro.
+Curl inclinado com halteres|Incline_Dumbbell_Curl|Sentado num banco inclinado, braços pendurados.|Sobe os halteres sem adiantar os cotovelos.|Desce até esticar bem os braços.
+Curl martelo|Hammer_Curls|De pé, palmas viradas uma para a outra.|Sobe os halteres mantendo a pega neutra.|Desce devagar.
+Curl martelo com corda no cabo|Cable_Hammer_Curls_-_Rope_Attachment|De frente para a roldana baixa, corda com pega neutra.|Sobe as mãos até aos ombros.|Volta devagar.
+Curl concentrado|Concentration_Curls|Sentado, cotovelo apoiado por dentro da coxa.|Sobe o haltere até ao ombro.|Desce até esticar o braço.
+Curl no banco Scott|Preacher_Curl|Braços apoiados no banco, axilas junto ao topo.|Sobe a barra contraindo o bíceps.|Desce devagar sem esticar de repente.
+Curl de bíceps na máquina|Machine_Bicep_Curl|Cotovelos alinhados com o eixo da máquina.|Puxa as pegas até aos ombros.|Volta devagar.
+Curl de bíceps no cabo|Standing_Biceps_Cable_Curl|De frente para a roldana baixa, barra com as palmas para cima.|Sobe sem mexer os cotovelos.|Volta até quase esticar.
+Curl Bayesian no cabo|-|De costas para a roldana baixa, braço ligeiramente atrás do corpo.|Sobe a mão até ao ombro mantendo o cotovelo atrás.|Volta devagar até sentires o bíceps alongar.
+Curl spider|Spider_Curl|Peito num banco inclinado, braços pendurados na vertical.|Sobe os pesos sem mexer os cotovelos.|Desce até esticar.
+Extensão de tríceps com corda|Triceps_Pushdown_-_Rope_Attachment|De pé frente à roldana alta, cotovelos colados ao corpo.|Estende os braços e afasta as pontas da corda no fim.|Volta até os antebraços passarem a horizontal.
+Extensão de tríceps com barra no cabo|Triceps_Pushdown|De pé, pega na barra com os cotovelos junto ao corpo.|Empurra para baixo até esticar os braços.|Volta devagar sem levantar os cotovelos.
+Extensão de tríceps unilateral no cabo|Cable_One_Arm_Tricep_Extension|Uma mão na pega, cotovelo fixo.|Estende o braço por completo.|Volta devagar e troca de lado.
+Extensão de tríceps acima da cabeça no cabo|Cable_Rope_Overhead_Triceps_Extension|De costas para a roldana, corda atrás da cabeça.|Estende os braços para a frente e para cima.|Volta mantendo os cotovelos perto da cabeça.
+Extensão de tríceps acima da cabeça com haltere|Standing_Dumbbell_Triceps_Extension|Segura um haltere com as duas mãos acima da cabeça.|Desce atrás da nuca sem afastar os cotovelos.|Sobe até esticar os braços.
+Tríceps testa com barra EZ|EZ-Bar_Skullcrusher|Deitado, barra por cima do peito com os braços esticados.|Desce a barra até à testa dobrando só os cotovelos.|Volta a esticar.
+Tríceps testa com halteres|Lying_Dumbbell_Tricep_Extension|Deitado, halteres por cima do peito com pega neutra.|Desce junto à cabeça sem mexer os ombros.|Estende os braços.
+Supino com pega fechada|Close-Grip_Barbell_Bench_Press|Deitado, mãos à largura dos ombros.|Desce a barra até à parte de baixo do peito, cotovelos junto ao corpo.|Empurra até esticar.
+Fundos nas paralelas para tríceps|Dips_-_Triceps_Version|Tronco direito e cotovelos junto ao corpo.|Desce até os braços fazerem cerca de 90°.|Sobe até esticar.
+Fundos no banco|Bench_Dips|Mãos na borda do banco, pernas à frente.|Desce a anca dobrando os cotovelos para trás.|Sobe até esticar os braços.
+Fundos na máquina|Dip_Machine|Sentado, mãos nas pegas e cotovelos junto ao corpo.|Empurra para baixo até esticar os braços.|Volta devagar.
+Kickback de tríceps|Tricep_Dumbbell_Kickback|Tronco inclinado, braço colado ao corpo e cotovelo a 90°.|Estende o antebraço para trás.|Volta sem deixar o cotovelo descer.
+Flexões diamante|Push-Ups_-_Close_Triceps_Position|Mãos juntas por baixo do peito, corpo em linha reta.|Desce o peito até às mãos.|Empurra até esticar os braços.
+Curl de punho|Palms-Up_Barbell_Wrist_Curl_Over_A_Bench|Antebraços apoiados no banco, palmas para cima.|Sobe a barra dobrando só os punhos.|Desce devagar até os dedos quase abrirem.
+Curl de punho invertido|Palms-Down_Wrist_Curl_Over_A_Bench|Antebraços apoiados, palmas para baixo.|Sobe a barra dobrando os punhos.|Desce devagar.
+Curl invertido com barra|Reverse_Barbell_Curl|De pé, pega com as palmas para baixo.|Sobe a barra sem mexer os cotovelos.|Desce devagar.
+Passeio do agricultor|Farmers_Walk|Um peso pesado em cada mão, ombros para trás.|Caminha com passos curtos e o tronco direito.|Pousa os pesos dobrando as pernas.
+Suspensão na barra|-|Pega na barra com os braços esticados.|Mantém os ombros ativos e o abdómen contraído.|Aguenta o tempo definido.
+Agachamento livre com barra|Barbell_Squat|Barra apoiada no trapézio, pés à largura dos ombros.|Desce com a anca para trás e os joelhos na direção dos pés.|Sobe empurrando o chão, sem levantar os calcanhares.
+Agachamento frontal|Front_Barbell_Squat|Barra à frente dos ombros com os cotovelos altos.|Desce com o tronco direito.|Sobe mantendo os cotovelos levantados.
+Agachamento na Smith|Smith_Machine_Squat|Barra no trapézio, pés ligeiramente à frente.|Desce até as coxas ficarem paralelas ao chão.|Sobe e prende a barra no fim da série.
+Agachamento hack na máquina|Hack_Squat|Costas no apoio, pés à largura dos ombros na plataforma.|Solta a trava e desce até cerca de 90°.|Empurra sem bloquear os joelhos com força.
+Agachamento goblet|Goblet_Squat|Segura um haltere junto ao peito.|Desce entre as pernas com o tronco direito.|Sobe empurrando pelos calcanhares.
+Agachamento pendular|-|Ombros nos apoios e pés ao meio da plataforma.|Solta a trava e desce de forma controlada.|Empurra até quase esticar as pernas.
+Agachamento búlgaro|Split_Squat_with_Dumbbells|Peito do pé de trás num banco, o da frente bem adiantado.|Desce o joelho de trás na direção do chão.|Sobe empurrando com a perna da frente.
+Agachamento com peso do corpo|Bodyweight_Squat|Pés à largura dos ombros, braços à frente.|Desce como para te sentares, com o peito levantado.|Sobe até esticar a anca.
+Agachamento sumo com haltere|Plie_Dumbbell_Squat|Pés muito afastados e pontas para fora, haltere entre as pernas.|Desce com os joelhos a seguir os pés.|Sobe apertando os glúteos.
+Prensa de pernas|Leg_Press|Costas bem apoiadas e pés à largura da anca na plataforma.|Desce até os joelhos fazerem cerca de 90°.|Empurra sem bloquear os joelhos.
+Prensa de pernas unilateral|-|Um pé ao meio da plataforma, o outro pousado no chão.|Desce até cerca de 90°.|Empurra sem rodar a anca e troca de perna.
+Extensão de pernas|Leg_Extensions|Joelhos alinhados com o eixo, rolo por cima dos tornozelos.|Estica as pernas e contrai os quadríceps.|Desce devagar.
+Lunges a andar|Bodyweight_Walking_Lunge|De pé, halteres ao lado do corpo.|Dá um passo em frente e desce o joelho de trás quase ao chão.|Sobe e avança com a outra perna.
+Lunges para trás|Dumbbell_Rear_Lunge|De pé, halteres ao lado do corpo.|Dá um passo atrás e desce o joelho.|Volta à posição inicial empurrando com a perna da frente.
+Lunges com barra|Barbell_Lunge|Barra apoiada no trapézio.|Dá um passo em frente e desce na vertical.|Empurra para voltar.
+Subida ao banco|Dumbbell_Step_Ups|Um pé inteiro em cima do banco.|Sobe com a força dessa perna, sem impulso da de baixo.|Desce devagar.
+Agachamento sissy|Weighted_Sissy_Squat|De pé, segura-te a um apoio e levanta os calcanhares.|Dobra os joelhos inclinando o tronco para trás em linha com as coxas.|Volta contraindo os quadríceps.
+Cadeira na parede|-|Costas na parede e pés um passo à frente.|Desce até os joelhos fazerem 90°.|Aguenta o tempo definido.
+Peso morto romeno com barra|Romanian_Deadlift|De pé com a barra nas mãos, joelhos um pouco fletidos.|Leva a anca para trás com as costas direitas e a barra junto às pernas.|Sobe quando sentires os posteriores alongados.
+Peso morto romeno com halteres|Stiff-Legged_Dumbbell_Deadlift|Halteres à frente das coxas, joelhos um pouco fletidos.|Inclina o tronco levando a anca para trás.|Sobe apertando os glúteos.
+Peso morto romeno unilateral|Kettlebell_One-Legged_Deadlift|Apoiado numa perna, peso na mão contrária.|Inclina o tronco e leva a outra perna para trás.|Volta a ficar direito sem rodar a anca.
+Flexão de pernas deitado|Lying_Leg_Curls|Deitado de barriga para baixo, rolo acima dos calcanhares.|Puxa os calcanhares na direção dos glúteos.|Desce devagar sem levantar a anca.
+Flexão de pernas sentado|Seated_Leg_Curl|Sentado, joelhos no eixo e coxas presas.|Puxa os calcanhares para baixo e para trás.|Volta devagar.
+Flexão de pernas em pé|Standing_Leg_Curl|De pé com o rolo atrás do tornozelo.|Dobra o joelho até onde conseguires.|Desce devagar e troca de perna.
+Curl nórdico|Natural_Glute_Ham_Raise|De joelhos, com os tornozelos presos.|Desce o corpo em linha reta, o mais devagar que conseguires.|Apoia as mãos no fim e volta a subir.
+Hip thrust com barra|Barbell_Hip_Thrust|Omoplatas num banco, barra sobre a anca e pés no chão.|Sobe a anca até o tronco ficar paralelo ao chão.|Aperta os glúteos no topo e desce devagar.
+Hip thrust na máquina|-|Costas no apoio e cinto ou almofada sobre a anca.|Sobe a anca até esticar.|Segura um instante e desce.
+Ponte de glúteos|Butt_Lift_Bridge|Deitado de costas, joelhos fletidos e pés no chão.|Sobe a anca até alinhar com os joelhos e os ombros.|Desce devagar.
+Kickback de glúteos no cabo|One-Legged_Cable_Kickback|Tornozeleira na roldana baixa, mãos apoiadas na estrutura.|Leva a perna para trás sem arquear a lombar.|Volta devagar.
+Pull-through no cabo|Pull_Through|De costas para a roldana baixa, corda entre as pernas.|Leva a anca para trás com as costas direitas.|Empurra a anca para a frente até ficares direito.
+Balanço com kettlebell|One-Arm_Kettlebell_Swings|Pés afastados, kettlebell à frente e costas direitas.|Leva-o entre as pernas e projeta a anca para a frente.|Deixa-o subir até ao peito e volta a descer com a anca para trás.
+Adução de ancas na máquina|Thigh_Adductor|Sentado, pernas abertas com os apoios por dentro dos joelhos.|Junta as pernas.|Abre devagar.
+Adução de ancas no cabo|Cable_Hip_Adduction|Tornozeleira na perna mais perto da roldana.|Puxa a perna para dentro, à frente da outra.|Volta devagar.
+Abdução de ancas na máquina|Thigh_Abductor|Sentado, apoios por fora dos joelhos.|Afasta as pernas contra a resistência.|Fecha devagar.
+Abdução de ancas no cabo|-|De lado para a roldana baixa, tornozeleira na perna de fora.|Afasta a perna para o lado sem inclinar o tronco.|Volta devagar.
+Passos laterais com elástico|Monster_Walk|Elástico acima dos joelhos ou nos tornozelos, meio agachado.|Dá passos para o lado mantendo a tensão.|Não deixes os joelhos irem para dentro.
+Elevação de gémeos em pé|Standing_Calf_Raises|Ombros nos apoios, ponta dos pés no degrau.|Sobe o mais alto possível.|Desce até sentires os gémeos alongar.
+Elevação de gémeos sentado|Seated_Calf_Raise|Sentado, apoio sobre os joelhos e ponta dos pés no degrau.|Sobe os calcanhares.|Desce devagar até ao fundo.
+Elevação de gémeos na prensa|Calf_Press_On_The_Leg_Press_Machine|Ponta dos pés na borda da plataforma, pernas quase esticadas.|Empurra com a ponta dos pés.|Volta devagar.
+Elevação de gémeos com halteres|Standing_Dumbbell_Calf_Raise|De pé num degrau, um haltere em cada mão.|Sobe para a ponta dos pés.|Desce até abaixo do degrau.
+Elevação de gémeos unilateral|-|Um pé na borda de um degrau, mão num apoio.|Sobe o calcanhar o mais possível.|Desce devagar e troca de perna.
+Abdominal crunch|Crunches|Deitado de costas, joelhos fletidos e mãos junto à cabeça.|Levanta as omoplatas do chão, aproximando as costelas da anca.|Desce devagar sem puxar o pescoço.
+Crunch no cabo|Cable_Crunch|De joelhos frente à roldana alta, corda junto à cabeça.|Enrola o tronco para baixo com o abdómen.|Volta devagar sem mexer a anca.
+Crunch na máquina|Ab_Crunch_Machine|Sentado, pés presos e mãos nas pegas.|Enrola o tronco para a frente.|Volta devagar.
+Crunch no banco declinado|Decline_Crunch|Pés presos no banco declinado.|Sobe o tronco enrolando as costas.|Desce de forma controlada.
+Elevação de pernas suspenso|Hanging_Leg_Raise|Pendurado na barra, sem balanço.|Sobe as pernas até à altura da anca ou mais.|Desce devagar.
+Elevação de joelhos suspenso|Knee_Hip_Raise_On_Parallel_Bars|Apoiado nas paralelas ou pendurado, corpo parado.|Puxa os joelhos para o peito enrolando a bacia.|Desce devagar.
+Elevação de pernas deitado|Flat_Bench_Lying_Leg_Raise|Deitado, mãos junto à anca e pernas esticadas.|Sobe as pernas até à vertical.|Desce sem deixar a lombar levantar.
+Prancha|Plank|Antebraços no chão, cotovelos por baixo dos ombros.|Mantém o corpo em linha reta, com abdómen e glúteos contraídos.|Aguenta o tempo definido sem prender a respiração.
+Roda abdominal|Ab_Roller|De joelhos, mãos na roda.|Rola para a frente sem deixar a lombar cair.|Volta puxando com o abdómen.
+Dead bug|Dead_Bug|Deitado, braços para cima e joelhos a 90°.|Estende o braço e a perna contrários sem descolar a lombar.|Volta e troca de lado.
+Escalador|Mountain_Climbers|Posição de flexão, corpo em linha.|Leva um joelho ao peito e troca de perna depressa.|Mantém a anca baixa.
+Prancha lateral|Side_Bridge|De lado, apoiado no antebraço.|Sobe a anca até o corpo ficar em linha reta.|Aguenta e troca de lado.
+Rotação russa|Russian_Twist|Sentado com o tronco inclinado para trás e joelhos fletidos.|Roda o tronco para um lado e para o outro.|Acompanha as mãos com os ombros.
+Woodchopper no cabo|Standing_Cable_Wood_Chop|De lado para a roldana alta, pega com as duas mãos.|Puxa em diagonal até à anca contrária, rodando o tronco.|Volta devagar e troca de lado.
+Press Pallof|Pallof_Press|De lado para o cabo à altura do peito, pega junto ao peito.|Estica os braços em frente sem deixar o tronco rodar.|Volta ao peito e troca de lado no fim.
+Inclinação lateral com haltere|Dumbbell_Side_Bend|De pé, um haltere numa mão.|Inclina o tronco para o lado do haltere.|Volta a subir contraindo o lado contrário.
+Bicicleta abdominal|Air_Bike|Deitado, mãos junto à cabeça e pernas no ar.|Leva o cotovelo ao joelho contrário enquanto estendes a outra perna.|Alterna sem puxar o pescoço.
+Burpees|-|De pé, agacha e apoia as mãos no chão.|Salta com os pés para trás, faz uma flexão e volta a juntá-los.|Levanta-te e salta.
+Thruster com barra|-|Barra à frente dos ombros, pés à largura dos ombros.|Faz um agachamento completo.|Sobe com força e empurra a barra acima da cabeça.
+Power clean|Power_Clean|Barra no chão junto às canelas, costas direitas.|Puxa com pernas e anca e acelera junto ao corpo.|Recebe a barra nos ombros com os cotovelos à frente.
+Salto para a caixa|Front_Box_Jump|De frente para a caixa, pés à largura da anca.|Balança os braços e salta, aterrando com os joelhos fletidos.|Fica direito e desce a andar.

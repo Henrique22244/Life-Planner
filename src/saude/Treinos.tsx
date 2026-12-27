@@ -25,6 +25,7 @@ function EditarPlano({ plano, fechar }: { plano: Plano | null; fechar: () => voi
   const [itens, setItens] = useState<ItemPlano[]>(plano?.itens ?? [])
   const [escolher, setEscolher] = useState(false)
   const [erro, setErro] = useState('')
+  const [confirma, setConfirma] = useState(false)
   const mudar = (i: number, m: Partial<ItemPlano>) => setItens(itens.map((x, k) => (k === i ? { ...x, ...m } : x)))
   const mover = (i: number, d: number) => { const n = [...itens]; const [x] = n.splice(i, 1); n.splice(i + d, 0, x!); setItens(n) }
   async function guardar() {
@@ -55,7 +56,7 @@ function EditarPlano({ plano, fechar }: { plano: Plano | null; fechar: () => voi
         <button type="button" className="bt" onClick={() => setEscolher(true)}><Icone nome="mais" />Juntar exercício</button>
         {erro && <p className="erro" role="alert">{erro}</p>}
         <div className="linha"><button type="button" className="bt ouro cresce" onClick={guardar}>Guardar plano</button>
-          {plano && <button type="button" className="bt perigo" onClick={async () => { await apagar('planos', plano.id); fechar() }}>Apagar</button>}</div>
+          {plano && <button type="button" className="bt perigo" onClick={async () => { if (!confirma) return setConfirma(true); await apagar('planos', plano.id); fechar() }}>{confirma ? 'Confirmar' : 'Apagar'}</button>}</div>
       </div>
     </Folha>
   )
@@ -91,12 +92,12 @@ export function Treinos() {
           {planos.length ? <ul className="lista">{planos.map((p) => (
             <li key={p.id}><button className="toque" onClick={() => setPlano(p)}><strong>{p.nome}</strong><span>{p.itens.map((i) => bib.get(i.exercicioId)?.nome).filter(Boolean).join(', ')}</span></button>
               <button className="bt ouro mini" disabled={!!aDecorrer} onClick={() => iniciarTreino(p, treinos)}>Iniciar</button></li>
-          ))}</ul> : <Vazio texto="Cria um plano com os teus exercícios, séries e cargas. Depois é só tocar em Iniciar." />}
+          ))}</ul> : <Vazio texto="Sem planos." />}
         </Cartao>
         <Cartao titulo="Histórico" lado={<span className="nota">{feitos.length}</span>}>
           {feitos.length ? <ul className="lista">{feitos.slice(0, 40).map((t) => (
             <li key={t.id}><button className="toque" onClick={() => setVer(t)}><strong>{t.nome}</strong><span>{dataLonga(diaTreino(t))} · {duracao(segundos(t, 0))} · {totalSeries(t)} {totalSeries(t) === 1 ? 'série' : 'séries'}</span></button></li>
-          ))}</ul> : <Vazio texto="Os treinos terminados aparecem aqui." />}
+          ))}</ul> : <Vazio texto="Sem treinos." />}
         </Cartao>
       </div>
       {plano !== undefined && <EditarPlano plano={plano} fechar={() => setPlano(undefined)} />}

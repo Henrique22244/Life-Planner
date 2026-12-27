@@ -60,10 +60,10 @@ export function totais(d: DadosFinancas, periodo: string): TotaisMes {
   }
 }
 
-export function porCategoria(movs: Movimento[], campo: 'categoria' | 'origem' = 'categoria'): { nome: string; valor: number }[] {
+export function porCategoria(movs: Movimento[]): { nome: string; valor: number }[] {
   const m = new Map<string, number>()
   for (const x of movs) {
-    const k = x[campo] || 'Sem indicação'
+    const k = x.categoria || 'Sem indicação'
     m.set(k, (m.get(k) ?? 0) + x.valor)
   }
   return [...m].map(([nome, valor]) => ({ nome, valor })).sort((a, b) => b.valor - a.valor)

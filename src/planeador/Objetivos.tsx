@@ -75,10 +75,10 @@ export function Objetivos() {
   const doAno = objetivos.filter((o) => o.trimestre === 0)
   return (
     <>
-      <Cabeca titulo="Objetivos 2027" sub="Os financeiros leem o património e os de saúde leem os treinos e as medidas.">
+      <Cabeca titulo="Objetivos 2027">
         <button className="bt ouro" onClick={() => setEditar({})}><Icone nome="mais" />Objetivo</button>
       </Cabeca>
-      {doAno.length === 0 && <Cartao><Vazio texto="Ainda não há objetivos do ano. Cria o primeiro ou importa os teus dados em Definições." /></Cartao>}
+      {doAno.length === 0 && <Cartao><Vazio texto="Sem objetivos." /></Cartao>}
       <div className="grelha g3">{areasDe(doAno, fontes).map(({ area, meus, media }) => (
         <Cartao key={area}>
           <div className="linha" style={{ marginBottom: 12 }}><Anel valor={media} tamanho={58} /><div><h2>{area}</h2><p className="nota">{meus.length} {meus.length === 1 ? 'objetivo' : 'objetivos'}</p></div></div>
@@ -90,7 +90,7 @@ export function Objetivos() {
         <Cartao key={n} titulo={nome} lado={<button className="bt mini icone" aria-label={`Novo objetivo em ${nome}`} onClick={() => setEditar({ trimestre: Number(n) })}><Icone nome="mais" tamanho={16} /></button>}>
           {objetivos.some((o) => o.trimestre === Number(n))
             ? <ul className="lista">{objetivos.filter((o) => o.trimestre === Number(n)).sort((a, b) => a.prazo.localeCompare(b.prazo)).map((o) => <LinhaObjetivo key={o.id} o={o} fontes={fontes} abrir={() => setEditar(o)} />)}</ul>
-            : <Vazio texto="Escolhe até 3 objetivos leves." />}
+            : <Vazio texto="Sem objetivos." />}
         </Cartao>
       ))}</div>
       <div className="grelha" style={{ marginTop: 16 }}>
@@ -99,7 +99,7 @@ export function Objetivos() {
             <li key={m.id}><Visto feito={m.feito} rotulo={`${m.titulo} feito`} mudar={() => alterar('marcos', m.id, { feito: !m.feito })} />
               <button className="toque" onClick={() => setMarco(m)}><strong className={m.feito ? 'feito' : ''}>{m.titulo}</strong><span>{[m.area, m.data && dataCompleta(m.data)].filter(Boolean).join(' · ')}</span></button>
               {!m.feito && m.data && <span className="etiqueta">{faltam(m.data)}</span>}</li>
-          ))}</ul> : <Vazio texto="Sem marcos. São datas que mostram que estás no caminho." />}
+          ))}</ul> : <Vazio texto="Sem marcos." />}
         </Cartao>
       </div>
       {editar && <EditarObjetivo objetivo={editar} fechar={() => setEditar(null)} />}

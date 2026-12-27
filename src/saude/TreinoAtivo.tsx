@@ -5,6 +5,8 @@ import type { ItemTreino, Serie, TipoSerie, Treino } from '../base/tipos'
 import { Icone } from '../ui/icones'
 import { Cabeca, Cartao, Folha, ir, useAgora, useVivos, Vazio } from '../ui/ui'
 import { recordes, segundos, totalSeries, ultimaVez, volume } from './calculo'
+import type { Exercicio } from './biblioteca'
+import { Execucao, Miniatura } from './Execucao'
 import { Escolher, useBiblioteca } from './Exercicios'
 import './treino.css'
 
@@ -76,6 +78,7 @@ export function TreinoAtivo() {
   const [ate, setAte] = useState(() => Number(localStorage.getItem(DESCANSO)) || 0)
   const [escolher, setEscolher] = useState(false)
   const [terminar, setTerminar] = useState(false)
+  const [ver, setVer] = useState<Exercicio | null>(null)
   const [acabado, setAcabado] = useState<string | null>(null)
 
   const mudarDescanso = (t: number) => { setAte(t); localStorage.setItem(DESCANSO, String(t)) }
@@ -116,7 +119,7 @@ export function TreinoAtivo() {
         const antes = ultimaVez(treinos, item.exercicioId)
         return (
           <Cartao key={`${item.exercicioId}${k}`}>
-            <header><h2>{bib.get(item.exercicioId)?.nome ?? 'Exercício apagado'}</h2>
+            <header><button className="linha ver-exercicio" aria-label={`Como fazer ${bib.get(item.exercicioId)?.nome ?? ''}`} onClick={() => setVer(bib.get(item.exercicioId) ?? null)}><Miniatura id={item.exercicioId} /><h2>{bib.get(item.exercicioId)?.nome ?? 'Exercício apagado'}</h2></button>
               <button className="bt mini icone" aria-label="Tirar exercício" onClick={() => mudarItens((is) => is.filter((_, i) => i !== k))}><Icone nome="lixo" tamanho={16} /></button></header>
             <div className="series">
               <span>Série</span><span>Anterior</span><span>kg</span><span>Reps</span><span />
@@ -133,7 +136,7 @@ export function TreinoAtivo() {
             <div className="linha entre" style={{ marginTop: 12 }}>
               <div className="acoes"><button className="bt mini" onClick={() => mudarItem(k, (i) => ({ ...i, series: [...i.series, { tipo: 'Normal', kg: i.series.at(-1)?.kg ?? 0, reps: i.series.at(-1)?.reps ?? 10, feita: false }] }))}>+ série</button>
                 {item.series.length > 1 && <button className="bt mini" onClick={() => mudarItem(k, (i) => ({ ...i, series: i.series.slice(0, -1) }))}>− série</button>}</div>
-              <label className="linha nota" style={{ gap: 6 }}><Icone nome="relogio" tamanho={16} /><select className="simples mini" aria-label="Descanso" value={item.descanso} onChange={(e) => mudarItem(k, (i) => ({ ...i, descanso: Number(e.target.value) }))}>
+              <label className="linha nota" style={{ gap: 6 }}><Icone nome="relogio" tamanho={16} /><select className="simples mini" aria-label="Descanso" value={item.descanso} onChange={(e) => { const descanso = Number(e.target.value); mudarItem(k, (i) => ({ ...i, descanso })) }}>
                 {[...new Set([0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, item.descanso])].sort((a, b) => a - b).map((n) => <option key={n} value={n}>{n ? duracao(n) : 'Sem descanso'}</option>)}</select></label>
             </div>
           </Cartao>
@@ -146,6 +149,7 @@ export function TreinoAtivo() {
         mudarItens((is) => [...is, { exercicioId: e.id, descanso: 90, series: Array.from({ length: 3 }, () => ({ tipo: 'Normal' as const, kg: antes?.kg ?? 0, reps: antes?.reps ?? 10, feita: false })) }])
         setEscolher(false)
       }} /></Folha>}
+      {ver && <Folha titulo={ver.nome} fechar={() => setVer(null)}><Execucao exercicio={ver} /></Folha>}
       {terminar && <Folha titulo="Terminar treino?" fechar={() => setTerminar(false)}>
         <div className="pilha">
           <p className="nota">{feitas ? `${feitas === 1 ? '1 série feita' : `${feitas} séries feitas`}.${feitas < todas ? ' As que estão por fazer não ficam registadas.' : ''}` : 'Ainda não marcaste nenhuma série.'}</p>

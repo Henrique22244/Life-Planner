@@ -28,10 +28,7 @@ export function Prioridades({ data, sugestoes = [] }: { data: string; sugestoes?
     <div className="pilha">
       <ol className="pilha">{CHAVES.map((c, i) => <Linha key={c} data={data} chave={c} n={i + 1} texto={textos[i]!} feito={diario.get(c)?.numero === 1} />)}</ol>
       {livre && porUsar.length > 0 && (
-        <div className="pilha">
-          <p className="nota">Sugestões, por prazo e prioridade:</p>
-          <div className="fichas">{porUsar.map((s) => <button key={s} onClick={() => guardarDiario(data, livre, { texto: s })}>{s}</button>)}</div>
-        </div>
+        <div className="fichas">{porUsar.map((s) => <button key={s} onClick={() => guardarDiario(data, livre, { texto: s })}>{s}</button>)}</div>
       )}
     </div>
   )

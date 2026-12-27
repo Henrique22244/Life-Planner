@@ -44,7 +44,7 @@ export function Viagens({ id }: { id?: string }) {
       {futuras.length ? futuras.map((v) => <CartaoViagem key={v.id} v={v} />) : <Cartao><Vazio texto="Sem viagens marcadas." /></Cartao>}</div>
       </div>
       <h2 style={{ margin: '0 0 12px', fontSize: '1.2rem' }}>Já visitei</h2>
-      {feitas.length ? <div className="grelha g3">{feitas.map((v) => <CartaoViagem key={v.id} v={v} />)}</div> : <Cartao><Vazio texto="Marca os sítios onde já estiveste. Pintam-se no mapa e podes juntar fotos." /></Cartao>}
+      {feitas.length ? <div className="grelha g3">{feitas.map((v) => <CartaoViagem key={v.id} v={v} />)}</div> : <Cartao><Vazio texto="Sem viagens." /></Cartao>}
       {nova && <EditarViagem viagem={nova} fechar={() => setNova(null)} />}
     </>
   )

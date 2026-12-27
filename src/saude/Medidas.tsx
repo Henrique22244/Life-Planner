@@ -29,8 +29,8 @@ export function Medidas() {
   const [editar, setEditar] = useState<Partial<Medida> | null>(null)
   return (
     <>
-      <Cabeca titulo="Peso e medidas" sub="No dia 5 de cada mês, nas mesmas condições."><button className="bt ouro" onClick={() => setEditar({ data: hoje() })}>Registar medidas</button></Cabeca>
-      {!medidas.length ? <Cartao><Vazio texto="O primeiro registo é a tua partida para 2027." /></Cartao> : (
+      <Cabeca titulo="Peso e medidas"><button className="bt ouro" onClick={() => setEditar({ data: hoje() })}>Registar medidas</button></Cabeca>
+      {!medidas.length ? <Cartao><Vazio texto="Sem medidas." /></Cartao> : (
         <div className="grelha g3">
           {TIPOS.map(([k, nome, un]) => {
             const ms = medidas.filter((m) => m[k] !== null)

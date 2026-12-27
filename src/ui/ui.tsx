@@ -89,8 +89,9 @@ export function Segmentos({ itens, atual }: { itens: [caminho: string, nome: str
 export function Folha({ titulo, fechar, larga, children }: { titulo: string; fechar: () => void; larga?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { ref.current!.showModal() }, [])
+  // O React propaga o `close` de uma folha aberta por cima desta: só conta o desta.
   return (
-    <dialog ref={ref} className={`folha ${larga ? 'larga' : ''}`} onClose={fechar}
+    <dialog ref={ref} className={`folha ${larga ? 'larga' : ''}`} onClose={(e) => { if (e.target === ref.current) fechar() }}
       onMouseDown={(e) => { if (e.target === ref.current) ref.current!.close() }}>
       <div className="dentro">
         <header><h2>{titulo}</h2><button type="button" className="bt mini icone" aria-label="Fechar" onClick={() => ref.current!.close()}><Icone nome="fechar" /></button></header>

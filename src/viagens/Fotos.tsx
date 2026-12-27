@@ -47,7 +47,7 @@ export function Fotos({ viagemId, aceita }: { viagemId: string; aceita: boolean 
   return (
     <Cartao titulo="Fotos" icone="foto" lado={aceita && <label className="bt mini" style={{ cursor: 'pointer' }}>{espera ? 'A guardar…' : 'Juntar fotos'}<input type="file" accept="image/*" multiple hidden disabled={espera} onChange={(e) => { juntar([...(e.target.files ?? [])]); e.target.value = '' }} /></label>}>
       {fotos.length ? <div className="fotos">{fotos.map((f) => <button key={f.id} aria-label={f.legenda || 'Abrir foto'} onClick={() => setVer(f)}><img src={f.imagem} alt={f.legenda} loading="lazy" /></button>)}</div>
-        : <Vazio texto={aceita ? 'Junta as tuas fotos desta viagem.' : 'As fotos ficam disponíveis depois da viagem, ou quando a marcares como visitada.'} />}
+        : <Vazio texto={aceita ? 'Sem fotos.' : 'Fotos depois da viagem.'} />}
       {ver && <Folha titulo={ver.legenda || 'Foto'} fechar={() => setVer(null)} larga>
         <img className="foto-grande" src={ver.imagem} alt={ver.legenda} />
         <Formulario inicial={{ legenda: ver.legenda }} campos={[{ n: 'legenda', r: 'Legenda' }]} gravar={(v) => alterar('fotos', ver.id, v as Partial<Foto>)} apagar={() => apagar('fotos', ver.id)} />

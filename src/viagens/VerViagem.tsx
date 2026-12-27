@@ -19,7 +19,7 @@ function JuntarPlano({ viagem, data, fechar }: { viagem: Viagem; data: string; f
     <Folha titulo="Acrescentar ao plano" fechar={fechar}>
       <Formulario inicial={{ data }} botao="Acrescentar" campos={[
         { n: 'data', r: 'Dia', t: 'escolha', op: [...dias.map((d, i) => [d, `Dia ${i + 1} · ${dataLonga(d)}`] as const), ['', 'Sem dia marcado']] },
-        { n: 'texto', r: 'Uma atividade por linha. Se tiver hora, escreve-a no início.', t: 'area', obrig: true, dica: '09:30 Museu\n13:00 Almoço no centro\nPasseio junto ao rio' },
+        { n: 'texto', r: 'Atividades (uma por linha)', t: 'area', obrig: true, dica: '09:30 Museu\n13:00 Almoço no centro\nPasseio junto ao rio' },
       ]} gravar={async (v) => {
         const n = Date.now()
         for (const [i, x] of lerPlano(String(v.texto)).entries()) await criar('itensViagem', { viagemId: viagem.id, tipo: 'plano', data: String(v.data), hora: x.hora, texto: x.texto, detalhe: '', feito: false, ordem: n + i })
@@ -54,7 +54,7 @@ export function VerViagem({ viagem: v }: { viagem: Viagem }) {
             <section key={g.d}>
               <div className="linha entre" style={{ marginBottom: 4 }}><div><strong>{g.nome}</strong> <span className="nota">{g.sub}</span></div><button className="bt mini icone" aria-label={`Acrescentar em ${g.nome}`} onClick={() => setJuntar(g.d)}><Icone nome="mais" tamanho={16} /></button></div>
               {g.is.length ? <ul className="lista">{g.is.map((i) => <li key={i.id}><Visto feito={i.feito} rotulo={i.texto} mudar={() => alterar('itensViagem', i.id, { feito: !i.feito })} />
-                <button className="toque" onClick={() => setItem(i)}><strong className={i.feito ? 'feito' : ''}>{i.hora && <span className="numero" style={{ color: 'var(--texto2)' }}>{i.hora} </span>}{i.texto}</strong>{i.detalhe && <span>{i.detalhe}</span>}</button></li>)}</ul> : <p className="nota fraco">Sem plano. Toca em + para acrescentar.</p>}
+                <button className="toque" onClick={() => setItem(i)}><strong className={i.feito ? 'feito' : ''}>{i.hora && <span className="numero" style={{ color: 'var(--texto2)' }}>{i.hora} </span>}{i.texto}</strong>{i.detalhe && <span>{i.detalhe}</span>}</button></li>)}</ul> : <p className="nota fraco">Sem plano.</p>}
             </section>
           ))}</div>
         </Cartao>
@@ -64,7 +64,7 @@ export function VerViagem({ viagem: v }: { viagem: Viagem }) {
             <p className="valor">{eur(total)}{v.orcamento > 0 && <small> de {eur(v.orcamento, 0)}</small>}</p>
             {v.orcamento > 0 && <div style={{ margin: '12px 0' }}><Barra valor={total / v.orcamento} cor={total > v.orcamento ? 'var(--mau)' : undefined} />{total > v.orcamento && <p className="mau nota" style={{ marginTop: 6 }}>{eur(total - v.orcamento)} acima do orçamento</p>}</div>}
             {categorias.length > 1 && <div style={{ margin: '14px 0' }}><BarrasH itens={categorias} formato={(x) => eur(x)} /></div>}
-            <ListaMovimentos movs={gastos} vazio="As despesas daqui aparecem também nas finanças." />
+            <ListaMovimentos movs={gastos} vazio="Sem despesas." />
           </Cartao>
           <Cartao titulo="O que levar" lado={mala.length > 0 && <span className="nota">{mala.filter((m) => m.feito).length} de {mala.length}</span>}>
             <ul className="lista">{mala.map((i) => <li key={i.id}><Visto feito={i.feito} rotulo={i.texto} mudar={() => alterar('itensViagem', i.id, { feito: !i.feito })} /><span className={`cresce ${i.feito ? 'feito' : ''}`}>{i.texto}</span><button className="bt mini icone" aria-label={`Apagar ${i.texto}`} onClick={() => apagar('itensViagem', i.id)}><Icone nome="fechar" tamanho={15} /></button></li>)}</ul>

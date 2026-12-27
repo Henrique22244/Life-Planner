@@ -9,15 +9,31 @@ const GRUPO: Record<string, string> = {
 const estado = (v: number) => (v >= 0.5 ? 'fatigado' : v > 0 ? 'a recuperar' : 'recuperado')
 const cor = (v: number) => (v > 0 ? `color-mix(in oklab, #ff7a3d ${Math.round(25 + v * 75)}%, #2b4a3b)` : '#2b4a3b')
 
-const Lado = ({ partes, fadiga, nome }: { partes: [string, string[]][]; fadiga: Map<string, number>; nome: string }) => (
+const Lado = ({ partes, fadiga, nome, legenda = estado }: { partes: [string, string[]][]; fadiga: Map<string, number>; nome: string; legenda?: (v: number) => string }) => (
   <svg viewBox="0 0 100 200" role="img" aria-label={`Corpo, ${nome}`} style={{ width: '100%', maxHeight: 330 }}>
     {partes.map(([m, pts], i) => {
       const g = GRUPO[m]
       const v = g ? (fadiga.get(g) ?? 0) : 0
-      return <g key={i} fill={g ? cor(v) : '#1f382c'}>{g && <title>{`${g}: ${estado(v)}`}</title>}{pts.map((p) => <polygon key={p} points={p} />)}</g>
+      return <g key={i} fill={g ? cor(v) : '#1f382c'}>{g && <title>{`${g}: ${legenda(v)}`}</title>}{pts.map((p) => <polygon key={p} points={p} />)}</g>
     })}
   </svg>
 )
+
+const papel = (v: number) => (v === 1 ? 'principal' : v ? 'secundário' : 'não trabalha')
+
+/** O mesmo desenho, a mostrar os músculos de um exercício. */
+export function MusculosTrabalhados({ principal, secundarios }: { principal: string; secundarios: string[] }) {
+  const m = new Map([...secundarios.map((s) => [s, 0.35] as const), [principal, 1] as const])
+  return (
+    <>
+      <div className="mosaico2">
+        <Lado partes={corpo.frente as [string, string[]][]} fadiga={m} nome="frente" legenda={papel} />
+        <Lado partes={corpo.costas as [string, string[]][]} fadiga={m} nome="costas" legenda={papel} />
+      </div>
+      <div className="legenda"><span><i style={{ background: cor(1) }} />Principal</span><span><i style={{ background: cor(0.35) }} />Secundário</span></div>
+    </>
+  )
+}
 
 export function Corpo({ fadiga }: { fadiga: Map<string, number> }) {
   const cansados = [...fadiga].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])
@@ -28,7 +44,7 @@ export function Corpo({ fadiga }: { fadiga: Map<string, number> }) {
         <Lado partes={corpo.costas as [string, string[]][]} fadiga={fadiga} nome="costas" />
       </div>
       <div className="legenda"><span><i style={{ background: '#2b4a3b' }} />Recuperado</span><span><i style={{ background: cor(0.25) }} />A recuperar</span><span><i style={{ background: cor(1) }} />Fatigado</span></div>
-      <p className="nota" style={{ marginTop: 8 }}>{cansados.length ? cansados.slice(0, 5).map(([m, v]) => `${m} ${estado(v)}`).join(', ') : 'Todos os músculos recuperados.'} <span className="fraco">Estimativa pelas séries dos últimos 4 dias.</span></p>
+      <p className="nota" style={{ marginTop: 8 }}>{cansados.length ? cansados.slice(0, 5).map(([m, v]) => `${m} ${estado(v)}`).join(', ') : 'Todos os músculos recuperados.'}</p>
     </>
   )
 }

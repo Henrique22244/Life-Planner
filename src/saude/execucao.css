@@ -1,0 +1,7 @@
+.miniatura { flex: none; width: 66px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--sup2); display: grid; place-items: center; }
+.toque.com-imagem { display: flex; align-items: center; gap: 12px; text-align: left; }
+.lista .toque.com-imagem > span:not(.miniatura) { color: inherit; font-size: inherit; min-width: 0; }
+.ver-exercicio { gap: 10px; text-align: left; min-width: 0; }
+.execucao-imagens { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.execucao-imagens img { width: 100%; height: auto; border-radius: 10px; }
+.execucao-passos { margin: 0; padding-left: 20px; list-style: decimal; display: grid; gap: 6px; }

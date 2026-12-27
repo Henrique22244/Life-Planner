@@ -51,7 +51,7 @@ export function Sono({ data }: { data: string }) {
       </svg>
       <input type="range" min="0" max="12" step="0.25" value={h} aria-label="Horas dormidas" onChange={(e) => setH(Number(e.target.value))}
         onPointerUp={guardar} onKeyUp={guardar} onBlur={() => temValor && h !== registado && guardar()} style={{ width: '100%', accentColor: 'var(--ouro)', height: 32 }} />
-      <div className="linha entre"><p className="nota">{!temValor ? 'Arrasta para registar.' : h >= meta ? 'Meta cumprida.' : `Faltaram ${horasMin(meta - h)}. Reduz a carga no treino.`}</p>
+      <div className="linha entre"><p className="nota">{!temValor ? '' : h >= meta ? 'Meta cumprida.' : `Faltaram ${horasMin(meta - h)}.`}</p>
         {!temValor && <button className="bt mini" onClick={guardar}>Foi isto</button>}</div>
     </Cartao>
   )

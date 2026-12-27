@@ -42,7 +42,7 @@ export function Grafico({ tipo, series, rotulos, formato, alvo, altura = 200, de
   const [ref, w] = useLargura()
   const [i, setI] = useState<number | null>(null)
   const todos = series.flatMap((s) => s.valores).filter((v): v is number => v !== null)
-  if (!todos.length) return <p className="nota">Ainda sem dados para mostrar.</p>
+  if (!todos.length) return <p className="nota">Sem dados.</p>
   if (alvo) todos.push(alvo.valor)
   if (deZero || tipo === 'colunas') todos.push(0)
   const eixo = marcas(Math.min(...todos), Math.max(...todos))

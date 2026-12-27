@@ -12,7 +12,7 @@ export const copiaAtrasada = () => { const n = diasSemCopia(); return n === null
 
 /** Exporta tudo: no iPhone abre a partilha, no Windows descarrega o ficheiro. */
 export async function guardarCopia(comFotos: boolean): Promise<boolean> {
-  const nome = `vida-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.json`
+  const nome = `life-planner-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.json`
   const ficheiro = new File([await exportar(comFotos)], nome, { type: 'application/json' })
   let feito = false
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [ficheiro] })) {

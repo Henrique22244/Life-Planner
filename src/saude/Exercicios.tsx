@@ -7,6 +7,7 @@ import { Grafico } from '../ui/graficos'
 import { Icone } from '../ui/icones'
 import { Cabeca, Cartao, Folha, Formulario, useVivos, Vazio } from '../ui/ui'
 import { cargaMaxima, diaTreino, terminados } from './calculo'
+import { Execucao, Miniatura } from './Execucao'
 import { biblioteca, EQUIPAMENTOS, MUSCULOS, procurar, type Exercicio } from './biblioteca'
 
 export function useBiblioteca() {
@@ -36,7 +37,7 @@ export function Escolher({ escolher }: { escolher: (e: Exercicio) => void }) {
       <div className="linha"><input className="entrada" type="search" placeholder="Procurar exercício" aria-label="Procurar exercício" value={texto} onChange={(e) => setTexto(e.target.value)} />
         <select className="simples" aria-label="Músculo" value={musculo} onChange={(e) => setMusculo(e.target.value)}><option value="">Todos</option>{MUSCULOS.map((m) => <option key={m}>{m}</option>)}</select></div>
       {achados.length ? <ul className="lista">{achados.map((e) => (
-        <li key={e.id}><button className="toque" onClick={() => escolher(e)}><strong>{e.nome}</strong><span>{e.musculo} · {e.equipamento}</span></button></li>
+        <li key={e.id}><button type="button" className="toque com-imagem" onClick={() => escolher(e)}><Miniatura id={e.id} /><span><strong>{e.nome}</strong><span>{e.musculo} · {e.equipamento}</span></span></button></li>
       ))}</ul> : <Vazio texto="Nenhum exercício com esse nome." />}
       <button className="bt" onClick={() => setNovo(true)}><Icone nome="mais" />Criar exercício</button>
       {novo && <NovoExercicio nome={achados.length ? '' : texto} fechar={() => setNovo(false)} criado={escolher} />}
@@ -46,17 +47,19 @@ export function Escolher({ escolher }: { escolher: (e: Exercicio) => void }) {
 
 export function Exercicios() {
   const [aberto, setAberto] = useState<Exercicio | null>(null)
+  const [confirma, setConfirma] = useState(false)
   const treinos = terminados(useVivos('treinos'))
   const proprios = new Set(useVivos('exercicios').map((e) => e.id))
   const historia = aberto ? [...treinos].reverse().map((t) => ({ dia: diaTreino(t), kg: cargaMaxima(t, aberto.id) })).filter((x) => x.kg > 0) : []
   return (
     <>
-      <Cabeca titulo="Exercícios" sub="Toca num exercício para veres a evolução da carga." />
+      <Cabeca titulo="Exercícios" />
       <Cartao><Escolher escolher={setAberto} /></Cartao>
-      {aberto && <Folha titulo={aberto.nome} fechar={() => setAberto(null)}>
-        <p className="nota" style={{ marginBottom: 14 }}>{[aberto.musculo, ...aberto.secundarios].join(', ')} · {aberto.equipamento}</p>
+      {aberto && <Folha titulo={aberto.nome} fechar={() => { setAberto(null); setConfirma(false) }}>
+        <Execucao exercicio={aberto} />
+        <h2 style={{ margin: '18px 0 8px' }}>Carga máxima</h2>
         {historia.length ? <Grafico tipo="linha" rotulos={historia.map((h) => dataCurta(h.dia))} formato={(v) => `${num(v)} kg`} series={[{ nome: 'Carga máxima', cor: 'var(--saude)', valores: historia.map((h) => h.kg) }]} /> : <Vazio texto="Ainda não fizeste este exercício com carga." />}
-        {proprios.has(aberto.id) && <button className="bt perigo" style={{ marginTop: 14 }} onClick={() => { apagar('exercicios', aberto.id); setAberto(null) }}>Apagar exercício</button>}
+        {proprios.has(aberto.id) && <button className="bt perigo" style={{ marginTop: 14 }} onClick={() => { if (!confirma) return setConfirma(true); apagar('exercicios', aberto.id); setConfirma(false); setAberto(null) }}>{confirma ? 'Confirmar' : 'Apagar exercício'}</button>}
       </Folha>}
     </>
   )

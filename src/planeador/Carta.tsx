@@ -9,8 +9,8 @@ export function Carta() {
   const [editar, setEditar] = useState<Partial<Texto> | null>(null)
   return (
     <>
-      <Cabeca titulo="Carta pessoal" sub="O teu porquê, os mínimos e as regras."><button className="bt ouro" onClick={() => setEditar({})}><Icone nome="mais" />Secção</button></Cabeca>
-      {!textos.length && <Cartao><Vazio texto="Escreve porque queres chegar aos teus objetivos." /></Cartao>}
+      <Cabeca titulo="Carta pessoal"><button className="bt ouro" onClick={() => setEditar({})}><Icone nome="mais" />Secção</button></Cabeca>
+      {!textos.length && <Cartao><Vazio texto="Sem texto." /></Cartao>}
       <div className="grelha g2">{textos.map((t) => (
         <Cartao key={t.id} titulo={t.titulo} lado={<button className="bt mini" onClick={() => setEditar(t)}>Editar</button>}><p style={{ whiteSpace: 'pre-wrap' }}>{t.conteudo}</p></Cartao>
       ))}</div>

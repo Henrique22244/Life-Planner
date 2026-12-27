@@ -36,7 +36,7 @@ export function RegistoSemanal() {
   const cronologica = [...lista].reverse().slice(-16)
   return (
     <>
-      <Cabeca titulo="Registo semanal" sub="Ao domingo, 5 minutos. Os treinos contam-se sozinhos."><button className="bt ouro" onClick={() => setEditar(atual)}>Preencher esta semana</button></Cabeca>
+      <Cabeca titulo="Registo semanal"><button className="bt ouro" onClick={() => setEditar(atual)}>Preencher esta semana</button></Cabeca>
       <div className="grelha g3">
         <Cartao titulo="Foco"><p className="valor">{num(s?.foco ?? 0)} <small>de {metaFoco(s, metas)} h</small></p><div style={{ marginTop: 12 }}><Barra valor={(s?.foco ?? 0) / metaFoco(s, metas)} /></div></Cartao>
         <Cartao titulo="Treinos" area="saude"><p className="valor">{t.ginasio + t.cardio} <small>de {metas.treinosAlvo}, mínimo {metas.treinosMin}</small></p><div style={{ marginTop: 12 }}><Barra valor={(t.ginasio + t.cardio) / metas.treinosAlvo} /></div></Cartao>

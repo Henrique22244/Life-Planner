@@ -29,12 +29,12 @@ function EscolherCidades({ cidades, mudar }: { cidades: Cidade[]; mudar: (c: Cid
       {cidades.length > 0 && <div className="cidades-escolhidas">{cidades.map((c, i) => <span key={`${c.nome}${i}`}>{c.nome}<button type="button" aria-label={`Tirar ${c.nome}`} onClick={() => mudar(cidades.filter((_, k) => k !== i))}><Icone nome="fechar" tamanho={15} /></button></span>)}</div>}
       <input className="entrada" type="search" placeholder="Procurar cidade" aria-label="Procurar cidade" value={texto} onChange={(e) => setTexto(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
       {achadas.length > 0 && <ul className="lista">{achadas.map(([n, o, a2, lat, lng]) => <li key={`${o}${lat}`}><button type="button" className="toque" onClick={() => juntar({ nome: n, pais: a2, lat, lng })}><strong>{n}</strong><span>{paises.get(a2) ?? a2}</span></button></li>)}</ul>}
-      {p.length >= 2 && !achadas.length && lista.length > 0 && <p className="nota">Não está na lista. Marca-a no mapa.</p>}
+      {p.length >= 2 && !achadas.length && lista.length > 0 && <p className="nota">Não está na lista.</p>}
       <button type="button" className="bt" onClick={() => setMapa(!mapa)}>{mapa ? 'Fechar mapa' : 'Marcar no mapa'}</button>
       {mapa && <>
         <Mapa visitados={new Set()} marcadores={[...cidades, ...(ponto ? [ponto] : [])].map((c) => ({ ...c, visitada: c !== ponto, viagemId: '' }))} tocar={setPonto} inicial={{ x: cx - 60, y: cy - 40, w: 120 }} />
         {ponto ? <div className="linha"><input ref={nomePonto} className="entrada" placeholder="Nome do sítio" aria-label="Nome do sítio" defaultValue={texto} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
-          <button type="button" className="bt ouro" onClick={() => { const n = nomePonto.current!.value.trim(); if (n) juntar({ ...ponto, nome: n }); else nomePonto.current!.focus() }}>Juntar</button></div> : <p className="nota">Aproxima e toca no sítio.</p>}
+          <button type="button" className="bt ouro" onClick={() => { const n = nomePonto.current!.value.trim(); if (n) juntar({ ...ponto, nome: n }); else nomePonto.current!.focus() }}>Juntar</button></div> : null}
       </>}
     </div>
   )

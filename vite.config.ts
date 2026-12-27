@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon.png', 'icone.svg'],
       manifest: {
-        name: 'Vida',
-        short_name: 'Vida',
+        name: 'Life Planner',
+        short_name: 'Life Planner',
         description: 'Planeador, saúde, finanças e viagens num só sítio.',
         lang: 'pt-PT',
         display: 'standalone',
@@ -27,7 +27,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,json,woff2}'],
         maximumFileSizeToCacheInBytes: 4_000_000,
       },
     }),
