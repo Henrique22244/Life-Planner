@@ -167,6 +167,8 @@ svg { display: block; }
 .cartao { background: var(--sup); border: 1px solid color-mix(in srgb, var(--linha) 70%, transparent); border-radius: var(--raio); padding: 16px; min-width: 0; box-shadow: 0 1px 2px rgb(60 45 20 / 0.05), 0 8px 24px -14px rgb(60 45 20 / 0.18); }
 .cartao > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; min-height: 24px; }
 .cartao > header h2 { display: flex; align-items: center; gap: 8px; }
+/* Com dois botões ao lado, num ecrã estreito passam para a linha de baixo. */
+.cartao > header:has(.acoes) { flex-wrap: wrap; }
 .cartao > header h2 svg { color: var(--cor); }
 .cartao > header .nota { font-size: var(--t2); color: var(--texto3); }
 a.cartao { display: block; }
@@ -199,7 +201,7 @@ a.cartao { display: block; }
 .segmentos button, .segmentos a { flex: 1 0 auto; text-align: center; padding: 9px 14px; border-radius: var(--r1); color: var(--texto2); font-weight: 500; font-size: var(--t2); }
 .segmentos [aria-current] { background: var(--ouro); color: var(--tinta); }
 .lateral-mes { display: flex; align-items: center; gap: 8px; }
-select.simples { background: var(--sup2); border: 0; border-radius: var(--r2); min-height: 42px; padding: 0 12px; font-weight: 550; }
+select.simples { background: var(--sup2); border: 0; border-radius: var(--r2); min-height: 42px; padding: 0 12px; font-weight: 550; min-width: 0; max-width: 100%; }
 
 /* Listas */
 .lista > li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--linha); min-width: 0; }
@@ -242,8 +244,9 @@ select.simples { background: var(--sup2); border: 0; border-radius: var(--r2); m
 dialog.folha { border: 0; padding: 0; color: var(--texto); background: var(--sup); width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--r3) var(--r3) 0 0; max-height: calc(100dvh - var(--topo) - 24px); overflow-y: auto; overscroll-behavior: contain; }
 dialog.folha::backdrop { background: rgb(12 18 14 / 0.55); }
 dialog.folha .dentro { padding: 18px 16px calc(var(--baixo) + 18px); }
-dialog.folha header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-dialog.folha header h2 { font-size: var(--t4); }
+dialog.folha header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+dialog.folha header h2 { font-size: var(--t4); min-width: 0; overflow-wrap: anywhere; }
+dialog.folha header .bt { flex: none; }
 @media (min-width: 640px) { dialog.folha { width: 500px; margin: auto; border-radius: var(--r3); } dialog.folha.larga { width: 760px; } dialog.folha .dentro { padding: 22px; } }
 .soma { position: sticky; top: 0; z-index: 1; background: var(--sup); padding: 4px 0 12px; margin-bottom: 16px; border-bottom: 1px solid var(--linha); }
 .form { display: grid; gap: 16px; }

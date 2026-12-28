@@ -34,7 +34,7 @@ export function Escolher({ escolher }: { escolher: (e: Exercicio) => void }) {
   const achados = procurar(bib.values(), texto, musculo)
   return (
     <div className="pilha">
-      <div className="linha"><input className="entrada" type="search" placeholder="Procurar exercício" aria-label="Procurar exercício" value={texto} onChange={(e) => setTexto(e.target.value)} />
+      <div className="linha"><input className="entrada" type="search" placeholder="Procurar" aria-label="Procurar exercício" value={texto} onChange={(e) => setTexto(e.target.value)} />
         <select className="simples" aria-label="Músculo" value={musculo} onChange={(e) => setMusculo(e.target.value)}><option value="">Todos</option>{MUSCULOS.map((m) => <option key={m}>{m}</option>)}</select></div>
       {achados.length ? <ul className="lista">{achados.map((e) => (
         <li key={e.id}><button type="button" className="toque com-imagem" onClick={() => escolher(e)}><Miniatura id={e.id} /><span><strong>{e.nome}</strong><span>{e.musculo} · {e.equipamento}</span></span></button></li>

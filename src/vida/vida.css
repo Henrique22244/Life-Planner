@@ -18,6 +18,8 @@
 .roda .vazia { fill: color-mix(in srgb, var(--flor) 13%, var(--sup)); } .roda .cheia { fill: var(--flor); }
 .roda .antes { fill: none; stroke: var(--texto); stroke-width: 2; stroke-dasharray: 3 4; }
 .roda text { fill: var(--texto2); font-size: 12px; font-weight: 600; } .roda .centro { fill: var(--sup); } .roda .nota-vida { fill: var(--texto); font-family: var(--titulos); font-size: 25px; font-weight: 400; }
+/* No telemóvel o desenho encolhe: os nomes das áreas crescem para se lerem. */
+@media (max-width: 639px) { .roda text { font-size: 16px; } }
 .legenda i.tracejado { height: 0; width: 18px; border-radius: 0; border-top: 2px dashed var(--texto); vertical-align: middle; }
 .avaliar { display: grid; gap: 8px; } .avaliar input { appearance: none; -webkit-appearance: none; width: 100%; height: 30px; margin: 0; background: linear-gradient(90deg, var(--flor) var(--v), var(--trilho) var(--v)) center / 100% 8px no-repeat; }
 .avaliar input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--flor); border: 3px solid var(--sup); box-shadow: 0 0 0 1px var(--flor); } .avaliar .por-avaliar { opacity: 0.45; }

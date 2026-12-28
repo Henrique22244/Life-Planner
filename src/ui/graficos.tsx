@@ -32,7 +32,7 @@ const curto = (v: number) => (Math.abs(v) >= 10_000 ? `${(v / 1000).toLocaleStri
 const Tabela = ({ series, rotulos, formato }: { series: SerieGrafico[]; rotulos: string[]; formato: Formato }) => (
   <details className="dados"><summary>Ver em tabela</summary><div className="rolar"><table className="tabela">
     <thead><tr><th />{series.map((s) => <th key={s.nome} className="d">{s.nome}</th>)}</tr></thead>
-    <tbody>{rotulos.map((r, i) => series.some((s) => s.valores[i] !== null) && <tr key={r}><td>{r}</td>{series.map((s) => <td key={s.nome} className="d">{s.valores[i] === null ? '—' : formato(s.valores[i]!)}</td>)}</tr>)}</tbody>
+    <tbody>{rotulos.map((r, i) => series.some((s) => s.valores[i] !== null) && <tr key={i}><td>{r}</td>{series.map((s) => <td key={s.nome} className="d">{s.valores[i] === null ? '—' : formato(s.valores[i]!)}</td>)}</tr>)}</tbody>
   </table></div></details>
 )
 
@@ -67,7 +67,7 @@ export function Grafico({ tipo, series, rotulos, formato, alvo, altura = 200, de
         {w > 0 && <svg width={w} height={altura} onPointerMove={apontar} onPointerDown={apontar} onPointerLeave={() => setI(null)}
           role="img" aria-label={`Gráfico de ${series.map((s) => s.nome).join(', ')}. Os valores estão na tabela abaixo.`}>
           {eixo.map((v) => <g key={v}><line className={v === (min < 0 && max >= 0 ? 0 : min) ? 'base' : 'guia'} x1={esq} x2={w - dir} y1={y(v)} y2={y(v)} /><text x={esq - 7} y={y(v) + 4} textAnchor="end">{curto(v)}</text></g>)}
-          {rotulos.map((r, k) => k % saltar === 0 && <text key={r} x={x(k)} y={altura - 6} textAnchor="middle">{r}</text>)}
+          {rotulos.map((r, k) => k % saltar === 0 && <text key={k} x={x(k)} y={altura - 6} textAnchor="middle">{r}</text>)}
           {i !== null && <line x1={x(i)} x2={x(i)} y1={topo} y2={altura - baixo} stroke="var(--texto3)" />}
           {tipo === 'colunas' && series.map((s, si) => s.valores.map((v, k) => {
             if (!v) return null
