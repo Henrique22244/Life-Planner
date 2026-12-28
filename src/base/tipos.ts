@@ -23,6 +23,8 @@ export interface Tarefa extends Registo {
   diaMes?: number
   /** Subtarefas. */
   passos?: Passo[]
+  /** Dia em que foi concluída; vazio enquanto está por fazer. */
+  feitaEm?: string
 }
 
 export interface Bloco extends Registo {
@@ -31,6 +33,8 @@ export interface Bloco extends Registo {
   fim: string
   titulo: string
   tipo: 'Foco' | 'Compromisso' | 'Treino' | 'Pessoal'
+  /** Os blocos repetidos partilham a mesma série. */
+  serie?: string
 }
 
 /**
@@ -43,6 +47,8 @@ export interface Diario extends Registo {
   chave: string
   numero: number
   texto: string
+  /** Numa prioridade, a tarefa a que está ligada. */
+  tarefaId?: string
 }
 
 export interface Habito extends Registo {
@@ -61,6 +67,8 @@ export interface Habito extends Registo {
   unidade?: string
   /** Fica feito sozinho, a partir de outros registos. */
   ligacao?: 'agua' | 'sono' | 'treino' | 'diario' | 'leitura'
+  /** Períodos em pausa; `ate` vazio enquanto a pausa dura. */
+  pausas?: { de: string; ate: string }[]
 }
 
 /** Aniversário ou outra data a não esquecer. */

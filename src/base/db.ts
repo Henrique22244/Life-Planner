@@ -118,8 +118,8 @@ export async function apagar(tabela: NomeTabela, id: string): Promise<void> {
 }
 
 /** Guarda um valor do diário (água, sono, hábito…) para um dia. */
-export const guardarDiario = (data: string, chave: string, valor: { numero?: number; texto?: string }) =>
-  criar('diario', { data, chave, numero: valor.numero ?? 0, texto: valor.texto ?? '' }, `${data}|${chave}`)
+export const guardarDiario = (data: string, chave: string, valor: { numero?: number; texto?: string; tarefaId?: string }) =>
+  criar('diario', { data, chave, numero: valor.numero ?? 0, texto: valor.texto ?? '', tarefaId: valor.tarefaId }, `${data}|${chave}`)
 
 export async function definicao<V>(chave: string, porDefeito: V): Promise<V> {
   const r = await db.definicoes.get(uuidDe(`definicoes:${chave}`))

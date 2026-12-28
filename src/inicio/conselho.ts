@@ -1,4 +1,5 @@
 import type { Diario, Habito } from '../base/tipos'
+import { emPausa } from '../saude/folgas'
 import { chaveDe, feito } from '../saude/regrasHabitos'
 
 const MINIMO = 5
@@ -11,11 +12,13 @@ export function conselhoSono(diario: Diario[], habitos: Habito[], metaSono: numb
   for (const d of diario) {
     if (d.chave === 'sono') sono.set(d.data, d.numero)
     const h = porChave.get(d.chave)
-    if (h && feito(h, d.numero)) feitos.set(d.data, (feitos.get(d.data) ?? 0) + 1)
+    if (h && feito(h, d.numero) && !emPausa(h, d.data)) feitos.set(d.data, (feitos.get(d.data) ?? 0) + 1)
   }
   const grupos: { com: number[]; sem: number[] } = { com: [], sem: [] }
+  const folgas = new Set(diario.filter((d) => d.chave === 'folga' && d.numero === 1).map((d) => d.data))
   for (const [dia, horas] of sono) {
-    const total = meus.filter((h) => !h.desde || h.desde <= dia).length
+    if (folgas.has(dia)) continue
+    const total = meus.filter((h) => (!h.desde || h.desde <= dia) && !emPausa(h, dia)).length
     if (total) grupos[horas >= metaSono ? 'com' : 'sem'].push((feitos.get(dia) ?? 0) / total)
   }
   if (grupos.com.length < MINIMO || grupos.sem.length < MINIMO) return null

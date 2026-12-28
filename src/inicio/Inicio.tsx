@@ -18,7 +18,7 @@ import { useFontes } from '../planeador/useFontes'
 import { Ladrilhos } from '../saude/Ladrilhos'
 import { Agua, Sono } from '../saude/SonoAgua'
 import { iniciarTreino } from '../saude/Treinos'
-import { useDiasTreino, useHabitos } from '../saude/useHabitos'
+import { useDiasTreino, useFolgas, useHabitos } from '../saude/useHabitos'
 import { Icone, type NomeIcone } from '../ui/icones'
 import { Anel, Barra, Cartao, useAgora, useVivos, Vazio } from '../ui/ui'
 import { foiVisitada, paisesVisitados } from '../viagens/regras'
@@ -43,7 +43,8 @@ const Entrada = ({ area, nome, icone, valor, nota }: { area: string; nome: strin
 function Hoje({ tarefas, dia }: { tarefas: Tarefa[]; dia: string }) {
   const r = resumoDoDia(tarefas, dia)
   const ontem = useDiario(somarDias(dia, -1))
-  const porFazer = CHAVES.flatMap((c) => { const d = ontem.get(c); return d?.texto && d.numero !== 1 ? [d.texto] : [] })
+  const jaFeitas = new Set(tarefas.filter((t) => t.estado === 'Feita').map((t) => t.id))
+  const porFazer = CHAVES.flatMap((c) => { const d = ontem.get(c); return d?.texto && d.numero !== 1 && !jaFeitas.has(d.tarefaId ?? '') ? [d.texto] : [] })
   const frases = [
     r.atrasadas.length > 0 && `${r.atrasadas.length} ${r.atrasadas.length === 1 ? 'tarefa atrasada' : 'tarefas atrasadas'}`,
     r.proximas.length > 0 && `${r.proximas.length} ${r.proximas.length === 1 ? 'prazo' : 'prazos'} nos próximos 7 dias`,
@@ -77,23 +78,24 @@ export function Inicio() {
   const diario = useDiario(dia)
   const itens = useHabitos(dia)
   const treinou = useDiasTreino()
+  const folgas = useFolgas()
   const antes = usePontos()
   const historico = useHistorico()
   const conselho = useMemo(() => conselhoSono(historico.antes, todosHabitos, metas.sono), [historico.antes, todosHabitos, metas.sono])
   const [novo, setNovo] = useState<'' | 'despesa' | 'tarefa'>('')
   const semana = contar(diasDaSemana(dia))
   const nTreinos = semana.ginasio + semana.cardio
-  const contam = itens.filter((x) => !x.h.evitar)
+  const contam = itens.filter((x) => !x.h.evitar && !x.livre)
   const partes = partesDoDia({
     dia, tarefas,
-    prioridades: CHAVES.map((c) => ({ texto: diario.get(c)?.texto ?? '', feito: diario.get(c)?.numero === 1 })),
+    prioridades: CHAVES.map((c) => ({ texto: diario.get(c)?.texto ?? '', feito: diario.get(c)?.numero === 1, tarefaId: diario.get(c)?.tarefaId })),
     habitos: [contam.filter((x) => !x.h.ligacao && x.feito).length, contam.filter((x) => !x.h.ligacao).length],
     copos: diario.get('agua')?.numero ?? 0, metaCopos: metas.copos, sono: diario.get('sono')?.numero, metaSono: metas.sono,
     treinouHoje: treinou.has(dia), treinosSemana: nTreinos, alvoTreinos: metas.treinosAlvo,
   })
   const pontos = percentagem(partes)
   const faltamCoisas = partes.reduce((s, x) => s + (x.nome === 'Tarefas' || x.nome === 'Hábitos' ? x.total - x.feito : x.feito < x.total ? 1 : 0), 0)
-  const seguidos = diasSeguidos(new Map(antes).set(dia, pontos), dia)
+  const seguidos = diasSeguidos(new Map(antes).set(dia, pontos), dia, folgas)
   const t = totais(f, mes)
   const p = ultimoPatrimonio(f)
   const pAntes = p ? patrimonio(f, somarDias(`${p.mes}-01`, -1).slice(0, 7)) : null

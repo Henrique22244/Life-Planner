@@ -29,7 +29,7 @@ function Deslizar({ rotulo, concluir }: { rotulo: string; concluir: () => void }
 
 /** Uma coisa de cada vez: o próximo hábito por fazer. */
 export function ASeguir({ itens, data }: { itens: ItemHabito[]; data: string }) {
-  const x = itens.find((i) => !i.h.evitar && !i.h.ligacao && !i.feito)
+  const x = itens.find((i) => !i.h.evitar && !i.h.ligacao && !i.feito && !i.livre)
   if (!x) return null
   return (
     <Cartao titulo="A seguir" icone={x.icone}>

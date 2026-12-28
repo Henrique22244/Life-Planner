@@ -6,7 +6,7 @@ import { Faixa } from '../ui/Faixa'
 import { Icone } from '../ui/icones'
 import { avisar, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
 import { abertas, dentroDoPrazo, porPrazo, PRAZOS, PRIORIDADES } from './regras'
-import { alterarTarefa, lerPassos, REPETICOES } from './repetir'
+import { alterarTarefa, concluidaEm, lerPassos, REPETICOES } from './repetir'
 
 const NOVA: Partial<Tarefa> = { titulo: '', prazo: '', prioridade: 'Média', categoria: '', estado: 'Por fazer', notas: '', repete: '' }
 const VAZIOS: Record<string, string> = { Atrasadas: 'Nada atrasado.', 'Com prazo': 'Nenhum prazo por agora.', 'Sem prazo': 'Aqui ficam as ideias ainda sem data.', Feitas: 'As tarefas concluídas aparecem aqui.' }
@@ -34,7 +34,7 @@ export function EditarTarefa({ tarefa, fechar }: { tarefa: Partial<Tarefa>; fech
       ]} gravar={(v) => {
         if (v.repete && !v.prazo) throw new Error('Para se repetir, a tarefa precisa de um prazo.')
         const dados = { ...v, repete: v.repete as Repete, passos: lerPassos(v.passos as string, tarefa.passos), diaMes: v.prazo === tarefa.prazo ? tarefa.diaMes : undefined } as unknown as Tarefa
-        return id ? mudarTarefa(id, dados) : criar('tarefas', dados)
+        return id ? mudarTarefa(id, dados) : criar('tarefas', { ...dados, feitaEm: dados.estado === 'Feita' ? hoje() : '' })
       }}
         apagar={id ? () => apagar('tarefas', id) : undefined} />
     </Folha>
@@ -52,7 +52,7 @@ export function ListaTarefas({ tarefas, vazio }: { tarefas: Tarefa[]; vazio: str
           <Visto feito={t.estado === 'Feita'} rotulo={`${t.titulo} feita`} mudar={() => mudarTarefa(t.id, { estado: t.estado === 'Feita' ? 'Por fazer' : 'Feita' })} />
           <button className="toque" onClick={() => setEditar(t)}>
             <strong className={t.estado === 'Feita' ? 'feito' : ''}>{t.titulo}</strong>
-            <span>{[t.categoria, t.estado === 'Em curso' && 'em curso', t.prazo && `${dataCurta(t.prazo)}, ${faltam(t.prazo)}`, t.repete && NOME_REPETE.get(t.repete)!.toLowerCase()].filter(Boolean).join(' · ') || 'sem prazo'}</span>
+            <span>{[t.categoria, t.estado === 'Em curso' && 'em curso', t.estado === 'Feita' ? `feita a ${dataCurta(concluidaEm(t))}` : t.prazo && `${dataCurta(t.prazo)}, ${faltam(t.prazo)}`, t.repete && NOME_REPETE.get(t.repete)!.toLowerCase()].filter(Boolean).join(' · ') || 'sem prazo'}</span>
           </button>
           {t.estado !== 'Feita' && (t.prioridade === 'Extrema' || t.prioridade === 'Alta') && <span className={`etiqueta ${t.prioridade === 'Extrema' ? 'alerta' : 'ouro'}`}>{t.prioridade}</span>}
           {!!t.passos?.length && <button className="bt mini passos-botao" aria-expanded={aberta === t.id} aria-label={`Subtarefas de ${t.titulo}: ${t.passos.filter((p) => p.feito).length} de ${t.passos.length} feitas`} onClick={() => setAberta(aberta === t.id ? '' : t.id)}>{t.passos.filter((p) => p.feito).length}/{t.passos.length}<Icone nome="direita" tamanho={14} /></button>}
@@ -74,10 +74,10 @@ export function Tarefas() {
   const [prazo, setPrazo] = useState(0)
   const categorias = [...new Set(todas.map((t) => t.categoria).filter(Boolean))].sort()
   const d = hoje()
-  const concluidas = todas.filter((t) => t.estado === 'Feita' && t.updatedAt.slice(0, 10) > somarDias(d, -7)).length
+  const concluidas = todas.filter((t) => t.estado === 'Feita' && concluidaEm(t) > somarDias(d, -7)).length
   const vistas = (feitas ? todas.filter((t) => t.estado === 'Feita') : abertas(todas).filter((t) => !prazo || dentroDoPrazo(t, d, prazo)))
     .filter((t) => !categoria || t.categoria === categoria).sort(porPrazo)
-  const grupos: [string, Tarefa[]][] = feitas ? [['Feitas', [...vistas].reverse()]] : [
+  const grupos: [string, Tarefa[]][] = feitas ? [['Feitas', [...vistas].sort((a, b) => concluidaEm(b).localeCompare(concluidaEm(a)))]] : [
     ['Atrasadas', vistas.filter((t) => t.prazo && t.prazo < d)],
     ['Com prazo', vistas.filter((t) => t.prazo >= d)],
     ...(prazo ? [] : [['Sem prazo', vistas.filter((t) => !t.prazo)] as [string, Tarefa[]]]),

@@ -4,12 +4,13 @@ import type { Data, Marco, Tarefa, Viagem } from '../base/tipos'
 export interface Parte { nome: string; feito: number; total: number }
 
 export function partesDoDia(x: {
-  dia: string; prioridades: { texto: string; feito: boolean }[]; tarefas: Tarefa[]; habitos: [feitos: number, total: number]
+  dia: string; prioridades: { texto: string; feito: boolean; tarefaId?: string }[]; tarefas: Tarefa[]; habitos: [feitos: number, total: number]
   copos: number; metaCopos: number; sono: number | undefined; metaSono: number; treinouHoje: boolean; treinosSemana: number; alvoTreinos: number
 }): Parte[] {
   const prioridades = x.prioridades.filter((p) => p.texto)
   const jaContadas = new Set(prioridades.map((p) => p.texto))
-  const doDia = x.tarefas.filter((t) => t.prazo === x.dia && !jaContadas.has(t.titulo))
+  const ligadas = new Set(prioridades.map((p) => p.tarefaId))
+  const doDia = x.tarefas.filter((t) => t.prazo === x.dia && !jaContadas.has(t.titulo) && !ligadas.has(t.id))
   return [
     { nome: 'Tarefas', feito: prioridades.filter((p) => p.feito).length + doDia.filter((t) => t.estado === 'Feita').length, total: prioridades.length + doDia.length },
     { nome: 'Hábitos', feito: x.habitos[0], total: x.habitos[1] },

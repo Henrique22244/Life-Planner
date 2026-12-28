@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { somarDias } from '../base/datas'
-import { forca, semFalhar, sequencia } from './sequencias'
+import { emPausa, mudarPausa } from './folgas'
+import { forca, semFalhar, sequencia, ultimos30 } from './sequencias'
 
 const HOJE = '2026-12-27' // domingo
 
@@ -49,5 +50,42 @@ describe('força do hábito', () => {
     const desde = somarDias(HOJE, -13)
     expect(forca([], 7, HOJE, desde)).toBeCloseTo(0.5)
     expect(forca([HOJE], 7, HOJE, desde)).toBeLessThan(0.5)
+  })
+})
+
+describe('folgas e pausas', () => {
+  const de = (...dias: string[]) => (d: string) => dias.includes(d)
+  const seguidos = (n: number, ate: string) => Array.from({ length: n }, (_, i) => somarDias(ate, -i))
+  it('um dia de folga não parte a sequência nem conta para ela', () => {
+    const feitos = ['2026-12-23', '2026-12-24', '2026-12-26']
+    expect(sequencia(feitos, 7, HOJE).atual).toBe(1)
+    expect(sequencia(feitos, 7, HOJE, de('2026-12-25')).atual).toBe(3)
+    expect(sequencia(['2026-12-24'], 7, HOJE, de('2026-12-25', '2026-12-26')).atual).toBe(1)
+  })
+  it('numa semana com folgas pede-se menos, e uma semana toda de folga é saltada', () => {
+    const feitos = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-21', '2026-12-22', '2026-12-23']
+    const semana = seguidos(7, '2026-12-20')
+    expect(sequencia(feitos, 3, HOJE).atual).toBe(1)
+    expect(sequencia(feitos, 3, HOJE, de(...semana)).atual).toBe(2)
+  })
+  it('a força não desce em dias de folga', () => {
+    const feitos = seguidos(30, '2026-12-20')
+    const ferias = seguidos(7, HOJE)
+    expect(forca(feitos, 7, HOJE, undefined, de(...ferias))).toBe(forca(feitos, 7, '2026-12-20'))
+    expect(forca(feitos, 7, HOJE)).toBeLessThan(forca(feitos, 7, '2026-12-20'))
+  })
+  it('«x de y dias» desconta folgas e o dia de hoje ainda por fazer, e não volta a zero', () => {
+    const feitos = ['2026-12-20', '2026-12-21', '2026-12-23']
+    expect(ultimos30(feitos, HOJE, '2026-12-20')).toEqual({ feitos: 3, total: 7 })
+    expect(ultimos30(feitos, HOJE, '2026-12-20', de('2026-12-22'))).toEqual({ feitos: 3, total: 6 })
+    expect(ultimos30(seguidos(100, HOJE), HOJE, '2026-01-01')).toEqual({ feitos: 30, total: 30 })
+    expect(ultimos30(['2026-12-25'], HOJE, '2026-12-20', undefined, true)).toEqual({ feitos: 7, total: 8 })
+  })
+  it('a pausa começa hoje, acaba ontem, e ligada e desligada no mesmo dia não deixa rasto', () => {
+    const p = mudarPausa(undefined, true, '2026-12-20')
+    expect(mudarPausa(p, true, '2026-12-22')).toEqual(p)
+    expect(mudarPausa(p, false, '2026-12-27')).toEqual([{ de: '2026-12-20', ate: '2026-12-26' }])
+    expect(mudarPausa(p, false, '2026-12-20')).toEqual([])
+    expect([emPausa({ pausas: p }, '2026-12-19'), emPausa({ pausas: p }, '2027-01-30')]).toEqual([false, true])
   })
 })

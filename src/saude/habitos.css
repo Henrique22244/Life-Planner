@@ -4,4 +4,5 @@
 .quadrados button.q:active { transform: scale(0.8); }
 .quadrados .q.futuro { background: color-mix(in srgb, var(--trilho) 45%, var(--sup)); }
 .quadrados .q.sim { background: var(--ouro); }
+.quadrados .q.folga, .legenda i.folga { background: repeating-linear-gradient(45deg, var(--texto3) 0 1px, var(--trilho) 1px 4px); }
 .quadrados .q.hoje { box-shadow: 0 0 0 1.5px var(--texto); }

@@ -14,6 +14,9 @@
 .ladrilho strong { font-weight: 600; line-height: 1.2; margin-top: 12px; overflow-wrap: anywhere; }
 .ladrilho .numero { font-size: var(--t2); color: var(--texto2); }
 .ladrilho[data-feito] .numero { color: var(--texto); }
+.ladrilho-mes { font-size: var(--t1); font-variant-numeric: tabular-nums; color: var(--texto2); }
+.ladrilho[data-feito] .ladrilho-mes { color: var(--texto); }
+.ladrilho[data-livre] { opacity: 0.75; }
 .ladrilho-forca { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; font-size: var(--t1); font-variant-numeric: tabular-nums; color: var(--texto2); }
 .ladrilho-forca > span { flex: 1; height: 5px; border-radius: var(--r4); overflow: hidden; background: color-mix(in srgb, var(--flor) 24%, var(--sup)); }
 .ladrilho[data-feito] .ladrilho-forca { color: var(--texto); } .ladrilho[data-feito] .ladrilho-forca > span { background: color-mix(in srgb, var(--sup) 60%, transparent); }

@@ -4,8 +4,9 @@ import { dataCurta, diasDaSemana, diaSemana, hoje, somarDias } from '../base/dat
 import { alterar, db } from '../base/db'
 import type { Bloco } from '../base/tipos'
 import { Icone } from '../ui/icones'
-import { Cabeca, useVivos } from '../ui/ui'
+import { avisar, Cabeca, useVivos } from '../ui/ui'
 import { deslocar, horaTexto, intervalo, PASSO } from './arrastar'
+import { copiarSemanaAnterior } from './blocos'
 import { EditarBloco } from './Dia'
 import './semana.css'
 
@@ -163,6 +164,10 @@ export function Semana({ data, mudar }: { data: string; mudar: (d: string) => vo
         <button className="bt icone" aria-label="Semana anterior" onClick={() => mudar(somarDias(data, -7))}><Icone nome="esquerda" /></button>
         <button className="bt" onClick={() => mudar(hoje())}>Esta semana</button>
         <button className="bt icone" aria-label="Semana seguinte" onClick={() => mudar(somarDias(data, 7))}><Icone nome="direita" /></button>
+        <button className="bt" onClick={async () => {
+          const n = await copiarSemanaAnterior(data)
+          avisar(n ? `${n} ${n === 1 ? 'bloco copiado' : 'blocos copiados'}` : 'Nada para copiar da semana anterior')
+        }}>Copiar semana anterior</button>
       </Cabeca>
       <div className="semana cartao" ref={caixa} tabIndex={0} aria-label="Semana por horas">
         <div className="semana-grelha">

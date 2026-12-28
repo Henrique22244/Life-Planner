@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { dataCompleta, deIso, diasDoMes, hoje, mesesDoAno, nomeMes } from '../base/datas'
 import { useVivos } from '../ui/ui'
+import { emPausa } from './folgas'
 import { chaveDe } from './regrasHabitos'
 import { useDiasTreino, useMarcas } from './useHabitos'
 
@@ -27,7 +28,8 @@ export function MapaAnual() {
     if (d > hoje()) return 0
     if (ver === 'treino') return treinos.has(d) ? 1 : 0
     if (ver !== 'tudo') return feito(ver, d) ? 1 : 0
-    return (Number(treinos.has(d)) + rotina.filter((h) => feito(h.id, d)).length) / (rotina.length + 1)
+    const conta = rotina.filter((h) => feito(h.id, d) || !emPausa(h, d))
+    return (Number(treinos.has(d)) + conta.filter((h) => feito(h.id, d)).length) / (conta.length + 1)
   }
   const valores = dias.map(valor)
   const n = valores.filter((v) => v > 0).length
