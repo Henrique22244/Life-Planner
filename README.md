@@ -4,7 +4,7 @@
 
 # Life Planner
 
-**Tarefas, hábitos, saúde, finanças, livros e viagens numa só aplicação, que funciona sem internet e guarda os dados apenas no teu aparelho.**
+**Tarefas, hábitos, saúde, finanças, livros e viagens numa só aplicação, que funciona sem internet e guarda os dados no teu aparelho.**
 
 [![Publicação](https://github.com/Henrique22244/Life-Planner/actions/workflows/publicar.yml/badge.svg)](https://github.com/Henrique22244/Life-Planner/actions/workflows/publicar.yml)
 ![React 19](https://img.shields.io/badge/React-19-2c5c43)
@@ -23,7 +23,7 @@
 
 Uma aplicação para as tarefas, outra para os hábitos, outra para o treino e uma folha de cálculo para as contas: cada uma vê só uma parte do dia. O Life Planner junta-as, para que o treino registado conte como hábito, o património alimente os objetivos e tudo se reflita num só resumo diário.
 
-- **Privado por construção.** Não há conta, servidor nem estatísticas de utilização.
+- **Privado por construção.** Não há estatísticas de utilização. A conta é opcional: serve para sincronizar aparelhos, e os dados saem cifrados.
 - **Sempre disponível.** Depois de instalado, abre e funciona sem internet.
 - **Um só código.** A mesma aplicação no iPhone e no Windows.
 
@@ -93,7 +93,7 @@ Quando há uma versão nova, a aplicação avisa e atualiza ao tocar no aviso.
 
 ## Dados e privacidade
 
-- Os registos ficam na base de dados do navegador (IndexedDB) e nunca são enviados para um servidor.
+- Os registos ficam na base de dados do navegador (IndexedDB). Só saem do aparelho se entrares numa conta, e vão cifrados com uma chave que a tua palavra-passe protege.
 - O PIN de quatro algarismos bloqueia o ecrã, mas **não cifra os dados**.
 - Apagar os dados do navegador apaga também os registos. Exporta uma cópia com regularidade.
 

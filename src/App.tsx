@@ -1,6 +1,7 @@
 import { Component, useEffect, useState, type ReactNode } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { adiantarHistorico } from './base/historico'
+import { manterSincronizado } from './base/nuvem'
 import { Definicoes } from './definicoes/Definicoes'
 import { Estante } from './estante/Estante'
 import { Financas } from './financas/Financas'
@@ -48,7 +49,7 @@ export function App() {
     return () => document.removeEventListener('visibilitychange', mudou)
   }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [area, secao])
-  useEffect(() => { if (aberta) { lancarFixas(); juntarHabitosNovos() } }, [aberta])
+  useEffect(() => { if (aberta) { lancarFixas(); juntarHabitosNovos(); return manterSincronizado() } }, [aberta])
   if (!aberta) return <Trinco abrir={() => setAberta(true)} />
   return (
     <div className="app" data-area={area || 'planeador'}>

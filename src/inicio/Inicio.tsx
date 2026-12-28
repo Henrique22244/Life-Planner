@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { copiaAtrasada, diasSemCopia } from '../base/copia'
+import { useConta } from '../base/nuvem'
 import { dataCurta, dataLonga, diasDaSemana, faltam, hoje, nomeMes, somarDias } from '../base/datas'
 import { useHistorico } from '../base/historico'
 import { useDefinicao, useMetas } from '../base/metas'
@@ -102,6 +103,7 @@ export function Inicio() {
   const proxima = viagens.filter((v) => v.inicio && !foiVisitada(v, dia)).sort((a, b) => a.inicio.localeCompare(b.inicio))[0]
   const abertas = tarefas.filter((x) => x.estado !== 'Feita').length
   const temDados = tarefas.length + f.movimentos.length + treinos.length + viagens.length + todosHabitos.length > 0
+  const { conta } = useConta()
   const nPaises = paisesVisitados(viagens, dia).size
   const nDia = Number(dia.slice(8))
   return (
@@ -110,7 +112,7 @@ export function Inicio() {
         <div><h1>{saudacao(hora)}{nome && `, ${nome}`}</h1><p>{dataLonga(dia)}. {frasePontos(pontos, faltamCoisas)}</p></div>
         <div className="paisagem-fichas">{seguidos > 0 && <span><Icone nome="chama" tamanho={16} />{seguidos} {seguidos === 1 ? 'dia' : 'dias'}</span>}<span><Icone nome="flor" tamanho={16} />{contam.filter((x) => x.feito).length} de {contam.length} em flor</span></div>
       </Paisagem>
-      {!temDados && <div className="aviso"><span>A app ainda está vazia. Importa os teus dados para começar.</span><a className="bt mini" href="#/definicoes">Importar</a></div>}
+      {!temDados && !conta && <div className="aviso"><span>A app ainda está vazia. Entra na tua conta ou importa os teus dados.</span><a className="bt mini" href="#/definicoes">Começar</a></div>}
       {temDados && copiaAtrasada() && <div className="aviso"><span>{diasSemCopia() === null ? 'Ainda não exportaste os dados deste aparelho.' : 'Há 7 dias ou mais que não exportas neste aparelho.'}</span><a className="bt mini" href="#/definicoes">Exportar</a></div>}
       {temDados && nDia >= 5 && nDia <= 9 && <div className="aviso"><span>É altura da revisão do mês.</span><a className="bt mini" href="#/planeador/revisao">Fazer revisão</a></div>}
       <div className="inicio-topo"><Frase /><div className="acoes"><button className="bt" onClick={() => setNovo('tarefa')}><Icone nome="mais" />Tarefa</button><button className="bt" onClick={() => setNovo('despesa')}><Icone nome="mais" />Despesa</button></div></div>

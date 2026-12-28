@@ -160,7 +160,7 @@ export function Folha({ titulo, fechar, larga, children }: { titulo: string; fec
 export interface Campo {
   n: string
   r: string
-  t?: 'texto' | 'numero' | 'data' | 'hora' | 'area' | 'escolha' | 'sim'
+  t?: 'texto' | 'numero' | 'data' | 'hora' | 'area' | 'escolha' | 'sim' | 'email' | 'palavra' | 'palavra-nova'
   op?: readonly (string | readonly [valor: string, nome: string])[]
   /** Sugestões para campos de texto livre. */
   sugestoes?: readonly string[]
@@ -182,6 +182,8 @@ function Entrada({ c, v }: { c: Campo; v: unknown }) {
     })}</select>
   }
   if (c.t === 'numero') return <input {...comum} inputMode="decimal" autoComplete="off" defaultValue={v === null || v === undefined ? '' : String(v).replace('.', ',')} />
+  if (c.t === 'email') return <input {...comum} type="email" autoComplete="username" autoCapitalize="none" defaultValue={String(v ?? '')} />
+  if (c.t === 'palavra' || c.t === 'palavra-nova') return <input {...comum} type="password" autoComplete={c.t === 'palavra' ? 'current-password' : 'new-password'} />
   const tipo = c.t === 'data' ? 'date' : c.t === 'hora' ? 'time' : 'text'
   return (
     <>

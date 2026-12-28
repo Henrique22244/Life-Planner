@@ -9,6 +9,7 @@ import { ROTINA_BASE, type Rotina } from '../planeador/Dia'
 import { aplicarTema, useTema } from '../ui/tema'
 import { avisar, Cabeca, Cartao, Folha, Formulario } from '../ui/ui'
 import { CriarPin } from '../Trinco'
+import { Conta } from './Conta'
 
 const linhas = (v: unknown) => String(v).split('\n').map((l) => l.trim()).filter(Boolean)
 const n = (v: number, um: string, varios: string) => `${v} ${v === 1 ? um : varios}`
@@ -89,6 +90,7 @@ export function Definicoes() {
     <>
       <Cabeca titulo="Definições" />
       <div className="grelha g2">
+        <Conta />
         <Copia />
         <Importar />
         <Cartao titulo="Personalizar"><ul className="lista">
