@@ -1,5 +1,5 @@
 import type { Diario, Habito } from '../base/tipos'
-import { emPausa } from '../saude/folgas'
+import { dispensado } from '../saude/folgas'
 import { sequencia } from '../saude/sequencias'
 import { chaveDe, feito } from '../saude/regrasHabitos'
 import { partesDoDia, percentagem } from './dia'
@@ -23,7 +23,7 @@ export function pontosPorDia(diario: Iterable<Diario>, habitos: Habito[], metas:
   const manuais = habitos.filter((h) => !h.evitar && !h.ligacao)
   const pontos = new Map<string, number>()
   for (const [dia, m] of dias) {
-    const meus = manuais.filter((h) => (!h.desde || h.desde <= dia) && (feito(h, m.get(chaveDe(h))?.numero) || !(folgas.has(dia) || emPausa(h, dia))))
+    const meus = manuais.filter((h) => (!h.desde || h.desde <= dia) && (feito(h, m.get(chaveDe(h))?.numero) || !(folgas.has(dia) || dispensado(h, dia))))
     pontos.set(dia, percentagem(partesDoDia({
       dia, tarefas: [], prioridades: PRIORIDADES.map((c) => ({ texto: m.get(c)?.texto ?? '', feito: m.get(c)?.numero === 1 })),
       habitos: [meus.filter((h) => feito(h, m.get(chaveDe(h))?.numero)).length, meus.length],

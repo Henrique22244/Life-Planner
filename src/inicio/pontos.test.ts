@@ -46,6 +46,11 @@ describe('folgas e pausas nos pontos', () => {
     expect(pontosPorDia([agua, d('2027-01-03', 'folga', 1)], [habito], METAS, new Set()).get('2027-01-03')).toBe(50)
     expect(pontosPorDia([agua], [{ ...habito, pausas: [{ de: '2027-01-02', ate: '' }] }], METAS, new Set()).get('2027-01-03')).toBe(50)
   })
+  it('num dia em que o hábito não calha, também não', () => {
+    const tres = { ...habito, cada: { dias: 3, de: '2027-01-01' } }
+    expect(pontosPorDia([agua], [tres], METAS, new Set()).get('2027-01-03')).toBe(50)
+    expect(pontosPorDia([d('2027-01-04', 'agua', 12)], [tres], METAS, new Set()).get('2027-01-04')).toBe(33)
+  })
   it('um dia só com a folga marcada não entra na média, e não parte os dias seguidos', () => {
     expect(pontosPorDia([d('2027-01-03', 'folga', 1)], [habito], METAS, new Set()).size).toBe(0)
     const p = new Map([['2027-01-01', 60], ['2027-01-03', 80]])

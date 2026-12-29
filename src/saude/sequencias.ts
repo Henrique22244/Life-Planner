@@ -42,12 +42,13 @@ const numeroDoDia = (d: string) => Date.parse(d) / 86_400_000
  * Força de um hábito, de 0 a 1: uma média em que os dias recentes pesam mais. Cumprir aproxima-a de 1 e
  * falhar um dia tira pouco; ao fim de 13 dias seguidos sem cumprir fica em metade. Com meta abaixo de 7,
  * cada dia vale o que se cumpriu nos últimos 7. O dia de hoje só conta quando já está decidido.
+ * Num hábito de `cada` em `cada` dias, cada vez pesa por esses dias todos.
  */
-export function forca(dias: string[], meta: number, hoje: string, evitarDesde?: string, folga: Folga = nunca): number {
+export function forca(dias: string[], meta: number, hoje: string, evitarDesde?: string, folga: Folga = nunca, cada = 1): number {
   const marcados = new Set(dias.filter((d) => d <= hoje).map(numeroDoDia))
   const fim = numeroDoDia(hoje) - (marcados.has(numeroDoDia(hoje)) ? 0 : 1)
   const inicio = evitarDesde ? numeroDoDia(evitarDesde) : Math.min(...marcados)
-  const guarda = 0.5 ** (1 / MEIA_VIDA)
+  const guarda = 0.5 ** (cada / MEIA_VIDA)
   const livre = (d: number) => !evitarDesde && !marcados.has(d) && folga(new Date(d * 86_400_000).toISOString().slice(0, 10))
   let f = 0
   for (let d = inicio; d <= fim; d++) {

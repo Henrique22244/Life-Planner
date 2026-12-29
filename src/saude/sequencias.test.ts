@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { somarDias } from '../base/datas'
-import { emPausa, mudarPausa } from './folgas'
+import { dispensado, emPausa, foraDoDia, mudarPausa, proximaVez } from './folgas'
 import { forca, semFalhar, sequencia, ultimos30 } from './sequencias'
 
 const HOJE = '2026-12-27' // domingo
@@ -87,5 +87,28 @@ describe('folgas e pausas', () => {
     expect(mudarPausa(p, false, '2026-12-27')).toEqual([{ de: '2026-12-20', ate: '2026-12-26' }])
     expect(mudarPausa(p, false, '2026-12-20')).toEqual([])
     expect([emPausa({ pausas: p }, '2026-12-19'), emPausa({ pausas: p }, '2027-01-30')]).toEqual([false, true])
+  })
+})
+
+describe('hábitos de x em x dias', () => {
+  const barba = { cada: { dias: 3, de: '2026-12-15' } }
+  const folga = (d: string) => dispensado(barba, d)
+  it('calha no primeiro dia e depois de 3 em 3, também na mudança de ano', () => {
+    const dias = Array.from({ length: 7 }, (_, i) => somarDias('2026-12-15', i))
+    expect(dias.map((d) => !foraDoDia(barba, d))).toEqual([true, false, false, true, false, false, true])
+    expect([foraDoDia(barba, '2026-12-14'), foraDoDia(barba, '2027-01-02'), foraDoDia({}, '2026-12-16')]).toEqual([true, false, false])
+  })
+  it('diz o próximo dia em que calha', () => {
+    expect(['2026-12-10', '2026-12-15', '2026-12-16', '2026-12-17'].map((d) => proximaVez(barba.cada, d))).toEqual(['2026-12-15', '2026-12-18', '2026-12-18', '2026-12-18'])
+  })
+  it('os dias em que não calha não partem a sequência, mas falhar um dos certos parte', () => {
+    expect(sequencia(['2026-12-15', '2026-12-18', '2026-12-21', '2026-12-24'], 7, '2026-12-26', folga).atual).toBe(4)
+    expect(sequencia(['2026-12-15', '2026-12-18', '2026-12-24'], 7, '2026-12-26', folga)).toEqual({ atual: 1, recorde: 2, unidade: 'dias' })
+    expect(ultimos30(['2026-12-15', '2026-12-18', '2026-12-24'], '2026-12-26', '2026-12-15', folga)).toEqual({ feitos: 3, total: 4 })
+  })
+  it('a força cresce ao ritmo do calendário e não ao número de vezes', () => {
+    const feitos = Array.from({ length: 13 }, (_, i) => somarDias('2026-12-15', 3 * i))
+    const fim = feitos.at(-1)!
+    expect(forca(feitos, 7, fim, undefined, folga, 3)).toBeCloseTo(1 - 0.5 ** 3)
   })
 })

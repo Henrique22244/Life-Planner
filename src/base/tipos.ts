@@ -69,6 +69,8 @@ export interface Habito extends Registo {
   ligacao?: 'agua' | 'sono' | 'treino' | 'diario' | 'leitura'
   /** Períodos em pausa; `ate` vazio enquanto a pausa dura. */
   pausas?: { de: string; ate: string }[]
+  /** Só aparece de `dias` em `dias`, a contar do dia `de`. */
+  cada?: { dias: number; de: string }
 }
 
 /** Aniversário ou outra data a não esquecer. */

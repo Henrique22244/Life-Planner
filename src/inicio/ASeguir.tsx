@@ -35,7 +35,7 @@ export function ASeguir({ itens, data }: { itens: ItemHabito[]; data: string }) 
     <Cartao titulo="A seguir" icone={x.icone}>
       <div data-cor={x.cor}>
         <p className="valor">{x.h.nome}</p>
-        <p className="nota" style={{ margin: '4px 0 14px' }}>{x.naSemana} de {x.h.metaSemana} esta semana</p>
+        <p className="nota" style={{ margin: '4px 0 14px' }}>{x.h.cada ? `De ${x.h.cada.dias} em ${x.h.cada.dias} dias` : `${x.naSemana} de ${x.h.metaSemana} esta semana`}</p>
         <Deslizar key={x.h.id} rotulo={`Concluir: ${x.h.nome}`} concluir={() => { guardarDiario(data, chaveDe(x.h), { numero: x.h.alvo || 1 }); avisar(`${x.h.nome}: feito`) }} />
       </div>
     </Cartao>

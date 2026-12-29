@@ -55,15 +55,15 @@ function Ladrilho({ x, i, data, editar }: { x: ItemHabito; i: number; data: stri
 
 export function Ladrilhos({ itens, data }: { itens: ItemHabito[]; data: string }) {
   const [editar, setEditar] = useState<Partial<Habito> | null>(null)
-  const meus = itens.filter((x) => !x.h.evitar)
+  const meus = itens.filter((x) => !x.h.evitar && !x.foraDoDia)
   const contam = meus.filter((x) => !x.livre)
   const feitos = contam.filter((x) => x.feito)
   const folga = useFolgas().has(data)
   return (
     <Cartao titulo="Hábitos" icone="flor" lado={<div className="linha">{contam.length > 0 && <strong className="numero"><span key={feitos.length} className="sobe">{feitos.length}</span> de {contam.length}</strong>}<button className={`bt mini ${folga ? 'ouro' : ''}`} aria-pressed={folga} title="O que não se fizer num dia de folga não parte a sequência nem baixa a força" onClick={() => guardarDiario(data, 'folga', { numero: folga ? 0 : 1 })}>Folga</button><button className="bt mini icone" aria-label="Novo hábito" onClick={() => setEditar({})}><Icone nome="mais" /></button></div>}>
       {feitos.length > 0 && <div className="grinalda" data-completa={feitos.length === contam.length || undefined} aria-hidden="true">{feitos.map((x, i) => <span key={x.h.id} style={{ '--i': i } as React.CSSProperties}><Flor cor={x.cor} /></span>)}</div>}
-      {meus.length ? <div className="ladrilhos">{meus.map((x, i) => <Ladrilho key={x.h.id} x={x} i={i} data={data} editar={() => setEditar(x.h)} />)}</div> : <Vazio texto="Planta o primeiro hábito. Cada um é uma flor no teu jardim." />}
-      {meus.length < itens.length && <div style={{ marginTop: 16 }}><ListaHabitos data={data} soEvitar /></div>}
+      {meus.length ? <div className="ladrilhos">{meus.map((x, i) => <Ladrilho key={x.h.id} x={x} i={i} data={data} editar={() => setEditar(x.h)} />)}</div> : <Vazio texto={itens.some((x) => x.foraDoDia) ? 'Neste dia não calha nenhum hábito.' : 'Planta o primeiro hábito. Cada um é uma flor no teu jardim.'} />}
+      {itens.some((x) => x.h.evitar) && <div style={{ marginTop: 16 }}><ListaHabitos data={data} soEvitar /></div>}
       {editar && <EditarHabito habito={editar} fechar={() => setEditar(null)} />}
     </Cartao>
   )
