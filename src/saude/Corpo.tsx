@@ -35,6 +35,14 @@ export function MusculosTrabalhados({ principal, secundarios }: { principal: str
   )
 }
 
+const EM_BAIXO = ['Glúteos', 'Quadríceps', 'Posteriores', 'Adutores', 'Abdutores', 'Gémeos']
+/** Metade do corpo onde está o músculo principal, em ponto pequeno e sobre branco. */
+export function MapaMini({ principal, secundarios }: { principal: string; secundarios: string[] }) {
+  const partes = [corpo.frente, corpo.costas].find((l) => l.some(([m]) => GRUPO[m as string] === principal)) as [string, string[]][]
+  const pintar = (g?: string) => (g === principal ? '#e23b35' : g && secundarios.includes(g) ? '#f0a29e' : '#cbd2dc')
+  return <svg className="mapa-mini" viewBox={EM_BAIXO.includes(principal) ? '0 88 100 112' : '0 0 100 112'}>{partes.map(([m, pts], i) => <g key={i} fill={pintar(GRUPO[m])}>{pts.map((p) => <polygon key={p} points={p} />)}</g>)}</svg>
+}
+
 export function Corpo({ fadiga, dias }: { fadiga: Map<string, number>; dias: Map<string, number> }) {
   const cansados = [...fadiga].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])
   return (

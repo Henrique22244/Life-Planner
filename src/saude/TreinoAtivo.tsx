@@ -78,6 +78,7 @@ export function TreinoAtivo() {
   const [ate, setAte] = useState(() => Number(localStorage.getItem(DESCANSO)) || 0)
   const [escolher, setEscolher] = useState(false)
   const [terminar, setTerminar] = useState(false)
+  const [opcoes, setOpcoes] = useState<number | null>(null)
   const [ver, setVer] = useState<Exercicio | null>(null)
   const [acabado, setAcabado] = useState<string | null>(null)
 
@@ -107,20 +108,22 @@ export function TreinoAtivo() {
     setTerminar(false)
     setAcabado(id)
   }
+  const aMudar = opcoes === null ? undefined : treino.itens[opcoes]
   const feitas = treino.itens.reduce((n, i) => n + i.series.filter((s) => s.feita).length, 0)
   const todas = treino.itens.reduce((n, i) => n + i.series.length, 0)
   return (
-    <>
+    <div className="treino">
       <div className="topo-treino">
         <div><h1 className="corta">{treino.nome}</h1><p className="nota numero">{duracao(segundos(treino, agora))} · {feitas} de {todas} séries · {num(volume(treino), 0)} kg</p></div>
         <button className="bt ouro" onClick={() => setTerminar(true)}>Terminar</button>
       </div>
-      <div className="grelha g2">{treino.itens.map((item, k) => {
+      {treino.itens.map((item, k) => {
         const antes = ultimaVez(treinos, item.exercicioId)
+        const e = bib.get(item.exercicioId)
         return (
-          <Cartao key={`${item.exercicioId}${k}`}>
-            <header><button className="linha ver-exercicio" aria-label={`Como fazer ${bib.get(item.exercicioId)?.nome ?? ''}`} onClick={() => setVer(bib.get(item.exercicioId) ?? null)}><Miniatura id={item.exercicioId} /><h2>{bib.get(item.exercicioId)?.nome ?? 'Exercício apagado'}</h2></button>
-              <button className="bt mini icone" aria-label="Tirar exercício" onClick={() => mudarItens((is) => is.filter((_, i) => i !== k))}><Icone nome="lixo" tamanho={16} /></button></header>
+          <section key={`${item.exercicioId}${k}`} className="exercicio">
+            <header><button className="linha cresce" aria-label={`Como fazer ${e?.nome ?? ''}`} onClick={() => setVer(e ?? null)}><Miniatura exercicio={e} /><span><h2>{e?.nome ?? 'Exercício apagado'}</h2><span className="nota">{item.descanso ? `Descanso ${duracao(item.descanso)}` : 'Sem descanso'}</span></span></button>
+              <button className="opcoes" aria-label={`Opções de ${e?.nome ?? 'exercício apagado'}`} onClick={() => setOpcoes(k)}><Icone nome="pontos" /></button></header>
             <div className="series">
               <span>Série</span><span>Anterior</span><span>kg</span><span>Reps</span><span />
               {item.series.map((s, j) => (
@@ -129,19 +132,14 @@ export function TreinoAtivo() {
                   <span className="nota numero">{antes[j] ? `${num(antes[j].kg)} × ${antes[j].reps}` : '—'}</span>
                   <Numero valor={s.kg} rotulo={`Carga da série ${j + 1}`} gravar={(kg) => mudarSerie(k, j, { kg })} />
                   <Numero valor={s.reps} rotulo={`Repetições da série ${j + 1}`} gravar={(reps) => mudarSerie(k, j, { reps: Math.round(reps) })} />
-                  <button className="visto quadrado" role="checkbox" aria-checked={s.feita} aria-label={`Série ${j + 1} feita`} onClick={() => marcar(k, j, !s.feita, item.descanso)}><Icone nome="visto" tamanho={18} /></button>
+                  <button className="feita-bt" role="checkbox" aria-checked={s.feita} aria-label={`Série ${j + 1} feita`} onClick={() => marcar(k, j, !s.feita, item.descanso)}><Icone nome="visto" tamanho={18} /></button>
                 </div>
               ))}
             </div>
-            <div className="linha entre" style={{ marginTop: 12 }}>
-              <div className="acoes"><button className="bt mini" onClick={() => mudarItem(k, (i) => ({ ...i, series: [...i.series, { tipo: 'Normal', kg: i.series.at(-1)?.kg ?? 0, reps: i.series.at(-1)?.reps ?? 10, feita: false }] }))}>+ série</button>
-                {item.series.length > 1 && <button className="bt mini" onClick={() => mudarItem(k, (i) => ({ ...i, series: i.series.slice(0, -1) }))}>− série</button>}</div>
-              <label className="linha nota" style={{ gap: 8 }}><Icone nome="relogio" tamanho={16} /><select className="simples mini" aria-label="Descanso" value={item.descanso} onChange={(e) => { const descanso = Number(e.target.value); mudarItem(k, (i) => ({ ...i, descanso })) }}>
-                {[...new Set([0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, item.descanso])].sort((a, b) => a - b).map((n) => <option key={n} value={n}>{n ? duracao(n) : 'Sem descanso'}</option>)}</select></label>
-            </div>
-          </Cartao>
+            <button className="mais-serie" onClick={() => mudarItem(k, (i) => ({ ...i, series: [...i.series, { tipo: 'Normal', kg: i.series.at(-1)?.kg ?? 0, reps: i.series.at(-1)?.reps ?? 10, feita: false }] }))}><Icone nome="mais" tamanho={16} />Série</button>
+          </section>
         )
-      })}</div>
+      })}
       <button className="bt largo" style={{ marginTop: 16 }} onClick={() => setEscolher(true)}><Icone nome="mais" />Juntar exercício</button>
       {ate > 0 && <Descanso key={ate} ate={ate} mudar={mudarDescanso} />}
       {escolher && <Folha titulo="Juntar exercício" fechar={() => setEscolher(false)}><Escolher escolher={(e) => {
@@ -149,6 +147,14 @@ export function TreinoAtivo() {
         mudarItens((is) => [...is, { exercicioId: e.id, descanso: 90, series: Array.from({ length: 3 }, () => ({ tipo: 'Normal' as const, kg: antes?.kg ?? 0, reps: antes?.reps ?? 10, feita: false })) }])
         setEscolher(false)
       }} /></Folha>}
+      {opcoes !== null && aMudar && <Folha titulo={bib.get(aMudar.exercicioId)?.nome ?? 'Exercício apagado'} fechar={() => setOpcoes(null)}>
+        <div className="pilha">
+          <label className="campo"><span>Descanso entre séries</span><select value={aMudar.descanso} onChange={(e) => { const descanso = Number(e.target.value); mudarItem(opcoes, (i) => ({ ...i, descanso })) }}>
+            {[...new Set([0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, aMudar.descanso])].sort((a, b) => a - b).map((n) => <option key={n} value={n}>{n ? duracao(n) : 'Sem descanso'}</option>)}</select></label>
+          {aMudar.series.length > 1 && <button className="bt" onClick={() => { mudarItem(opcoes, (i) => ({ ...i, series: i.series.slice(0, -1) })); setOpcoes(null) }}>Tirar a última série</button>}
+          <button className="bt perigo" onClick={() => { mudarItens((is) => is.filter((_, i) => i !== opcoes)); setOpcoes(null) }}>Tirar exercício</button>
+        </div>
+      </Folha>}
       {ver && <Folha titulo={ver.nome} fechar={() => setVer(null)}><Execucao exercicio={ver} /></Folha>}
       {terminar && <Folha titulo="Terminar treino?" fechar={() => setTerminar(false)}>
         <div className="pilha">
@@ -157,6 +163,6 @@ export function TreinoAtivo() {
           <button className="bt perigo" onClick={async () => { mudarDescanso(0); await apagar('treinos', id); ir('saude/treinos') }}>Descartar treino</button>
         </div>
       </Folha>}
-    </>
+    </div>
   )
 }

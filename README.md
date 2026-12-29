@@ -43,9 +43,9 @@ Uma aplicação para as tarefas, outra para os hábitos, outra para o treino e u
 
 ### Hábitos e saúde
 
-- Hábitos diários ou semanais, com quantidade, sequência e **força de 0 a 100 %**, que desce só um pouco quando se falha um dia.
+- Hábitos diários, semanais ou de x em x dias, com quantidade, sequência e **força de 0 a 100 %**, que desce só um pouco quando se falha um dia.
 - Água e sono com registo visual e metas próprias.
-- Treinos com planos, cronómetro de descanso, recordes e mais de 150 exercícios.
+- Treinos com planos, cronómetro de descanso, recordes e mais de 150 exercícios, com os músculos trabalhados a vermelho.
 - Mapa de fadiga muscular, cardio e medidas corporais.
 
 | Hábitos | Saúde e treino |
@@ -163,4 +163,4 @@ Para voltar à versão anterior: `git revert HEAD` e `git push`.
 ## Créditos
 
 - Mapa e cidades: [Natural Earth](https://www.naturalearthdata.com/), domínio público.
-- Imagens dos exercícios: [free-exercise-db](https://github.com/yuhonas/free-exercise-db), domínio público (Unlicense).
+- Imagens dos exercícios (`public/exercicios`): [Everkinetic](https://github.com/everkinetic/data), coloridas por [open-exercise-muscles](https://github.com/ABaiMate/open-exercise-muscles) e convertidas para WebP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

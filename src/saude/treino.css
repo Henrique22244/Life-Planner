@@ -1,24 +1,31 @@
+.treino { max-width: 640px; margin: 0 auto; }
 .topo-treino { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--fundo); padding: calc(var(--topo) + 10px) 0 12px; margin-top: calc(-1 * (var(--topo) + 12px)); }
 .topo-treino > div { min-width: 0; }
 .topo-treino h1 { font-size: var(--t4); }
-.series { display: grid; grid-template-columns: 52px minmax(64px, 1fr) minmax(56px, 76px) minmax(50px, 66px) 42px; gap: 8px 8px; align-items: center; }
-.series > span { font-size: var(--t2); color: var(--texto3); }
-.serie { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; border-radius: var(--r1); }
-.serie input, .serie select { width: 100%; min-width: 0; height: 42px; text-align: center; border: 0; border-radius: var(--r1); background: var(--sup2); font-size: 16px; font-weight: 550; }
+.exercicio { padding: 20px 0 8px; border-top: 1px solid var(--linha); }
+.topo-treino + .exercicio { border-top: 0; padding-top: 8px; }
+.exercicio > header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.exercicio > header button { text-align: left; }
+.opcoes { width: 44px; height: 44px; flex: none; display: grid; place-items: center; color: var(--texto2); border-radius: var(--r1); }
+.series { display: grid; grid-template-columns: 40px minmax(72px, 1fr) minmax(56px, 88px) minmax(48px, 72px) 44px; column-gap: 8px; align-items: center; text-align: center; }
+.series > span { font-size: var(--t1); color: var(--texto3); padding-bottom: 4px; }
+.serie { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 46px; border-radius: var(--r1); }
+.serie:nth-of-type(odd) { background: color-mix(in srgb, var(--sup2) 45%, transparent); }
+.serie input, .serie select { width: 100%; min-width: 0; height: 44px; text-align: center; border: 0; border-radius: var(--r1); background: none; font-size: 16px; font-weight: 550; }
 .serie select { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .serie select option { background: var(--sup); }
-.serie.feita { background: color-mix(in srgb, var(--bom) 18%, var(--sup)); }
-.serie.feita input, .serie.feita select { background: transparent; }
-.serie.feita .nota { color: var(--texto2); }
-.visto.quadrado { width: 42px; height: 42px; border-radius: var(--r1); }
-.visto.quadrado::after { inset: 0; }
+.serie.feita { background: color-mix(in srgb, var(--bom) 18%, var(--fundo)); }
+.feita-bt { width: 44px; height: 44px; display: grid; place-items: center; }
+.feita-bt > svg { box-sizing: content-box; padding: 4px; border-radius: var(--r1); background: var(--sup2); color: var(--texto3); }
+.feita-bt[aria-checked='true'] > svg { background: var(--bom); color: var(--tinta); }
+.mais-serie { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; font-size: var(--t2); font-weight: 550; color: var(--ouro); }
+.fila-bonecos { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.fila-bonecos .miniatura { width: 40px; height: 40px; }
 .descanso { position: fixed; z-index: 25; left: 50%; transform: translateX(-50%); bottom: calc(var(--baixo) + 84px); display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 18px; border-radius: var(--r3); background: var(--ouro); color: var(--tinta); white-space: nowrap; }
 .descanso strong { font-size: var(--t4); min-width: 58px; font-variant-numeric: tabular-nums; }
 .descanso .bt { background: color-mix(in srgb, var(--tinta) 16%, var(--ouro)); }
 @media (min-width: 900px) { .descanso { bottom: 26px; } }
-select.simples.mini { min-height: 34px; font-size: var(--t2); width: 88px; }
-@media (pointer: coarse) { select.simples.mini { font-size: 16px; } }
-.item-plano { border: 0; margin: 0; padding: 12px; border-radius: var(--r2); background: var(--sup2); display: grid; gap: 12px; min-width: 0; }
+.item-plano { border: 0; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--linha); display: grid; gap: 12px; min-width: 0; }
 .quatro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .quatro .campo > span { font-size: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quatro .campo { align-content: end; }

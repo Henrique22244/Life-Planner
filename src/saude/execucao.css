@@ -1,7 +1,12 @@
-.miniatura { flex: none; width: 66px; height: 44px; border-radius: var(--r1); object-fit: cover; background: var(--sup2); display: grid; place-items: center; }
+/* As imagens têm fundo branco: no tema escuro o quadro fica branco também. */
+.miniatura { flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: #fff; border: 1px solid var(--linha); color: #59636b; display: grid; place-items: center; }
+.miniatura img, .miniatura svg.mapa-mini { width: 100%; height: 100%; }
 .toque.com-imagem { display: flex; align-items: center; gap: 12px; text-align: left; }
 .lista .toque.com-imagem > span:not(.miniatura) { color: inherit; font-size: inherit; min-width: 0; }
-.ver-exercicio { gap: 12px; text-align: left; min-width: 0; }
-.execucao-imagens { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.execucao-imagens img { width: 100%; height: auto; border-radius: var(--r1); }
+.figura { position: relative; width: min(100%, 288px); aspect-ratio: 1; margin: 0 auto; border-radius: var(--r2); overflow: hidden; background: #fff; }
+.figura img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.figura img + img { animation: repeticao 3s ease-in-out infinite; }
+@keyframes repeticao { 0%, 35% { opacity: 0; } 50%, 85% { opacity: 1; } 100% { opacity: 0; } }
+/* Sem movimento, as duas posições ficam lado a lado. */
+@media (prefers-reduced-motion: reduce) { .figura { width: 100%; aspect-ratio: 2; } .figura img { width: 50%; } .figura img + img { left: 50%; } }
 .execucao-passos { margin: 0; padding-left: 20px; list-style: decimal; display: grid; gap: 8px; }

@@ -37,7 +37,7 @@ export function Escolher({ escolher }: { escolher: (e: Exercicio) => void }) {
       <div className="linha"><input className="entrada" type="search" placeholder="Procurar" aria-label="Procurar exercício" value={texto} onChange={(e) => setTexto(e.target.value)} />
         <select className="simples" aria-label="Músculo" value={musculo} onChange={(e) => setMusculo(e.target.value)}><option value="">Todos</option>{MUSCULOS.map((m) => <option key={m}>{m}</option>)}</select></div>
       {achados.length ? <ul className="lista">{achados.map((e) => (
-        <li key={e.id}><button type="button" className="toque com-imagem" onClick={() => escolher(e)}><Miniatura id={e.id} /><span><strong>{e.nome}</strong><span>{e.musculo} · {e.equipamento}</span></span></button></li>
+        <li key={e.id}><button type="button" className="toque com-imagem" onClick={() => escolher(e)}><Miniatura exercicio={e} /><span><strong>{e.nome}</strong><span>{e.musculo} · {e.equipamento}</span></span></button></li>
       ))}</ul> : <Vazio texto="Nenhum exercício com esse nome." />}
       <button className="bt" onClick={() => setNovo(true)}><Icone nome="mais" />Criar exercício</button>
       {novo && <NovoExercicio nome={achados.length ? '' : texto} fechar={() => setNovo(false)} criado={escolher} />}
@@ -55,6 +55,7 @@ export function Exercicios() {
     <>
       <Cabeca titulo="Exercícios" />
       <Cartao><Escolher escolher={setAberto} /></Cartao>
+      <p className="nota" style={{ marginTop: 12 }}>Imagens: <a href="https://github.com/everkinetic/data">Everkinetic</a>, coloridas por <a href="https://github.com/ABaiMate/open-exercise-muscles">open-exercise-muscles</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
       {aberto && <Folha titulo={aberto.nome} fechar={() => { setAberto(null); setConfirma(false) }}>
         <Execucao exercicio={aberto} />
         <h2 style={{ margin: '18px 0 8px' }}>Carga máxima</h2>
