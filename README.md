@@ -45,7 +45,7 @@ Uma aplicação para as tarefas, outra para os hábitos, outra para o treino e u
 
 - Hábitos diários, semanais ou de x em x dias, com quantidade, sequência e **força de 0 a 100 %**, que desce só um pouco quando se falha um dia.
 - Água e sono com registo visual e metas próprias.
-- Treinos com planos, cronómetro de descanso, recordes e mais de 150 exercícios, com os músculos trabalhados a vermelho.
+- Treinos com planos, repetição de treinos antigos com as cargas da última vez, cronómetro de descanso, recordes e mais de 150 exercícios, com os músculos trabalhados a vermelho.
 - Mapa de fadiga muscular, cardio e medidas corporais.
 
 | Hábitos | Saúde e treino |

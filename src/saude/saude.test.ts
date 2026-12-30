@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Serie, Treino } from '../base/tipos'
-import { diasAteRecuperar, fadiga, itemDoPlano, recordes, segundos, seriesPorMusculo, ultimaVez, volume } from './calculo'
+import { acertarTempo, anterior, diasAteRecuperar, fadiga, itemDoPlano, itensDoTreino, recordes, repetirItem, segundos, seriesPorMusculo, ultimaVez, volume } from './calculo'
 import { biblioteca, INCLUIDOS, MUSCULOS, procurar } from './biblioteca'
 
 const s = (kg: number, reps: number, extra: Partial<Serie> = {}): Serie => ({ tipo: 'Normal', kg, reps, feita: true, ...extra })
@@ -29,7 +29,31 @@ describe('treino', () => {
   it('mostra a última vez e preenche o plano com essas cargas', () => {
     expect(ultimaVez([t1, t2], SUPINO)[0]!.kg).toBe(65)
     const item = itemDoPlano({ exercicioId: SUPINO, series: 3, reps: 8, kg: 40, descanso: 120 }, [t1])
-    expect(item.series.map((x) => [x.kg, x.reps, x.feita])).toEqual([[60, 8, false], [60, 8, false], [60, 8, false]])
+    expect(item.series.map((x) => [x.kg, x.reps, x.feita])).toEqual([[60, 10, false], [60, 8, false], [60, 8, false]])
+    expect(itemDoPlano({ exercicioId: SUPINO, series: 2, reps: 8, kg: 40, descanso: 120 }, []).series.map((x) => [x.kg, x.reps])).toEqual([[40, 8], [40, 8]])
+  })
+  it('repetir traz cada série com a carga e as repetições da última vez, mesmo num treino mais antigo', () => {
+    const recente = treino('3', '2027-01-08T18:00:00Z', '2027-01-08T19:00:00Z', SUPINO, [s(20, 11), s(25, 10), s(30, 5)])
+    const [velho] = t1.itens
+    expect(repetirItem(recente.itens[0]!, [t1, recente]).series.map((x) => [x.kg, x.reps, x.feita])).toEqual([[20, 11, false], [25, 10, false], [30, 5, false]])
+    // O aquecimento mantém-se, e as séries a valer não recebem a carga dele.
+    expect(repetirItem({ ...velho!, series: velho!.series.slice(0, 3) }, [t1, recente]).series.map((x) => [x.tipo, x.kg, x.reps])).toEqual([['Aquecimento', 20, 10], ['Normal', 20, 11], ['Normal', 25, 10]])
+  })
+  it('a coluna Anterior não confunde o aquecimento com as séries a valer', () => {
+    expect(anterior(ultimaVez([t1], SUPINO), [s(0, 0), s(0, 0), s(0, 0)], 0)).toMatchObject({ kg: 60, reps: 10 })
+    expect(anterior(ultimaVez([t1], SUPINO), [s(0, 0), s(0, 0), s(0, 0)], 2)).toBeUndefined()
+  })
+  it('um treino feito passa a plano, sem contar o aquecimento', () => {
+    expect(itensDoTreino(t1)).toEqual([{ exercicioId: SUPINO, series: 2, reps: 10, kg: 60, descanso: 90 }])
+  })
+  it('acerta o início e a duração de um treino', () => {
+    const local = { ...t1, inicio: new Date(2027, 0, 4, 18, 0, 30).toISOString(), fim: new Date(2027, 0, 5, 14, 0, 30).toISOString() }
+    const agora = new Date(2027, 0, 6).getTime()
+    expect(acertarTempo(local, '2027-01-05', '13:00', 60, agora)).toEqual({ inicio: new Date(2027, 0, 5, 13, 0).toISOString(), fim: new Date(2027, 0, 5, 14, 0).toISOString() })
+    // Sem mexer em nada, os segundos ficam como estavam.
+    expect(acertarTempo(local, '2027-01-04', '18:00', 1200, agora)).toEqual({ inicio: local.inicio, fim: local.fim })
+    expect(() => acertarTempo(local, '2027-01-07', '13:00', 60, agora)).toThrow('futuro')
+    expect(() => acertarTempo(local, '2027-01-04', '18:00', 0, agora)).toThrow('duração')
   })
   it('só há recorde quando se bate uma carga anterior', () => {
     expect(recordes([t1, t2], t2)).toEqual([{ exercicioId: SUPINO, kg: 65 }])

@@ -5,6 +5,7 @@ import type { Exercicio } from './biblioteca'
 
 export const terminados = (ts: Treino[]) => ts.filter((t) => t.fim).sort((a, b) => b.inicio.localeCompare(a.inicio))
 export const diaTreino = (t: Treino) => iso(new Date(t.inicio))
+export const horaTreino = (t: Treino) => new Date(t.inicio).toTimeString().slice(0, 5)
 export const segundos = (t: Treino, agora: number) => ((t.fim ? Date.parse(t.fim) : agora) - Date.parse(t.inicio)) / 1000
 
 /** Séries que contam: feitas e sem ser aquecimento. */
@@ -21,6 +22,45 @@ export function ultimaVez(ts: Treino[], exercicioId: string): Serie[] {
   return []
 }
 
+const aquece = (s: Serie) => s.tipo === 'Aquecimento'
+
+/** Série da última vez que corresponde à série `j`. O aquecimento só se compara com aquecimento. */
+export function anterior(antes: Serie[], series: Serie[], j: number): Serie | undefined {
+  const igual = (s: Serie) => aquece(s) === aquece(series[j]!)
+  return antes.filter(igual)[series.slice(0, j).filter(igual).length]
+}
+
+/** O mesmo exercício por fazer, com a carga e as repetições da última vez em cada série. */
+export function repetirItem(item: ItemTreino, ts: Treino[]): ItemTreino {
+  const antes = ultimaVez(ts, item.exercicioId)
+  return {
+    ...item,
+    series: item.series.map((s, j) => {
+      const a = anterior(antes, item.series, j) ?? antes.findLast((x) => aquece(x) === aquece(s)) ?? s
+      return { tipo: s.tipo, kg: a.kg, reps: a.reps, feita: false }
+    }),
+  }
+}
+
+/** Exercícios de um treino feito, para o guardar como plano. */
+export const itensDoTreino = (t: Treino): ItemPlano[] => t.itens.flatMap((i) => {
+  const series = seriesValidas(i)
+  return series.length ? [{ exercicioId: i.exercicioId, series: series.length, reps: series[0]!.reps, kg: series[0]!.kg, descanso: i.descanso }] : []
+})
+
+export const minutosTreino = (t: Treino, agora: number) => Math.max(1, Math.round(segundos(t, agora) / 60))
+
+/** Novo início e fim de um treino. O que não mudou fica como estava, com os segundos. */
+export function acertarTempo(t: Treino, data: string, hora: string, minutos: number, agora: number): { inicio: string; fim: string } {
+  const mudou = data !== diaTreino(t) || hora !== horaTreino(t)
+  const inicio = mudou ? Date.parse(`${data}T${hora}`) : Date.parse(t.inicio)
+  if (Number.isNaN(inicio)) throw new Error('Escolhe o dia e a hora de início.')
+  if (inicio > agora) throw new Error('O início não pode ser no futuro.')
+  if (minutos < 1 || minutos > 1440) throw new Error('A duração tem de estar entre 1 minuto e 24 horas (1440 minutos).')
+  const dura = minutos === minutosTreino(t, agora) ? segundos(t, agora) * 1000 : minutos * 60_000
+  return { inicio: new Date(inicio).toISOString(), fim: new Date(inicio + dura).toISOString() }
+}
+
 export const cargaMaxima = (t: Treino, exercicioId: string) =>
   Math.max(0, ...t.itens.filter((i) => i.exercicioId === exercicioId).flatMap((i) => seriesValidas(i).map((s) => s.kg)))
 
@@ -34,14 +74,9 @@ export function recordes(ts: Treino[], t: Treino): { exercicioId: string; kg: nu
   })
 }
 
-/** Item de treino a partir de um plano, já com as cargas da última vez. */
+/** Item de treino a partir de um plano, já com as cargas e as repetições da última vez. */
 export function itemDoPlano(p: ItemPlano, ts: Treino[]): ItemTreino {
-  const antes = ultimaVez(ts, p.exercicioId).filter((s) => s.tipo !== 'Aquecimento')
-  return {
-    exercicioId: p.exercicioId,
-    descanso: p.descanso,
-    series: Array.from({ length: p.series }, (_, i) => ({ tipo: 'Normal', kg: antes[i]?.kg ?? antes.at(-1)?.kg ?? p.kg, reps: p.reps, feita: false })),
-  }
+  return repetirItem({ exercicioId: p.exercicioId, descanso: p.descanso, series: Array.from({ length: p.series }, () => ({ tipo: 'Normal', kg: p.kg, reps: p.reps, feita: false })) }, ts)
 }
 
 /** Séries por músculo desde uma data. Os músculos secundários contam metade. */

@@ -4,10 +4,11 @@ import { duracao, lerNumero, num } from '../base/numeros'
 import type { ItemTreino, Serie, TipoSerie, Treino } from '../base/tipos'
 import { Icone } from '../ui/icones'
 import { Cabeca, Cartao, Folha, ir, useAgora, useVivos, Vazio } from '../ui/ui'
-import { recordes, segundos, totalSeries, ultimaVez, volume } from './calculo'
+import { anterior, recordes, segundos, totalSeries, ultimaVez, volume } from './calculo'
 import type { Exercicio } from './biblioteca'
 import { Execucao, Miniatura } from './Execucao'
 import { Escolher, useBiblioteca } from './Exercicios'
+import { AcertarTreino, GuardarPlano } from './Treinos'
 import './treino.css'
 
 const TIPOS: [TipoSerie, string][] = [['Normal', ''], ['Aquecimento', 'A'], ['Drop set', 'D'], ['Falha', 'F']]
@@ -56,6 +57,7 @@ function Numero({ valor, rotulo, gravar }: { valor: number; rotulo: string; grav
 function Fim({ treino, treinos }: { treino: Treino; treinos: Treino[] }) {
   const bib = useBiblioteca()
   const rec = recordes(treinos, treino)
+  const [plano, setPlano] = useState(false)
   return (
     <>
       <Cabeca titulo="Treino terminado" sub={treino.nome} />
@@ -65,7 +67,9 @@ function Fim({ treino, treinos }: { treino: Treino; treinos: Treino[] }) {
         <Cartao titulo="Séries"><p className="valor">{totalSeries(treino)}</p></Cartao>
       </div>
       <div style={{ margin: '14px 0' }}><Cartao titulo="Recordes">{rec.length ? <ul className="lista">{rec.map((r) => <li key={r.exercicioId}><span className="cresce">{bib.get(r.exercicioId)?.nome}</span><strong className="numero">{num(r.kg)} kg</strong></li>)}</ul> : <p className="nota">Sem recordes de carga desta vez. O treino conta na mesma.</p>}</Cartao></div>
-      <button className="bt ouro" onClick={() => ir('saude')}>Ver painel de saúde</button>
+      <div className="linha"><button className="bt ouro" onClick={() => ir('saude')}>Ver painel de saúde</button>
+        {!treino.planoId && <button className="bt" onClick={() => setPlano(true)}>Guardar como plano</button>}</div>
+      {plano && <GuardarPlano treino={treino} fechar={() => setPlano(false)} />}
     </>
   )
 }
@@ -78,6 +82,7 @@ export function TreinoAtivo() {
   const [ate, setAte] = useState(() => Number(localStorage.getItem(DESCANSO)) || 0)
   const [escolher, setEscolher] = useState(false)
   const [terminar, setTerminar] = useState(false)
+  const [acertar, setAcertar] = useState(false)
   const [opcoes, setOpcoes] = useState<number | null>(null)
   const [ver, setVer] = useState<Exercicio | null>(null)
   const [acabado, setAcabado] = useState<string | null>(null)
@@ -98,10 +103,10 @@ export function TreinoAtivo() {
     mudarSerie(k, s, { feita })
     if (feita && descanso > 0) mudarDescanso(Date.now() + descanso * 1000)
   }
-  async function acabar() {
+  async function acabar(m: Pick<Treino, 'nome' | 'inicio' | 'fim'>) {
     // Só ficam as séries feitas.
     await alterar('treinos', id, (t) => ({
-      fim: new Date().toISOString(),
+      ...m,
       itens: t.itens.map((i) => ({ ...i, series: i.series.filter((s) => s.feita) })).filter((i) => i.series.length),
     }))
     mudarDescanso(0)
@@ -114,7 +119,7 @@ export function TreinoAtivo() {
   return (
     <div className="treino">
       <div className="topo-treino">
-        <div><h1 className="corta">{treino.nome}</h1><p className="nota numero">{duracao(segundos(treino, agora))} · {feitas} de {todas} séries · {num(volume(treino), 0)} kg</p></div>
+        <button className="acertar" title="Mudar nome ou hora de início" onClick={() => setAcertar(true)}><h1 className="corta">{treino.nome}</h1><span className="nota numero">{duracao(segundos(treino, agora))} · {feitas} de {todas} séries · {num(volume(treino), 0)} kg</span></button>
         <button className="bt ouro" onClick={() => setTerminar(true)}>Terminar</button>
       </div>
       {treino.itens.map((item, k) => {
@@ -126,15 +131,16 @@ export function TreinoAtivo() {
               <button className="opcoes" aria-label={`Opções de ${e?.nome ?? 'exercício apagado'}`} onClick={() => setOpcoes(k)}><Icone nome="pontos" /></button></header>
             <div className="series">
               <span>Série</span><span>Anterior</span><span>kg</span><span>Reps</span><span />
-              {item.series.map((s, j) => (
-                <div key={j} className={`serie ${s.feita ? 'feita' : ''}`}>
+              {item.series.map((s, j) => {
+                const a = anterior(antes, item.series, j)
+                return <div key={j} className={`serie ${s.feita ? 'feita' : ''}`}>
                   <select aria-label={`Tipo da série ${j + 1}`} value={s.tipo} onChange={(e) => mudarSerie(k, j, { tipo: e.target.value as TipoSerie })}>{TIPOS.map(([t, letra]) => <option key={t} value={t}>{letra || j + 1}{t === s.tipo ? '' : ` · ${t}`}</option>)}</select>
-                  <span className="nota numero">{antes[j] ? `${num(antes[j].kg)} × ${antes[j].reps}` : '—'}</span>
+                  <span className="nota numero">{a ? `${num(a.kg)} × ${a.reps}` : '—'}</span>
                   <Numero valor={s.kg} rotulo={`Carga da série ${j + 1}`} gravar={(kg) => mudarSerie(k, j, { kg })} />
                   <Numero valor={s.reps} rotulo={`Repetições da série ${j + 1}`} gravar={(reps) => mudarSerie(k, j, { reps: Math.round(reps) })} />
                   <button className="feita-bt" role="checkbox" aria-checked={s.feita} aria-label={`Série ${j + 1} feita`} onClick={() => marcar(k, j, !s.feita, item.descanso)}><Icone nome="visto" tamanho={18} /></button>
                 </div>
-              ))}
+              })}
             </div>
             <button className="mais-serie" onClick={() => mudarItem(k, (i) => ({ ...i, series: [...i.series, { tipo: 'Normal', kg: i.series.at(-1)?.kg ?? 0, reps: i.series.at(-1)?.reps ?? 10, feita: false }] }))}><Icone nome="mais" tamanho={16} />Série</button>
           </section>
@@ -143,8 +149,8 @@ export function TreinoAtivo() {
       <button className="bt largo" style={{ marginTop: 16 }} onClick={() => setEscolher(true)}><Icone nome="mais" />Juntar exercício</button>
       {ate > 0 && <Descanso key={ate} ate={ate} mudar={mudarDescanso} />}
       {escolher && <Folha titulo="Juntar exercício" fechar={() => setEscolher(false)}><Escolher escolher={(e) => {
-        const antes = ultimaVez(treinos, e.id)[0]
-        mudarItens((is) => [...is, { exercicioId: e.id, descanso: 90, series: Array.from({ length: 3 }, () => ({ tipo: 'Normal' as const, kg: antes?.kg ?? 0, reps: antes?.reps ?? 10, feita: false })) }])
+        const antes = ultimaVez(treinos, e.id)
+        mudarItens((is) => [...is, { exercicioId: e.id, descanso: 90, series: antes.length ? antes.map((s) => ({ ...s, feita: false })) : Array.from({ length: 3 }, () => ({ tipo: 'Normal' as const, kg: 0, reps: 10, feita: false })) }])
         setEscolher(false)
       }} /></Folha>}
       {opcoes !== null && aMudar && <Folha titulo={bib.get(aMudar.exercicioId)?.nome ?? 'Exercício apagado'} fechar={() => setOpcoes(null)}>
@@ -156,10 +162,11 @@ export function TreinoAtivo() {
         </div>
       </Folha>}
       {ver && <Folha titulo={ver.nome} fechar={() => setVer(null)}><Execucao exercicio={ver} /></Folha>}
+      {acertar && <Folha titulo="Mudar treino" fechar={() => setAcertar(false)}><AcertarTreino treino={treino} comDuracao={false} botao="Guardar" gravar={({ nome, inicio }) => alterar('treinos', id, { nome, inicio })} /></Folha>}
       {terminar && <Folha titulo="Terminar treino?" fechar={() => setTerminar(false)}>
         <div className="pilha">
           <p className="nota">{feitas ? `${feitas === 1 ? '1 série feita' : `${feitas} séries feitas`}.${feitas < todas ? ' As que estão por fazer não ficam registadas.' : ''}` : 'Ainda não marcaste nenhuma série.'}</p>
-          {feitas > 0 && <button className="bt ouro" onClick={acabar}>Terminar e guardar</button>}
+          {feitas > 0 && <AcertarTreino treino={treino} comDuracao botao="Terminar e guardar" gravar={acabar} />}
           <button className="bt perigo" onClick={async () => { mudarDescanso(0); await apagar('treinos', id); ir('saude/treinos') }}>Descartar treino</button>
         </div>
       </Folha>}
