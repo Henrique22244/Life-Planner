@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Todas as noites de semana, para a cotação do PPR.
+  schedule:
+    - cron: '37 20 * * 1-5'
 
 permissions:
   contents: read
@@ -31,6 +34,9 @@ jobs:
       # Se um teste falhar, a versão que está publicada fica como estava.
       - run: npm test
       - run: npm run build
+      # Depois do build, para não entrar na cópia offline. Se falhar, publica-se na mesma e a app fica com o último preço.
+      - run: node scripts/cotacao-ppr.mjs dist/fundos.json
+        continue-on-error: true
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -4,6 +4,7 @@ import { adiantarHistorico } from './base/historico'
 import { manterSincronizado } from './base/nuvem'
 import { Definicoes } from './definicoes/Definicoes'
 import { Estante } from './estante/Estante'
+import { manterCotacoes } from './financas/cotacoes'
 import { Financas } from './financas/Financas'
 import { lancarFixas } from './financas/recorrentes'
 import { Inicio } from './inicio/Inicio'
@@ -50,6 +51,7 @@ export function App() {
   }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [area, secao])
   useEffect(() => { if (aberta) { lancarFixas(); juntarHabitosNovos(); return manterSincronizado() } }, [aberta])
+  useEffect(() => { if (aberta) return manterCotacoes() }, [aberta])
   if (!aberta) return <Trinco abrir={() => setAberta(true)} />
   return (
     <div className="app" data-area={area || 'planeador'}>

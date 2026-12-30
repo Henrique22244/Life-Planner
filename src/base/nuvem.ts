@@ -333,6 +333,8 @@ async function trocar() {
 }
 
 let aCorrer: Promise<void> | null = null
+/** Acaba quando acabar a sincronização que estiver a decorrer. */
+export const emCurso = () => aCorrer ?? Promise.resolve()
 /** Recebe, junta e envia. Nunca falha para fora: o erro fica à vista nas Definições. */
 export function sincronizar(): Promise<void> {
   return (aCorrer ??= (async () => {

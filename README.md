@@ -56,6 +56,7 @@ Uma aplicação para as tarefas, outra para os hábitos, outra para o treino e u
 
 - Receitas e despesas, movimentos fixos lançados todos os meses e orçamento por categoria.
 - Carteiras de investimento e património no fim de cada mês, ativo a ativo.
+- Preços das ações, ETF e criptomoedas pela internet; sem ligação, fica o último. Ver [como funciona](docs/cotacoes.md).
 - Projeção de poupança até à reforma.
 - Mapa dos países visitados e plano dia a dia de cada viagem.
 
@@ -94,6 +95,7 @@ Quando há uma versão nova, a aplicação avisa e atualiza ao tocar no aviso.
 ## Dados e privacidade
 
 - Os registos ficam na base de dados do navegador (IndexedDB). Só saem do aparelho se entrares numa conta, e vão cifrados com uma chave que a tua palavra-passe protege.
+- Para atualizar os preços, a app envia os tickers dos teus ativos à Alpha Vantage e à Coinbase. Quantidades e valores não são enviados.
 - O PIN de quatro algarismos bloqueia o ecrã, mas **não cifra os dados**.
 - Apagar os dados do navegador apaga também os registos. Exporta uma cópia com regularidade.
 
