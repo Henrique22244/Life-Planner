@@ -31,6 +31,7 @@ function VistaMes() {
   const p = patrimonio(f, mes)
   const ultimo = ultimoPatrimonio(f)
   const fecho = f.meses.find((m) => m.mes === mes)
+  const porGuardar = fecho?.valores && p !== null ? p - (fecho.conta ?? 0) - soma(Object.values(fecho.valores), (v) => v) : 0
   const doMes = f.movimentos.filter((m) => m.data.startsWith(mes))
   const porNatureza = porNaturezaDe(doMes.filter((m) => m.tipo === 'despesa'))
   useEffect(() => { lancarFixas() }, [])
@@ -57,6 +58,7 @@ function VistaMes() {
             <p className="valor">{eur(p)}</p>
             {fecho && fecho.patrimonioManual === null && <table className="tabela" style={{ marginTop: 12 }}><tbody>
               {fecho.valores ? Object.entries(fecho.valores).map(([id, v]) => <tr key={id}><td>{f.ativos.find((a) => a.id === id)?.nome ?? 'Ativo apagado'}</td><td className="d">{eur(v)}</td></tr>) : <tr><td>Ativos</td><td className="d">{eur(fecho.posicoes)}</td></tr>}
+              {porGuardar >= 0.01 && <tr><td className="fraco">Por guardar, ao preço atual</td><td className="d">{eur(porGuardar)}</td></tr>}
               <tr><td>Conta</td><td className="d">{eur(fecho.conta)}</td></tr>
             </tbody></table>}
           </Cartao>

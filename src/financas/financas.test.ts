@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { alterar, apagar, db, NOMES_TABELAS, vivos } from '../base/db'
 import { anos, comValores, patrimonio, projetar, resumoAtivos, totais, type DadosFinancas } from './calculo'
+import { guardarMes } from './guardarMes'
 import { importarCotacoes, importarFinancasAntigas } from './importar'
 
 const antigo = JSON.stringify({
@@ -44,14 +45,32 @@ describe('totais', () => {
   })
   it('património do mês: soma do valor final de cada ativo com a conta', async () => {
     const d = await ler()
-    const m = { ...d.meses[0]!, mes: '2027-01', conta: 500.1, patrimonioManual: null, ...comValores({ a: 800.25, b: 50, c: null }, undefined) }
+    const m = { ...d.meses[0]!, mes: '2027-01', conta: 500.1, patrimonioManual: null, ...comValores(d, { a: 800.25, b: 50, c: null }, undefined, false) }
     expect(m).toMatchObject({ posicoes: 850.25, valores: { a: 800.25, b: 50 } })
     expect(patrimonio({ ...d, meses: [m] }, '2027-01', '2027-06')).toBeCloseTo(1350.35)
   })
-  it('sem valores por ativo mantém o total antigo, e sem ativos conta só a conta', () => {
-    expect(comValores({ a: null }, { posicoes: 850 })).toEqual({ posicoes: 850 })
-    expect(comValores({ a: null }, { posicoes: 850, valores: { a: 850 } })).toEqual({ posicoes: null })
-    expect(comValores({}, undefined)).toEqual({ posicoes: 0 })
+  it('sem valores por ativo mantém o total antigo, e sem ativos conta só a conta', async () => {
+    const d = await ler()
+    expect(comValores(d, {}, { posicoes: 850 }, true)).toEqual({ posicoes: 850 })
+    expect(comValores(d, { a: null }, { posicoes: 850, valores: { a: 850 } }, false)).toEqual({ posicoes: null, valores: {} })
+    expect(comValores({ ...d, ativos: [] }, {}, undefined, true)).toEqual({ posicoes: 0, valores: {} })
+  })
+  it('um valor guardado não muda com o preço; os outros continuam a seguir', async () => {
+    const [a, b] = (await ler()).ativos.sort((x, y) => y.nome.localeCompare(x.nome)) // Mundo: 40 unidades; Cash: 1
+    await guardarMes(await ler(), '2026-12', true, { valores: { [a!.id]: 412.5 } })
+    await guardarMes(await ler(), '2026-12', true, { conta: 100 })
+    expect(patrimonio(await ler(), '2026-12', '2026-12')).toBe(100 + 412.5 + 10)
+    await alterar('ativos', a!.id, { preco: 99 }); await alterar('ativos', b!.id, { preco: 20 })
+    const d = await ler()
+    expect(d.meses.find((m) => m.mes === '2026-12')!.valores).toEqual({ [a!.id]: 412.5 })
+    expect(patrimonio(d, '2026-12', '2026-12')).toBe(100 + 412.5 + 20)
+    // Passado o mês, fica o total do momento em que se guardou.
+    expect(patrimonio(d, '2026-12', '2027-03')).toBe(100 + 412.5 + 10)
+  })
+  it('dois valores guardados ao mesmo tempo ficam os dois', async () => {
+    const d = await ler()
+    await Promise.all([guardarMes(d, '2026-12', true, { valores: { x: 1 } }), guardarMes(d, '2026-12', true, { valores: { y: 2 } }), guardarMes(d, '2026-12', true, { notas: 'n' })])
+    expect((await ler()).meses.find((m) => m.mes === '2026-12')).toMatchObject({ valores: { x: 1, y: 2 }, notas: 'n' })
   })
   it('o ano de 2027 existe mesmo sem movimentos', async () => {
     expect(anos(await ler())).toContain(2027)

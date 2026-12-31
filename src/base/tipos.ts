@@ -201,9 +201,9 @@ export interface Dividendo extends Registo {
 export interface Mes extends Registo {
   mes: string
   conta: number | null
-  /** Soma dos valores finais dos ativos. */
+  /** Soma dos valores finais dos ativos. Os que estavam por guardar contam pelo valor desse momento. */
   posicoes: number | null
-  /** Valor final de cada ativo, por id. Falta nos meses que só têm o total. */
+  /** Valor final guardado de cada ativo, por id. Falta nos meses que só têm o total. */
   valores?: Record<string, number>
   patrimonioManual: number | null
   notas: string

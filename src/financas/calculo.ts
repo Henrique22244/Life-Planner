@@ -94,7 +94,7 @@ export function resumoAtivos(d: DadosFinancas, ativos: Ativo[]): ResumoAtivo {
 
 /**
  * Património no fim de um mês. Um valor escrito à mão ganha; senão é a conta bancária
- * mais as posições fixadas nesse mês. No mês atual, sem posições fixadas, usa os
+ * mais as posições fixadas nesse mês. No mês atual, os ativos por guardar usam os
  * preços mais recentes.
  */
 export function patrimonio(d: DadosFinancas, mes: string, mesAtual = hoje().slice(0, 7)): number | null {
@@ -102,17 +102,23 @@ export function patrimonio(d: DadosFinancas, mes: string, mesAtual = hoje().slic
   if (!m) return null
   if (m.patrimonioManual !== null) return m.patrimonioManual
   if (m.conta === null) return null
-  const posicoes = m.posicoes ?? (mes === mesAtual ? resumoAtivos(d, d.ativos).valor : null)
+  const aberto = mes === mesAtual && (m.valores || m.posicoes === null)
+  const posicoes = aberto ? comValores(d, {}, { posicoes: null, valores: m.valores }, true).posicoes : m.posicoes
   return posicoes === null ? null : m.conta + posicoes
 }
 
-/** Junta os valores finais de cada ativo ao mês. Sem nenhum preenchido, mantém o total que já existia. */
-export function comValores(valores: Record<string, number | null>, atual: Pick<Mes, 'posicoes' | 'valores'> | undefined): Pick<Mes, 'posicoes' | 'valores'> {
-  const cheios = Object.entries(valores).filter((x): x is [string, number] => x[1] !== null)
-  if (cheios.length) return { valores: Object.fromEntries(cheios), posicoes: Math.round(soma(cheios, ([, v]) => v) * 100) / 100 }
-  if (!Object.keys(valores).length) return { posicoes: atual?.posicoes ?? 0 }
-  return { posicoes: atual?.valores ? null : atual?.posicoes ?? null }
+/**
+ * Junta valores acabados de guardar aos que o mês já tinha; null solta um valor. Os guardados não mudam
+ * mais, e os ativos por guardar entram no total pelo preço de agora, se o mês ainda for recente.
+ */
+export function comValores(d: DadosFinancas, novos: Record<string, number | null>, atual: Pick<Mes, 'posicoes' | 'valores'> | undefined, recente: boolean): Pick<Mes, 'posicoes' | 'valores'> {
+  // Sem valores novos não se mexe num total antigo.
+  if (!Object.keys(novos).length && atual && atual.posicoes !== null && (!atual.valores || !recente)) return { posicoes: atual.posicoes, ...(atual.valores && { valores: atual.valores }) }
+  const valores = Object.fromEntries(Object.entries({ ...atual?.valores, ...novos }).filter((x): x is [string, number] => x[1] !== null))
+  if (!recente && d.ativos.length && !Object.keys(valores).length) return { valores, posicoes: null }
+  return { valores, posicoes: Math.round((soma(Object.values(valores), (v) => v) + (recente ? porGuardar(d, valores) : 0)) * 100) / 100 }
 }
+const porGuardar = (d: DadosFinancas, valores: Record<string, number>) => soma(d.ativos.filter((a) => !(a.id in valores)), (a) => resumoAtivo(d, a).valor)
 
 export function ultimoPatrimonio(d: DadosFinancas): { mes: string; valor: number } | null {
   for (const mes of d.meses.map((m) => m.mes).sort().reverse()) {

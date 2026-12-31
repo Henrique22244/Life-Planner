@@ -95,7 +95,7 @@ Quando há uma versão nova, a aplicação avisa e atualiza ao tocar no aviso.
 ## Dados e privacidade
 
 - Os registos ficam na base de dados do navegador (IndexedDB). Só saem do aparelho se entrares numa conta, e vão cifrados com uma chave que a tua palavra-passe protege.
-- Para atualizar os preços, a app envia os tickers dos teus ativos à Alpha Vantage e à Coinbase. Quantidades e valores não são enviados.
+- Para atualizar os preços, a app envia os tickers dos teus ativos à TradingView e à Coinbase. Quantidades e valores não são enviados.
 - O PIN de quatro algarismos bloqueia o ecrã, mas **não cifra os dados**.
 - Apagar os dados do navegador apaga também os registos. Exporta uma cópia com regularidade.
 
