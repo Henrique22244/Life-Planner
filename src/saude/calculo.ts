@@ -2,6 +2,7 @@ import { iso } from '../base/datas'
 import { soma } from '../base/numeros'
 import type { ItemPlano, ItemTreino, Serie, Treino } from '../base/tipos'
 import type { Exercicio } from './biblioteca'
+import { diasDe } from './recuperacao'
 
 export const terminados = (ts: Treino[]) => ts.filter((t) => t.fim).sort((a, b) => b.inicio.localeCompare(a.inicio))
 export const diaTreino = (t: Treino) => iso(new Date(t.inicio))
@@ -95,39 +96,39 @@ export function seriesPorMusculo(ts: Treino[], bib: Map<string, Exercicio>, desd
   return m
 }
 
-const DIAS_RECUPERACAO = 4
 const SERIES_FADIGA = 12
 /** Dias que faltam para cada músculo treinado recuperar. */
 export function diasAteRecuperar(ts: Treino[], bib: Map<string, Exercicio>, agora: number): Map<string, number> {
   const m = new Map<string, number>()
   for (const t of terminados(ts)) {
-    const faltam = Math.ceil(DIAS_RECUPERACAO - Math.max(0, agora - Date.parse(t.fim)) / 86_400_000)
-    if (faltam <= 0) continue
+    const passaram = Math.max(0, agora - Date.parse(t.fim)) / 86_400_000
     for (const i of t.itens) {
       const e = bib.get(i.exercicioId)
       if (!e || !seriesValidas(i).length) continue
-      for (const s of [e.musculo, ...e.secundarios]) m.set(s, Math.max(m.get(s) ?? 0, faltam))
+      for (const s of [e.musculo, ...e.secundarios]) {
+        const faltam = Math.ceil(diasDe(s) - passaram)
+        if (faltam > 0) m.set(s, Math.max(m.get(s) ?? 0, faltam))
+      }
     }
   }
   return m
 }
 
 /**
- * Fadiga estimada por músculo, de 0 a 1: séries dos últimos 4 dias, que perdem peso
- * à medida que o tempo passa. 12 séries acabadas de fazer valem 1.
+ * Fadiga estimada por músculo, de 0 a 1: séries recentes, que perdem peso à medida
+ * que o tempo passa, até ao fim da recuperação de cada músculo. 12 séries acabadas de fazer valem 1.
  */
 export function fadiga(ts: Treino[], bib: Map<string, Exercicio>, agora: number): Map<string, number> {
   const m = new Map<string, number>()
   for (const t of terminados(ts)) {
-    const dias = (agora - Date.parse(t.fim)) / 86_400_000
-    if (dias >= DIAS_RECUPERACAO) break
-    const peso = (1 - Math.max(0, dias) / DIAS_RECUPERACAO) / SERIES_FADIGA
+    const dias = Math.max(0, agora - Date.parse(t.fim)) / 86_400_000
     for (const i of t.itens) {
       const e = bib.get(i.exercicioId)
       if (!e) continue
-      const n = seriesValidas(i).length * peso
-      m.set(e.musculo, (m.get(e.musculo) ?? 0) + n)
-      for (const s of e.secundarios) m.set(s, (m.get(s) ?? 0) + n / 2)
+      const n = seriesValidas(i).length / SERIES_FADIGA
+      const juntar = (s: string, v: number) => { if (dias < diasDe(s)) m.set(s, (m.get(s) ?? 0) + v * (1 - dias / diasDe(s))) }
+      juntar(e.musculo, n)
+      for (const s of e.secundarios) juntar(s, n / 2)
     }
   }
   for (const [k, v] of m) m.set(k, Math.min(1, v))

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Serie, Treino } from '../base/tipos'
 import { acertarTempo, anterior, diasAteRecuperar, fadiga, itemDoPlano, itensDoTreino, recordes, repetirItem, segundos, seriesPorMusculo, ultimaVez, volume } from './calculo'
+import { DIAS_RECUPERACAO } from './recuperacao'
 import { biblioteca, INCLUIDOS, MUSCULOS, procurar } from './biblioteca'
 
 const s = (kg: number, reps: number, extra: Partial<Serie> = {}): Serie => ({ tipo: 'Normal', kg, reps, feita: true, ...extra })
@@ -59,9 +60,11 @@ describe('treino', () => {
     expect(recordes([t1, t2], t2)).toEqual([{ exercicioId: SUPINO, kg: 65 }])
     expect(recordes([t1, t2], t1)).toEqual([])
   })
-  it('conta séries por músculo, com secundários a metade, e a fadiga passa em 4 dias', () => {
+  it('conta séries por músculo, com secundários a metade, e a fadiga passa com o tempo de cada músculo', () => {
     expect(Object.fromEntries(seriesPorMusculo([t1], bib, '2027-01-01'))).toEqual({ Peito: 2, Tríceps: 1, Ombros: 1 })
     expect(fadiga([t1], bib, Date.parse(t1.fim)).get('Peito')).toBeCloseTo(2 / 12)
+    // Ao fim de 3 dias, o tríceps e os ombros já recuperaram e o peito ainda não.
+    expect([...fadiga([t1], bib, Date.parse('2027-01-07T19:00:00Z')).keys()]).toEqual(['Peito'])
     expect(fadiga([t1], bib, Date.parse('2027-01-08T19:00:00Z')).size).toBe(0)
   })
 })
@@ -70,5 +73,11 @@ describe('recuperação', () => {
   it('diz quantos dias faltam a cada músculo, contando do último treino', () => {
     expect(diasAteRecuperar([t1, t2], bib, Date.parse('2027-01-07T19:00:00Z')).get('Peito')).toBe(3)
     expect(diasAteRecuperar([t1, t2], bib, Date.parse('2027-01-11T19:00:00Z')).size).toBe(0)
+  })
+  it('cada músculo tem o seu tempo', () => {
+    const m = diasAteRecuperar([t1], bib, Date.parse('2027-01-05T19:00:00Z'))
+    expect(Object.fromEntries(m)).toEqual({ Peito: 3, Tríceps: 2, Ombros: 2 })
+    expect(DIAS_RECUPERACAO.Gémeos).toBeLessThan(DIAS_RECUPERACAO.Quadríceps)
+    expect(DIAS_RECUPERACAO.Quadríceps).toBeLessThan(DIAS_RECUPERACAO.Posteriores)
   })
 })
