@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { vivos, type NomeTabela, type Tabelas } from '../base/db'
 import { lerNumero } from '../base/numeros'
+import { CampoTempo, ComSugestoes, Escolha, type Opcao } from './Escolha'
 import { Icone, type NomeIcone } from './icones'
 
 /* Navegação por #/area/seccao: funciona offline e no GitHub Pages sem servidor. */
@@ -161,7 +162,9 @@ export interface Campo {
   n: string
   r: string
   t?: 'texto' | 'numero' | 'data' | 'hora' | 'area' | 'escolha' | 'sim' | 'email' | 'palavra' | 'palavra-nova'
-  op?: readonly (string | readonly [valor: string, nome: string])[]
+  op?: readonly Opcao[]
+  /** Desenho de cada opção de uma escolha. */
+  desenho?: (valor: string) => ReactNode
   /** Sugestões para campos de texto livre. */
   sugestoes?: readonly string[]
   obrig?: boolean
@@ -171,26 +174,22 @@ export interface Campo {
 }
 type Valores = Record<string, unknown>
 
+function EntradaEscolha({ c, v }: { c: Campo; v: string }) {
+  const [valor, setValor] = useState(v)
+  return <Escolha className="campo-escolha" nome={c.n} rotulo={c.r} opcoes={c.op!} valor={valor} mudar={setValor} desenho={c.desenho} />
+}
+
 function Entrada({ c, v }: { c: Campo; v: unknown }) {
   const comum = { name: c.n, required: c.obrig, placeholder: c.dica }
   if (c.t === 'area') return <textarea {...comum} defaultValue={String(v ?? '')} />
   if (c.t === 'sim') return <input type="checkbox" name={c.n} defaultChecked={!!v} />
-  if (c.t === 'escolha') {
-    return <select name={c.n} defaultValue={String(v ?? '')}>{c.op!.map((o) => {
-      const [valor, nome] = typeof o === 'string' ? [o, o] : o
-      return <option key={valor} value={valor}>{nome}</option>
-    })}</select>
-  }
+  if (c.t === 'escolha') return <EntradaEscolha c={c} v={String(v ?? '')} />
   if (c.t === 'numero') return <input {...comum} inputMode="decimal" autoComplete="off" defaultValue={v === null || v === undefined ? '' : String(v).replace('.', ',')} />
   if (c.t === 'email') return <input {...comum} type="email" autoComplete="username" autoCapitalize="none" defaultValue={String(v ?? '')} />
   if (c.t === 'palavra' || c.t === 'palavra-nova') return <input {...comum} type="password" autoComplete={c.t === 'palavra' ? 'current-password' : 'new-password'} />
-  const tipo = c.t === 'data' ? 'date' : c.t === 'hora' ? 'time' : 'text'
-  return (
-    <>
-      <input {...comum} type={tipo} defaultValue={String(v ?? '')} autoComplete="off" list={c.sugestoes && `s-${c.n}`} />
-      {c.sugestoes && <datalist id={`s-${c.n}`}>{c.sugestoes.map((s) => <option key={s} value={s} />)}</datalist>}
-    </>
-  )
+  if (c.t === 'data' || c.t === 'hora') return <CampoTempo name={c.n} required={c.obrig} tipo={c.t === 'data' ? 'date' : 'time'} inicial={String(v ?? '')} rotulo={c.r} />
+  if (c.sugestoes) return <ComSugestoes {...comum} sugestoes={c.sugestoes} inicial={String(v ?? '')} rotulo={c.r} />
+  return <input {...comum} type="text" defaultValue={String(v ?? '')} autoComplete="off" />
 }
 
 export function Formulario({ campos, inicial, gravar, apagar, botao = 'Guardar' }: {

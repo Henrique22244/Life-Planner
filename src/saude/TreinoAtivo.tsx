@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { alterar, apagar } from '../base/db'
 import { duracao, lerNumero, num } from '../base/numeros'
 import type { ItemTreino, Serie, TipoSerie, Treino } from '../base/tipos'
+import { Escolha } from '../ui/Escolha'
 import { Icone } from '../ui/icones'
 import { Cabeca, Cartao, Folha, ir, useAgora, useVivos, Vazio } from '../ui/ui'
 import { anterior, recordes, segundos, totalSeries, ultimaVez, volume } from './calculo'
@@ -134,7 +135,7 @@ export function TreinoAtivo() {
               {item.series.map((s, j) => {
                 const a = anterior(antes, item.series, j)
                 return <div key={j} className={`serie ${s.feita ? 'feita' : ''}`}>
-                  <select aria-label={`Tipo da série ${j + 1}`} value={s.tipo} onChange={(e) => mudarSerie(k, j, { tipo: e.target.value as TipoSerie })}>{TIPOS.map(([t, letra]) => <option key={t} value={t}>{letra || j + 1}{t === s.tipo ? '' : ` · ${t}`}</option>)}</select>
+                  <Escolha className="" rotulo={`Tipo da série ${j + 1}`} valor={s.tipo} mudar={(t) => mudarSerie(k, j, { tipo: t as TipoSerie })} opcoes={TIPOS.map(([t]) => t)} curto={TIPOS.find(([t]) => t === s.tipo)![1] || j + 1} />
                   <span className="nota numero">{a ? `${num(a.kg)} × ${a.reps}` : '—'}</span>
                   <Numero valor={s.kg} rotulo={`Carga da série ${j + 1}`} gravar={(kg) => mudarSerie(k, j, { kg })} />
                   <Numero valor={s.reps} rotulo={`Repetições da série ${j + 1}`} gravar={(reps) => mudarSerie(k, j, { reps: Math.round(reps) })} />
@@ -155,8 +156,8 @@ export function TreinoAtivo() {
       }} /></Folha>}
       {opcoes !== null && aMudar && <Folha titulo={bib.get(aMudar.exercicioId)?.nome ?? 'Exercício apagado'} fechar={() => setOpcoes(null)}>
         <div className="pilha">
-          <label className="campo"><span>Descanso entre séries</span><select value={aMudar.descanso} onChange={(e) => { const descanso = Number(e.target.value); mudarItem(opcoes, (i) => ({ ...i, descanso })) }}>
-            {[...new Set([0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, aMudar.descanso])].sort((a, b) => a - b).map((n) => <option key={n} value={n}>{n ? duracao(n) : 'Sem descanso'}</option>)}</select></label>
+          <label className="campo"><span>Descanso entre séries</span><Escolha className="campo-escolha" rotulo="Descanso entre séries" valor={String(aMudar.descanso)} mudar={(d) => mudarItem(opcoes, (i) => ({ ...i, descanso: Number(d) }))}
+            opcoes={[...new Set([0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, aMudar.descanso])].sort((a, b) => a - b).map((n) => [String(n), n ? duracao(n) : 'Sem descanso'] as const)} /></label>
           {aMudar.series.length > 1 && <button className="bt" onClick={() => { mudarItem(opcoes, (i) => ({ ...i, series: i.series.slice(0, -1) })); setOpcoes(null) }}>Tirar a última série</button>}
           <button className="bt perigo" onClick={() => { mudarItens((is) => is.filter((_, i) => i !== opcoes)); setOpcoes(null) }}>Tirar exercício</button>
         </div>

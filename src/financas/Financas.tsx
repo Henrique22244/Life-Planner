@@ -4,6 +4,7 @@ import { definir } from '../base/db'
 import { eur, num, pct, soma } from '../base/numeros'
 import type { Movimento } from '../base/tipos'
 import { BarrasH, Grafico } from '../ui/graficos'
+import { Escolha } from '../ui/Escolha'
 import { arvores, Faixa } from '../ui/Faixa'
 import { Icone } from '../ui/icones'
 import { Barra, Cabeca, Cartao, Folha, Formulario, Segmentos, Vazio } from '../ui/ui'
@@ -39,7 +40,7 @@ function VistaMes() {
     <>
       <Faixa cena="jardim" n={arvores(ultimo?.valor ?? 0)} titulo={nomeMes(mes)} sub={ultimo ? `Património de ${eur(ultimo.valor, 0)}` : undefined}>
         <button className="bt icone" aria-label="Mês anterior" onClick={() => setMes(somarDias(`${mes}-01`, -1).slice(0, 7))}><Icone nome="esquerda" /></button>
-        <select className="simples" aria-label="Ano" value={mes.slice(0, 4)} onChange={(e) => setMes(`${e.target.value}-${mes.slice(5)}`)}>{[...new Set([...anos(f), Number(mes.slice(0, 4))])].sort().map((a) => <option key={a}>{a}</option>)}</select>
+        <Escolha rotulo="Ano" valor={mes.slice(0, 4)} mudar={(a) => setMes(`${a}-${mes.slice(5)}`)} opcoes={[...new Set([...anos(f), Number(mes.slice(0, 4))])].sort().map(String)} />
         <button className="bt icone" aria-label="Mês seguinte" onClick={() => setMes(somarDias(`${mes}-28`, 5).slice(0, 7))}><Icone nome="direita" /></button>
         <button className="bt ouro" onClick={() => setNovo('rapida')}><Icone nome="mais" />Despesa</button>
       </Faixa>

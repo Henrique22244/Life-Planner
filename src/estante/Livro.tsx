@@ -4,6 +4,7 @@ import { dataCompleta, hoje } from '../base/datas'
 import { alterar, apagar, criar, db } from '../base/db'
 import { lerNumero } from '../base/numeros'
 import type { Livro } from '../base/tipos'
+import { amostra } from '../ui/Escolha'
 import { Icone } from '../ui/icones'
 import { avisar, Barra, Folha, Formulario } from '../ui/ui'
 import { reduzir } from '../viagens/Fotos'
@@ -45,7 +46,7 @@ export function EditarLivro({ livro, fechar }: { livro: Partial<Livro>; fechar: 
         { n: 'titulo', r: 'Título', obrig: true }, { n: 'autor', r: 'Autor' },
         { n: 'estado', r: 'Estado', t: 'escolha', op: ['Lido', 'A ler', 'Por ler'], meio: true }, { n: 'paginas', r: 'Páginas', t: 'numero', meio: true },
         { n: 'inicio', r: 'Comecei em', t: 'data', meio: true }, { n: 'fim', r: 'Acabei em', t: 'data', meio: true },
-        { n: 'nota', r: 'Nota', t: 'escolha', op: NOTAS, meio: true }, { n: 'cor', r: 'Cor da lombada', t: 'escolha', op: CORES, meio: true },
+        { n: 'nota', r: 'Nota', t: 'escolha', op: NOTAS, meio: true }, { n: 'cor', r: 'Cor da lombada', t: 'escolha', op: CORES, desenho: amostra, meio: true },
         { n: 'resumo', r: 'Resumo breve', t: 'area' }, { n: 'frase', r: 'Frase favorita', t: 'area' },
       ]} gravar={(v) => {
         const lido = v.estado === 'Lido'

@@ -1,6 +1,8 @@
 import { hoje } from '../base/datas'
 import { alterar, apagar, criar } from '../base/db'
 import type { Habito } from '../base/tipos'
+import { amostra } from '../ui/Escolha'
+import { Icone, type NomeIcone } from '../ui/icones'
 import { Folha, Formulario, useVivos } from '../ui/ui'
 import { mudarPausa } from './folgas'
 
@@ -15,7 +17,7 @@ export function EditarHabito({ habito, fechar }: { habito: Partial<Habito>; fech
     <Folha titulo={habito.id ? 'Editar hábito' : 'Novo hábito'} fechar={fechar}>
       <Formulario inicial={{ nome: '', metaSemana: 7, evitar: false, icone: 'flor', cor: '', ligacao: '', ...habito, alvo: habito.alvo || null, passo: habito.passo || null, cadaDias: habito.cada?.dias ?? null, cadaDe: habito.cada?.de ?? hoje(), pausa: !!habito.pausas?.some((p) => !p.ate) }} campos={[
         { n: 'nome', r: 'Hábito', obrig: true },
-        { n: 'icone', r: 'Ícone', t: 'escolha', op: ICONES, meio: true }, { n: 'cor', r: 'Cor', t: 'escolha', op: CORES, meio: true },
+        { n: 'icone', r: 'Ícone', t: 'escolha', op: ICONES, desenho: (i) => <Icone nome={i as NomeIcone} tamanho={22} />, meio: true }, { n: 'cor', r: 'Cor', t: 'escolha', op: CORES, desenho: amostra, meio: true },
         { n: 'alvo', r: 'Quantidade por dia', t: 'numero', meio: true }, { n: 'unidade', r: 'Unidade', sugestoes: ['min', 'páginas', 'passos', 'copos'], meio: true },
         { n: 'passo', r: 'Cada toque soma', t: 'numero', meio: true }, { n: 'metaSemana', r: 'Vezes por semana', t: 'numero', obrig: true, meio: true },
         { n: 'cadaDias', r: 'Ou só de x em x dias', t: 'numero', dica: 'Ex.: 3', meio: true }, { n: 'cadaDe', r: 'A contar de', t: 'data', meio: true },

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { dataCompleta, deIso, diasDoMes, hoje, mesesDoAno, nomeMes } from '../base/datas'
+import { Escolha } from '../ui/Escolha'
 import { useVivos } from '../ui/ui'
 import { dispensado } from './folgas'
 import { chaveDe } from './regrasHabitos'
@@ -41,9 +42,7 @@ export function MapaAnual() {
   return (
     <>
       <div className="acoes" style={{ marginBottom: 12 }}>
-        <select className="simples" aria-label="O que mostrar no mapa" value={ver} onChange={(e) => setVer(e.target.value)}>
-          <option value="tudo">Tudo</option><option value="treino">Treino</option>{habitos.map((h) => <option key={h.id} value={h.id}>{h.nome}</option>)}
-        </select>
+        <Escolha rotulo="O que mostrar no mapa" valor={ver} mudar={setVer} opcoes={[['tudo', 'Tudo'], ['treino', 'Treino'], ...habitos.map((h) => [h.id, h.nome] as const)]} />
         <div className="fichas">{[atual - 1, atual].map((a) => <button key={a} aria-pressed={a === ano} onClick={() => setAno(a)}>{a}</button>)}</div>
         <span className="nota">{n} {n === 1 ? 'dia' : 'dias'}</span>
       </div>

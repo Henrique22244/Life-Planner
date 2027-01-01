@@ -11,9 +11,8 @@
 .series > span { font-size: var(--t1); color: var(--texto3); padding-bottom: 4px; }
 .serie { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 46px; border-radius: var(--r1); }
 .serie:nth-of-type(odd) { background: color-mix(in srgb, var(--sup2) 45%, transparent); }
-.serie input, .serie select { width: 100%; min-width: 0; height: 44px; text-align: center; border: 0; border-radius: var(--r1); background: none; font-size: 16px; font-weight: 550; }
-.serie select { appearance: none; -webkit-appearance: none; cursor: pointer; }
-.serie select option { background: var(--sup); }
+.serie input, .serie .escolha { width: 100%; min-width: 0; height: 44px; text-align: center; border: 0; border-radius: var(--r1); background: none; font-size: 16px; font-weight: 550; }
+.serie .escolha { display: block; padding: 0; }
 .serie.feita { background: color-mix(in srgb, var(--bom) 18%, var(--fundo)); }
 .feita-bt { width: 44px; height: 44px; display: grid; place-items: center; }
 .feita-bt > svg { box-sizing: content-box; padding: 4px; border-radius: var(--r1); background: var(--sup2); color: var(--texto3); }

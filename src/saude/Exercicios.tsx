@@ -3,10 +3,12 @@ import { dataCurta } from '../base/datas'
 import { apagar, criar } from '../base/db'
 import { num } from '../base/numeros'
 import type { ExercicioProprio } from '../base/tipos'
+import { Escolha } from '../ui/Escolha'
 import { Grafico } from '../ui/graficos'
 import { Icone } from '../ui/icones'
 import { Cabeca, Cartao, Folha, Formulario, useVivos, Vazio } from '../ui/ui'
 import { cargaMaxima, diaTreino, terminados } from './calculo'
+import { MapaMini } from './Corpo'
 import { Execucao, Miniatura } from './Execucao'
 import { biblioteca, EQUIPAMENTOS, MUSCULOS, procurar, type Exercicio } from './biblioteca'
 
@@ -15,11 +17,13 @@ export function useBiblioteca() {
   return useMemo(() => biblioteca(proprios), [proprios])
 }
 
+const desenhoMusculo = (m: string) => m && <MapaMini principal={m} secundarios={[]} />
+
 function NovoExercicio({ nome, fechar, criado }: { nome: string; fechar: () => void; criado?: (e: Exercicio) => void }) {
   return (
     <Folha titulo="Novo exercício" fechar={fechar}>
       <Formulario inicial={{ nome, musculo: MUSCULOS[0], equipamento: EQUIPAMENTOS[0] }} campos={[
-        { n: 'nome', r: 'Nome', obrig: true }, { n: 'musculo', r: 'Músculo principal', t: 'escolha', op: MUSCULOS, meio: true }, { n: 'equipamento', r: 'Equipamento', t: 'escolha', op: EQUIPAMENTOS, meio: true },
+        { n: 'nome', r: 'Nome', obrig: true }, { n: 'musculo', r: 'Músculo principal', t: 'escolha', op: MUSCULOS, desenho: desenhoMusculo, meio: true }, { n: 'equipamento', r: 'Equipamento', t: 'escolha', op: EQUIPAMENTOS, meio: true },
       ]} gravar={async (v) => { const e = { ...v, secundarios: [] } as unknown as ExercicioProprio; criado?.({ ...e, id: await criar('exercicios', e) }) }} />
     </Folha>
   )
@@ -35,7 +39,7 @@ export function Escolher({ escolher }: { escolher: (e: Exercicio) => void }) {
   return (
     <div className="pilha">
       <div className="linha"><input className="entrada" type="search" placeholder="Procurar" aria-label="Procurar exercício" value={texto} onChange={(e) => setTexto(e.target.value)} />
-        <select className="simples" aria-label="Músculo" value={musculo} onChange={(e) => setMusculo(e.target.value)}><option value="">Todos</option>{MUSCULOS.map((m) => <option key={m}>{m}</option>)}</select></div>
+        <Escolha rotulo="Músculo" valor={musculo} mudar={setMusculo} opcoes={[['', 'Todos'], ...MUSCULOS]} desenho={desenhoMusculo} /></div>
       {achados.length ? <ul className="lista">{achados.map((e) => (
         <li key={e.id}><button type="button" className="toque com-imagem" onClick={() => escolher(e)}><Miniatura exercicio={e} /><span><strong>{e.nome}</strong><span>{e.musculo} · {e.equipamento}</span></span></button></li>
       ))}</ul> : <Vazio texto="Nenhum exercício com esse nome." />}
