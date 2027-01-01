@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Objetivo, Tarefa } from '../base/tipos'
-import { dentroDoPrazo, progresso, resumoDoDia, valorAtual } from './regras'
+import { dentroDoPrazo, partidaDe, progresso, resumoDoDia, valorAtual, type Fontes } from './regras'
 
 const t = (titulo: string, prazo: string, prioridade: Tarefa['prioridade'], estado: Tarefa['estado'] = 'Por fazer'): Tarefa =>
   ({ id: titulo, updatedAt: '', deletedAt: null, titulo, prazo, prioridade, estado, categoria: '', notas: '' })
@@ -38,9 +38,17 @@ describe('objetivos', () => {
     id: 'o', updatedAt: '', deletedAt: null, titulo: '', area: '', ano: 2027, trimestre: 0, prazo: '', estado: 'Aceite', comoSei: '',
     fonte: 'manual', partida: 0, alvo: 100, unidade: '', valorManual: 0, ...x,
   })
-  const fontes = (f: string) => (f === 'patrimonio' ? 50_000 : f === 'peso' ? 99 : null)
+  const fontes: Fontes = { atual: (f) => (f === 'patrimonio' ? 50_000 : f === 'peso' ? 99 : null), final: () => null }
   it('os financeiros leem o património', () => {
     expect(progresso(o({ fonte: 'patrimonio', partida: 40_000, alvo: 60_000 }), fontes)).toBe(0.5)
+  })
+  it('parte do valor final do ano anterior, e da partida escrita se ele faltar', () => {
+    const fecho: Fontes = { ...fontes, final: (f, ano) => (f === 'patrimonio' && ano === 2026 ? 45_000 : null) }
+    const p = o({ fonte: 'patrimonio', partida: 40_000, alvo: 65_000 })
+    expect(partidaDe(p, fecho)).toBe(45_000)
+    expect(progresso(p, fecho)).toBe(0.25)
+    expect(partidaDe({ ...p, ano: 2028 }, fecho)).toBe(40_000)
+    expect(partidaDe(o({ partida: 3 }), fecho)).toBe(3)
   })
   it('os de saúde que descem também avançam', () => {
     expect(progresso(o({ fonte: 'peso', partida: 102, alvo: 92 }), fontes)).toBeCloseTo(0.3)

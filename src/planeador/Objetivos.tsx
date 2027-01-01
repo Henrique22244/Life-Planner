@@ -5,7 +5,7 @@ import { eur, num } from '../base/numeros'
 import type { Marco, Objetivo } from '../base/tipos'
 import { Icone } from '../ui/icones'
 import { Anel, Barra, Cabeca, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
-import { progresso, valorAtual, type Fontes } from './regras'
+import { partidaDe, progresso, valorAtual, type Fontes } from './regras'
 import { Sonhos } from './Sonhos'
 import { useFontes } from './useFontes'
 
@@ -31,7 +31,7 @@ export function EditarObjetivo({ objetivo, fechar }: { objetivo: Partial<Objetiv
         { n: 'estado', r: 'Estado', t: 'escolha', op: ['Proposta', 'Aceite', 'Em curso', 'Feito'], meio: true },
         { n: 'comoSei', r: 'Como sei que consegui' },
         { n: 'fonte', r: 'De onde vem o valor', t: 'escolha', op: FONTES },
-        { n: 'partida', r: 'Partida', t: 'numero', obrig: true, meio: true },
+        { n: 'partida', r: 'Partida (se faltar o fecho)', t: 'numero', obrig: true, meio: true },
         { n: 'alvo', r: 'Alvo', t: 'numero', obrig: true, meio: true },
         { n: 'valorManual', r: 'Valor atual (se escreveres tu)', t: 'numero', obrig: true, meio: true },
         { n: 'unidade', r: 'Unidade', dica: '€, kg, livros…', meio: true },
@@ -46,6 +46,7 @@ export function EditarObjetivo({ objetivo, fechar }: { objetivo: Partial<Objetiv
 export function LinhaObjetivo({ o, fontes, abrir }: { o: Objetivo; fontes: Fontes; abrir?: () => void }) {
   const p = progresso(o, fontes)
   const v = valorAtual(o, fontes)
+  const partida = partidaDe(o, fontes)
   // Um objetivo de sim ou não (0 a 1) não precisa de barra nem de números.
   const simples = o.fonte === 'manual' && o.partida === 0 && o.alvo === 1
   return (
@@ -54,7 +55,7 @@ export function LinhaObjetivo({ o, fontes, abrir }: { o: Objetivo; fontes: Fonte
       <button className="toque" onClick={abrir} disabled={!abrir}>
         <strong className={simples && o.estado === 'Feito' ? 'feito' : ''}>{o.titulo}</strong>
         {!simples && <div style={{ margin: '7px 0 5px' }}><Barra valor={p} /></div>}
-        <span>{[!simples && `${mostrar(v, o.unidade)} de ${mostrar(o.alvo, o.unidade)}`, o.prazo && `até ${dataCompleta(o.prazo)}`].filter(Boolean).join(' · ') || o.comoSei}</span>
+        <span>{[!simples && `${mostrar(v, o.unidade)} de ${mostrar(o.alvo, o.unidade)}`, !simples && partida !== 0 && `partida ${mostrar(partida, o.unidade)}`, o.prazo && `até ${dataCompleta(o.prazo)}`].filter(Boolean).join(' · ') || o.comoSei}</span>
       </button>
       {o.estado === 'Proposta' && <span className="etiqueta">Proposta</span>}
       {!simples && <strong className="numero">{Math.round(p * 100)} %</strong>}

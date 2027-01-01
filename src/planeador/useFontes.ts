@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { trimestreDe } from '../base/datas'
-import { resumoAtivos, ultimoPatrimonio } from '../financas/calculo'
+import { patrimonio, resumoAtivos, ultimoPatrimonio } from '../financas/calculo'
 import { useFinancas } from '../financas/useFinancas'
 import { diaTreino, terminados } from '../saude/calculo'
 import { useVivos } from '../ui/ui'
@@ -17,7 +17,7 @@ export function useFontes(): Fontes {
     const noPeriodo = (data: string, ano: number, trimestre: number) =>
       data.startsWith(String(ano)) && (!trimestre || trimestreDe(data) === trimestre)
     const recentes = [...medidas].sort((a, b) => b.data.localeCompare(a.data))
-    return (fonte, ano, trimestre) => {
+    return { atual: (fonte, ano, trimestre) => {
       switch (fonte) {
         case 'patrimonio': return ultimoPatrimonio(financas)?.valor ?? null
         case 'investido': return resumoAtivos(financas, financas.ativos).valor
@@ -26,6 +26,13 @@ export function useFontes(): Fontes {
         case 'livros': return livros.filter((l) => l.estado === 'Lido' && noPeriodo(l.fim, ano, trimestre)).length
         default: return recentes.find((m) => m[fonte] !== null)?.[fonte] ?? null
       }
-    }
+    }, final: (fonte, ano) => {
+      switch (fonte) {
+        case 'patrimonio': return patrimonio(financas, `${ano}-12`)
+        case 'investido': return financas.meses.find((m) => m.mes === `${ano}-12`)?.posicoes ?? null
+        case 'treinos': case 'cardio': case 'livros': return null
+        default: return recentes.find((m) => m.data <= `${ano}-12-31` && m[fonte] !== null)?.[fonte] ?? null
+      }
+    } }
   }, [financas, treinos, cardio, medidas, livros])
 }

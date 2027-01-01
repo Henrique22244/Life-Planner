@@ -42,16 +42,25 @@ export function resumoDoDia(tarefas: Tarefa[], dia: string): ResumoDia {
   }
 }
 
-/** Valores atuais que os objetivos vão buscar às outras áreas. */
-export type Fontes = (fonte: Exclude<FonteObjetivo, 'manual'>, ano: number, trimestre: number) => number | null
+/** Valores que os objetivos vão buscar às outras áreas. */
+export interface Fontes {
+  atual: (fonte: Exclude<FonteObjetivo, 'manual'>, ano: number, trimestre: number) => number | null
+  /** Valor com que um ano fechou; null quando não há ou quando a fonte conta do zero em cada ano. */
+  final: (fonte: Exclude<FonteObjetivo, 'manual'>, ano: number) => number | null
+}
 
 export function valorAtual(o: Objetivo, fontes: Fontes): number | null {
-  return o.fonte === 'manual' ? o.valorManual : fontes(o.fonte, o.ano, o.trimestre)
+  return o.fonte === 'manual' ? o.valorManual : fontes.atual(o.fonte, o.ano, o.trimestre)
+}
+/** Um objetivo parte do valor final do ano anterior; a partida escrita só serve quando não o há. */
+export function partidaDe(o: Objetivo, fontes: Fontes): number {
+  return (o.fonte === 'manual' ? null : fontes.final(o.fonte, o.ano - 1)) ?? o.partida
 }
 /** De 0 a 1. Funciona para objetivos a subir (património) e a descer (peso). */
 export function progresso(o: Objetivo, fontes: Fontes): number {
   if (o.estado === 'Feito') return 1
   const v = valorAtual(o, fontes)
-  if (v === null || o.alvo === o.partida) return 0
-  return Math.max(0, Math.min(1, (v - o.partida) / (o.alvo - o.partida)))
+  const partida = partidaDe(o, fontes)
+  if (v === null || o.alvo === partida) return 0
+  return Math.max(0, Math.min(1, (v - partida) / (o.alvo - partida)))
 }
