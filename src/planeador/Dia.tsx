@@ -9,6 +9,7 @@ import { ListaHabitos } from '../saude/Habitos'
 import { Icone } from '../ui/icones'
 import { Cabeca, Cartao, Folha, Formulario, useVivos, Vazio, Visto } from '../ui/ui'
 import { alterarSeguintes, apagarSeguintes, gravarBloco, REPETICOES_BLOCO, type RepeteBloco } from './blocos'
+import { Foco } from './Foco'
 import { Prioridades } from './Prioridades'
 import { abertas, porPrazo, resumoDoDia } from './regras'
 import { concluidaEm } from './repetir'
@@ -91,6 +92,7 @@ export function Dia({ data, mudar }: { data: string; mudar: (d: string) => void 
           {feitas.length > 0 && <Cartao titulo={data === hoje() ? 'Feito hoje' : 'Feito neste dia'} lado={<span className="nota">{feitas.length}</span>}><ListaTarefas tarefas={feitas} vazio="" /></Cartao>}
         </div>
         <div className="lado">
+          {data <= hoje() && <Foco data={data} />}
           <Cartao titulo="Hábitos"><ListaHabitos data={data} /></Cartao>
           <Cartao titulo="Fecho, 10 min">
             <Passos data={data} prefixo="fecho" passos={rotina.fecho} />

@@ -144,6 +144,7 @@ export interface Semana extends Registo {
   /** Segunda-feira da semana. */
   inicio: string
   ecra: number | null
+  /** Total escrito à semana antes de o foco se preencher por dia. Só conta se a semana não tiver dias. */
   foco: number | null
   catering: number | null
   explicacoes: number | null

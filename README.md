@@ -35,6 +35,7 @@ Uma aplicação para as tarefas, outra para os hábitos, outra para o treino e u
 - Tarefas que se repetem: ao concluir uma, a seguinte é criada com a data certa.
 - Semana com blocos de tempo que se arrastam para outra hora ou outro dia.
 - Entrada rápida por frase, como `café 1,20` ou `estudar sexta 15h`.
+- Horas de foco preenchidas em cada dia e somadas à semana.
 - Objetivos anuais e trimestrais, registo semanal e revisão do mês.
 
 | Tarefas | Semana |

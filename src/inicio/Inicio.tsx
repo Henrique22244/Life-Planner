@@ -10,6 +10,7 @@ import { useDiario } from '../base/useDiario'
 import { patrimonio, totais, ultimoPatrimonio } from '../financas/calculo'
 import { DespesaRapida } from '../financas/Movimentos'
 import { useFinancas } from '../financas/useFinancas'
+import { Foco } from '../planeador/Foco'
 import { CHAVES, Prioridades } from '../planeador/Prioridades'
 import { areasDe } from '../planeador/Objetivos'
 import { useTreinosPorDia } from '../planeador/RegistoSemanal'
@@ -121,6 +122,7 @@ export function Inicio() {
         <div className="lado">
           <Ladrilhos itens={itens} data={dia} />
           <div className="mosaico-objetos" data-area="saude"><Agua data={dia} /><Sono data={dia} /></div>
+          <Foco data={dia} />
           <LinhaDoDia data={dia} agora={agora} />
           <Cartao titulo="Como te sentes?" lado={<a className="nota" href="#/diario">Diário</a>}><EscolherHumor data={dia} /></Cartao>
         </div>
